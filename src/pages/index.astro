@@ -507,6 +507,22 @@ import WaitlistModal from "../components/WaitlistModal.astro";
                   </div>
                   
                 </div>
+                <!-- last slide: more classes on the way (shown under every filter) -->
+                <div data-category-all class="card_classes_wrap card_classes_soon">
+                  <div class="card_classes_group">
+                    <div class="card_classes_element">
+                      <div class="soon_inner">
+                        <img class="soon_icon" src="/images/ode-icon-sparkle-s.webp" alt="" aria-hidden="true" loading="lazy">
+                        <p class="soon_tag u-text-style-small">Bientôt</p>
+                        <p class="soon_title">D’autres cours arrivent</p>
+                        <p class="soon_text">De nouveaux cours rejoignent le planning avant l’ouverture. Les fondatrices les découvrent en premier.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card_classes_teacher">
+                    <button type="button" class="soon_btn" data-modal-trigger="waitlist">Sois prévenue en premier<img src="/images/ode-heart-s.webp" alt="" aria-hidden="true" loading="lazy"></button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1165,7 +1181,7 @@ import WaitlistModal from "../components/WaitlistModal.astro";
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let cur = "", tl;
     const apply = (v) => {
-      slides.forEach((s) => { s.style.display = !v || s.dataset.category === v ? "" : "none"; });
+      slides.forEach((s) => { s.style.display = !v || s.dataset.category === v || "categoryAll" in s.dataset ? "" : "none"; });
       const sw = el.swiper; // may not exist yet if the slider hasn't been reached
       if (sw) { sw.update(); sw.slideTo(0, 0); }
     };

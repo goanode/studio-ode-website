@@ -2857,3 +2857,23 @@ figure {
 /* hero, top right: one complete sentence, on 2 lines */
 .u-text.ode-intro2 { width: 28rem; min-width: 0; max-width: 100%; margin-left: auto; text-align: right; text-wrap: balance; }
 @media (max-width: 767px) { .u-text.ode-intro2 { width: 100%; } }
+
+/* class slider: the last card, "D'autres cours arrivent" — brushed silver like the studio walls, chrome sparkle, wine button */
+.card_classes_soon .card_classes_element { background:
+  linear-gradient(180deg, transparent 16%, rgb(255 255 255 / .75) 20%, transparent 25%, transparent 62%, rgb(255 255 255 / .6) 66%, transparent 71%),
+  radial-gradient(ellipse 90% 70% at 50% 40%, #f7f6f6 0%, #e4e1e2 60%, #cfcacb 100%); }
+.soon_inner { position: relative; z-index: 1; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; padding: 2rem 1.5rem; text-align: center; color: #1f1d1e; }
+.soon_icon { width: 3.75rem; height: auto; margin-bottom: .25rem; filter: drop-shadow(0 .6rem .8rem rgb(31 29 30 / .22)); transition: transform .8s cubic-bezier(.34, 1.56, .64, 1); }
+.card_classes_soon:hover .soon_icon { transform: rotate(18deg) scale(1.08); }
+.soon_tag { margin: 0; padding: .35rem .8rem; border-radius: 99rem; background: rgb(64 31 40 / .08); color: #401f28; font-weight: 600; }
+.soon_title { margin: 0; font-family: var(--_typography---font--secondary-family); font-weight: 500; font-size: clamp(1.75rem, 2.4vw, 2.25rem); line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+.soon_text { margin: 0; max-width: 17rem; font-size: .875rem; line-height: 1.45; color: #5c5759; }
+.card_classes_soon .card_classes_teacher { justify-content: center; }
+.soon_btn { display: inline-flex; align-items: center; gap: .5rem; height: 2.75rem; padding: 0 1.25rem; border: 0; border-radius: 99rem; background: #401f28; color: #fff; cursor: pointer;
+  font: 500 .9375rem/1 var(--_typography---font--primary-family); transition: background .25s; }
+.soon_btn img { width: 1.25rem; height: auto; transition: transform .4s cubic-bezier(.34, 1.56, .64, 1); }
+.soon_btn:hover { background: #2b141b; }
+.soon_btn:hover img { transform: scale(1.2) rotate(-10deg); }
+@media (prefers-reduced-motion: reduce) { .soon_icon, .soon_btn img { transition: none; } }
+.soon_btn { white-space: nowrap; }
+@media (max-width: 767px) { .soon_btn { height: 2.5rem; padding: 0 1rem; font-size: .8125rem; } .soon_btn img { width: 1rem; } .soon_inner { padding: 1.5rem 1rem; } }
