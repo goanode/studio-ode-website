@@ -82,9 +82,9 @@ const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.w
     // "Ode Argent": brushed silver like the studio walls, white streets, the only colour is the burgundy studio area
     const C = { land: "#efeded", block: "#e4e1e2", edge: "#d6d1d3", street: "#ffffff", casing: "#d1ccce", water: "#d7d5d9", park: "#e9e7e5", rail: "#c4bfc1", label: "#8a8486", halo: "#f3f1f1", wine: "#401f28", roof: "#ebe8e9" };
 
-    // the area where the studio will be: a 5 km circle. The address isn't known, so the map never zooms in closer
+    // the area where the studio will be: a 7.5 km circle. The address isn't known, so the map never zooms in closer
     // than the zoom where the whole circle still fits on screen (otherwise the pin would look like an exact street).
-    const AREA_KM = 5;
+    const AREA_KM = 7.5;
     const padBottom = () => Math.round(el.clientHeight * (small() ? 0.36 : 0.1));
     const fitZoom = () => {
       const avail = Math.min(el.clientWidth * 0.9, (el.clientHeight - padBottom()) * 1.35);   // tilted 55°: the circle looks flatter
@@ -173,7 +173,7 @@ const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.w
 
       const area = () => {
         map.addSource("ode-area", { type: "geojson", data: circle(LILLE, AREA_KM) });
-        map.addSource("ode-core", { type: "geojson", data: circle(LILLE, 2.5) });
+        map.addSource("ode-core", { type: "geojson", data: circle(LILLE, AREA_KM / 2) });
         map.addLayer({ id: "ode-area-fill", type: "fill", source: "ode-area", paint: { "fill-color": C.wine, "fill-opacity": 0.07 } });
         map.addLayer({ id: "ode-core-fill", type: "fill", source: "ode-core", paint: { "fill-color": C.wine, "fill-opacity": 0.05 } });
         map.addLayer({ id: "ode-area-line", type: "line", source: "ode-area", paint: { "line-color": C.wine, "line-opacity": 0.6, "line-width": 2, "line-dasharray": [2.5, 2.2] } });
