@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import WaitlistModal from "../components/WaitlistModal.astro";
+// the chrome footer letters for the "ODE STUDIO" section, with their width / height
+const PIN_LETTERS: [string, number][] = [["O", 0.9756], ["D", 1.0499], ["E", 0.8949], ["S", 0.7162], ["T", 0.8949], ["U", 1.0243], ["D", 1.0499], ["I", 0.625], ["O", 0.9756]];
 ---
 
 <BaseLayout viewTransition="main" title="Cours de pole dance proche de Lille | Studio ODE" description="Ode, studio de pole dance proche de Lille : cours de débutante à avancée, pole flow, souplesse et renforcement, en petit groupe. Ouverture à l’été 2027." wfPage="6a96e3c256f4431a13f9f238" flutedGlass>
@@ -191,64 +193,37 @@ import WaitlistModal from "../components/WaitlistModal.astro";
         </div>
       </div>
     </section>
-    <section data-wf--section--variant="inherit" data-w-id="9cd849af-5c85-da69-3983-2e49dba72900" class="u-section u-min-height-screen u-theme-dark u-clippath-inset">
-      <div class="u-background-slot">
-        <div data-wf--visual-image--variant="wide-16-9" class="u-image-wrapper w-variant-27d05669-180c-3169-9b64-0eda31f8d4d3 parallax"><img src="/images/Hello-please-take-the-style-of-t-391374-HCn.webp" loading="lazy" draggable="false" alt="Danseuse repliée tête en bas sur la barre, figure de pole dance inversée" sizes="(max-width: 1200px) 100vw, 1200px" srcset="/images/Hello-please-take-the-style-of-t-391374-HCn-p-500.webp 500w, /images/Hello-please-take-the-style-of-t-391374-HCn-p-800.webp 800w, /images/Hello-please-take-the-style-of-t-391374-HCn.webp 1254w" class="u-image"></div>
-        <div data-wf--media-overlay--variant="blur" data-number="30" class="u-overlay w-variant-496db4ff-9886-22f6-4f25-34f44d73a98e"></div>
-      </div>
-      <div class="u-container  ">
-        <div data-wf--layout--variant="stack-centered" class="u-layout-wrapper u-margin-bottom-8">
-          <div class="u-layout">
-            <div class="u-layout-column-1 w-variant-d69d5003-e9bc-b347-4e02-eb46976beb1c  ">
+    <!-- "ODE STUDIO" (locked while you scroll): giant chrome ODE slides in from the left and STUDIO from the right on a light
+         background and shrink into the title; each letter turns into a window on the photo, the photo spreads out, the chrome
+         letters come back on top, then the two sentences and the buttons appear. Then the page carries on. -->
+    <section class="ode-pin" data-ode-pin aria-label="Ode Studio, studio de pole dance proche de Lille">
+      <div class="ode-pin-stage">
+        <img class="ode-pin-photo" src="/images/Hello-please-take-the-style-of-t-391374-HCn.webp" srcset="/images/Hello-please-take-the-style-of-t-391374-HCn-p-500.webp 500w, /images/Hello-please-take-the-style-of-t-391374-HCn-p-800.webp 800w, /images/Hello-please-take-the-style-of-t-391374-HCn.webp 1254w" sizes="100vw" alt="Danseuse à la barre de pole dance" loading="lazy" decoding="async" />
+        <div class="ode-pin-shade"></div>
+        <h2 class="u-sr-only">ODE Studio, studio de pole dance proche de Lille</h2>
+        {PIN_LETTERS.map(([c, ar]) => (
+          <span class="ode-pl" data-ar={ar} aria-hidden="true">
+            <img src={`/images/footer-chrome/${c}-p-500.webp`} srcset={`/images/footer-chrome/${c}-p-500.webp 500w, /images/footer-chrome/${c}-p-800.webp 800w`} sizes="(max-width: 767px) 30vw, 22vw" alt="" decoding="async" />
+            <i style={`-webkit-mask-image: url(/images/footer-chrome/${c}-p-500.webp); mask-image: url(/images/footer-chrome/${c}-p-500.webp);`}></i>
+          </span>
+        ))}
+        <div class="ode-pin-cta ode-pin-top" data-end>
               <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
                 <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label="Réserve ta place" data-modal-trigger="waitlist" class="clickable_btn"></button></div>
                 <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
                   <div aria-hidden="true" class="button_main_text u-text-style-main">Réserve ta place</div>
                 </div>
               </div>
-            </div>
-            <div class="u-layout-column-2 w-variant-d69d5003-e9bc-b347-4e02-eb46976beb1c  ">
-              <div data-wf--content-wrapper--variant="right" style="" class="u-content-wrapper w-variant-405b6754-709a-81de-bf32-f0102c0c7aa2">
-                <div class="u-display-contents">
-                  <div data-number="15" data-wf--typography-paragraph--variant="h5" class="u-text w-variant-5c484503-e2a0-ac99-680d-56013d859efa u-rich-text w-richtext ode-intro2">
-                    <p>À l’été 2027, Ode ouvre un nouveau studio de pole dance proche de Lille.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
-        <div data-wf--content-wrapper--variant="center" style="" class="u-content-wrapper w-variant-4f54624e-ceb1-0769-a238-365d5e220b70 u-margin-bottom-8 u-margin-top-8">
-          <div class="u-display-contents">
-            <div random-stagger-in="" data-number="20" data-wf--typography-heading--variant="display" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="41c609dc-9c80-9eef-75df-03bf0eea00b4" class="u-heading w-variant-41c609dc-9c80-9eef-75df-03bf0eea00b4 w-richtext  ">
-              <p>STUDIO DE POLE DANCE</p>
-            </div>
-          </div>
-        </div>
-        <div data-wf--layout--variant="stack-centered" class="u-layout-wrapper u-margin-top-8">
-          <div class="u-layout">
-            <div class="u-layout-column-1 w-variant-d69d5003-e9bc-b347-4e02-eb46976beb1c  ">
-              <div data-wf--content-wrapper--variant="left" style="" class="u-content-wrapper w-variant-e85a4315-14bc-e5ef-0d3e-2c8c9ed7d2f1">
-                <div class="u-display-contents">
-                  <div data-number="15" data-wf--typography-paragraph--variant="h5" class="u-text w-variant-5c484503-e2a0-ac99-680d-56013d859efa u-rich-text w-richtext ode-2l">
-                    <p>Les 50 premières inscrites deviennent fondatrices, gratuitement et sans engagement</p>
-                  </div>
+        <p class="ode-pin-copy ode-pin-copy-top" data-end>À l’été 2027, Ode ouvre un nouveau studio de pole dance proche de Lille.</p>
+        <p class="ode-pin-copy ode-pin-copy-bottom" data-end>Les 50 premières inscrites deviennent fondatrices, gratuitement et sans engagement</p>
+        <div class="ode-pin-cta ode-pin-bottom" data-end>
+              <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
+                <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label="Réserve ta place" data-modal-trigger="waitlist" class="clickable_btn"></button></div>
+                <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
+                  <div aria-hidden="true" class="button_main_text u-text-style-main">Réserve ta place</div>
                 </div>
               </div>
-            </div>
-            <div class="u-layout-column-2 w-variant-d69d5003-e9bc-b347-4e02-eb46976beb1c  ">
-              <div data-wf--content-wrapper--variant="center" style="" class="u-content-wrapper w-variant-4f54624e-ceb1-0769-a238-365d5e220b70">
-                <div class="u-display-contents">
-                  <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
-                    <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label="Réserve ta place" data-modal-trigger="waitlist" class="clickable_btn"></button></div>
-                    <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
-                      <div aria-hidden="true" class="button_main_text u-text-style-main">Réserve ta place</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -1240,3 +1215,93 @@ splitTypes.forEach((char,i) => {
 </script>
   </Fragment>
 </BaseLayout>
+
+<style is:global>
+  /* "ODE STUDIO" section: 3.4 screens tall, the rounded stage stays on screen while the animation plays */
+  .ode-pin { position: relative; height: 340svh; }
+  .ode-pin.is-static { height: 100svh; }
+  .ode-pin-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #ebe8e7; clip-path: inset(.5rem round 1rem); }
+  .ode-pin-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0; will-change: opacity, transform, filter; }
+  .ode-pin-shade { position: absolute; inset: 0; background: rgb(20 18 19); opacity: 0; pointer-events: none; }
+  .ode-pl { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; will-change: transform, width, height; }
+  .ode-pl img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; filter: drop-shadow(0 .4rem .6rem rgb(0 0 0 / .22)); }
+  .ode-pl i { position: absolute; inset: 0; opacity: 0; background: url(/images/Hello-please-take-the-style-of-t-391374-HCn.webp) no-repeat; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+  .ode-pin-copy { position: absolute; z-index: 3; margin: 0; color: #fff; font-family: var(--_typography---font--secondary-family); font-size: 1.25rem; line-height: 1.25; text-wrap: balance; }
+  .ode-pin-copy-top { right: 3rem; top: 6.5rem; width: 21rem; text-align: right; }
+  .ode-pin-copy-bottom { left: 3rem; bottom: 7.5rem; width: 24rem; }
+  .ode-pin-cta { position: absolute; z-index: 3; left: 50%; translate: -50% 0; }
+  .ode-pin-top { top: 3.25rem; }
+  .ode-pin-bottom { bottom: 3.25rem; }
+  @media (max-width: 767px) {
+    .ode-pin-copy { font-size: 1rem; }
+    .ode-pin-copy-top { right: 1.5rem; top: 6rem; width: calc(100% - 3rem); }
+    .ode-pin-copy-bottom { left: 1.5rem; bottom: 7rem; width: calc(100% - 3rem); }
+  }
+</style>
+
+<script>
+  // progress 0 -> 1 while the stage is locked on screen; every frame places the 9 letters and fades the layers
+  const pin = document.querySelector<HTMLElement>("[data-ode-pin]");
+  if (pin) {
+    const stage = pin.querySelector<HTMLElement>(".ode-pin-stage")!;
+    const photo = pin.querySelector<HTMLElement>(".ode-pin-photo")!;
+    const shade = pin.querySelector<HTMLElement>(".ode-pin-shade")!;
+    const els = [...pin.querySelectorAll<HTMLElement>(".ode-pl")];
+    const ends = [...pin.querySelectorAll<HTMLElement>("[data-end]")];
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) pin.classList.add("is-static");
+    const cl = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+    const sm = (t: number) => t * t * (3 - 2 * t);
+    const io = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const ars = els.map((el) => Number(el.dataset.ar));
+    let raf = 0;
+    const draw = () => {
+      raf = 0;
+      const r = pin.getBoundingClientRect(), vh = innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
+      const p = reduce ? 1 : cl(-r.top / Math.max(1, r.height - vh));
+      const W = stage.clientWidth, S = stage.clientHeight;
+      const H = Math.min(S * 0.19, (W * 0.88) / 4.9);                 // final letter height: fits "STUDIO" on phones
+      // the final title on two lines: ODE / STUDIO
+      const row = (from: number, to: number, cy: number) => {
+        const ov = 0.09 * H; let total = -ov * (to - from - 1);
+        for (let i = from; i < to; i++) total += ars[i] * H;
+        let x = W / 2 - total / 2; const out: number[][] = [];
+        for (let i = from; i < to; i++) { const w = ars[i] * H; out.push([x + w / 2, cy]); x += w - ov; }
+        return out;
+      };
+      const fin = [...row(0, 3, S / 2 - 0.58 * H), ...row(3, 9, S / 2 + 0.58 * H)];
+      const t = io(cl(p / 0.42));                                       // slide in + shrink
+      const sp = sm(cl((p - 0.56) / 0.12));                             // the photo spreads out
+      const back = sm(cl((p - 0.68) / 0.1));                            // chrome comes back on top
+      const end = cl((p - 0.82) / 0.1);                                 // sentences + buttons
+      const bg = Math.max(W, S), bx = (W - bg) / 2, by = (S - bg) * 0.3;  // the photo as "cover", 50% 30%
+      els.forEach((el, i) => {
+        const left = i < 3, g = 1 + (1 - t) * 1.6;
+        const [fx, fy] = fin[i];
+        const cx = fx + (fx - W / 2) * (g - 1) + (1 - t) * (left ? -1 : 1) * W * 1.05;
+        const cy = fy + (fy - S / 2) * (g - 1);
+        const h = H * g, w = ars[i] * h, x = cx - w / 2, y = cy - h / 2;
+        const ph = sm(cl((p - 0.42 - i * 0.012) / 0.1));
+        el.style.width = w + "px"; el.style.height = h + "px";
+        el.style.transform = `translate(${x}px, ${y}px)`;
+        (el.firstElementChild as HTMLElement).style.opacity = String(Math.max(1 - ph, back));
+        const fill = el.lastElementChild as HTMLElement;
+        fill.style.opacity = String(ph * (1 - sp));
+        fill.style.backgroundSize = `${bg}px ${bg}px`;
+        fill.style.backgroundPosition = `${bx - x}px ${by - y}px`;
+      });
+      photo.style.opacity = String(sp);
+      photo.style.filter = `blur(${4 + sp * 18}px)`;
+      photo.style.transform = `scale(${1.25 - sp * 0.15})`;
+      shade.style.opacity = String(0.35 * sp);
+      const dark = sp > 0.5;                                            // the menu bar reads this: dark text on the light start, white on the photo
+      if (dark !== pin.classList.contains("u-theme-dark")) { pin.classList.toggle("u-theme-dark", dark); dispatchEvent(new Event("scroll")); }
+      ends.forEach((el) => { el.style.opacity = String(end); el.style.pointerEvents = end > 0.5 ? "" : "none"; });
+    };
+    const req = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    addEventListener("scroll", req, { passive: true });
+    addEventListener("resize", req);
+    draw();
+  }
+</script>
