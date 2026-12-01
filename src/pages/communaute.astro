@@ -76,11 +76,6 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
           <img src={I.big} alt="Danseuse en spin à la barre, bras ouverts, au studio de pole dance Ode proche de Lille" />
           <span class="dim" aria-hidden="true"></span>
         </figure>
-        <!-- "découpe": a white copy of the title on top, shown only where the photo is (same clip as the photo, animated together) -->
-        <div class="cut" aria-hidden="true"><div class="center" aria-hidden="true">
-          <p class="ttl"><span class="ode-th"><span>Communauté</span><img class="ode-title-heart" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></span></p>
-          <p class="sub">Un studio de pole dance proche de Lille où l’on progresse ensemble, sans jugement.</p>
-        </div></div>
         <div class="pil u-theme-dark" aria-label="Notre communauté">
           <div class="tick-wrap"><ul class="tick" role="list">
             {PILLARS.map(([name]) => <li class="w"><span class="ode-th">{name}<img class="ode-title-heart" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></span></li>)}
@@ -155,8 +150,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
         const b = box(); const sc = Math.max(b.w / b.W, b.h / b.H) * 1.08;
         return { x: b.l + b.w / 2 - b.W / 2, y: b.t + b.h / 2 - b.H / 2, scale: sc };
       };
-      const cut = root.querySelector(".cut");
-      gsap.set([grow, cut], { clipPath: clipFrom() });
+      gsap.set(grow, { clipPath: clipFrom() });
       gsap.set(gimg, imgFrom());
 
 
@@ -171,8 +165,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
           onUpdate: (st) => { const d = st.progress > 0.1 && st.progress < 0.995; if (d !== dark) { dark = d; document.body.classList.toggle("cv-dark", d); } },
         },
       });
-      tl.fromTo([grow, cut], { clipPath: clipFrom }, { clipPath: "inset(0px 0px 0px 0px)", duration: 1.4, ease: "power1.inOut" }, 0)
-        .to(cut, { opacity: 0, duration: .35, ease: "power1.in" }, .95)
+      tl.fromTo(grow, { clipPath: clipFrom }, { clipPath: "inset(0px 0px 0px 0px)", duration: 1.4, ease: "power1.inOut" }, 0)
         .fromTo(gimg, { x: () => imgFrom().x, y: () => imgFrom().y, scale: () => imgFrom().scale }, { x: 0, y: 0, scale: 1, duration: 1.4, ease: "power1.inOut" }, 0)
         .to(figs, { y: (i, el) => -innerHeight * 0.45 * +el.dataset.depth, x: (i, el) => +el.dataset.side * innerWidth * 0.06 * +el.dataset.depth, opacity: 0, duration: 1.2, ease: "power1.in" }, 0)
         .fromTo(".cv .dim", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power1.in" }, .2)
@@ -270,10 +263,6 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
   :global(html.vt-in) .ttl { --heart-delay: 1.4s; }
   .b-pil :global(.button_main_text) { white-space: nowrap; }
   .b-pil { position: absolute; left: 50%; bottom: 1.25rem; transform: translateX(-50%); z-index: 2; white-space: nowrap; }
-  /* "découpe": the white copy follows the photo's clip; hidden when there's no animation */
-  .cut { position: absolute; inset: 0; z-index: 4; pointer-events: none; clip-path: inset(100% 0 0 0); }
-  .cut .ttl, .cut .sub { color: #fff; }
-  .still .cut { display: none; }
   .grow { position: absolute; inset: 0; z-index: 3; margin: 0; overflow: hidden; background: var(--red); will-change: clip-path; }
   .grow img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block; transform-origin: 50% 50%; will-change: transform; }
   .dim { position: absolute; inset: 0; background: rgb(31 29 30 / 35%); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); opacity: 0; will-change: opacity; }
