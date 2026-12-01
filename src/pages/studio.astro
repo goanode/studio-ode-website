@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import WaitlistModal from "../components/WaitlistModal.astro";
 import { MAPBOX_TOKEN } from "../config";
 // Le studio (design "Ode Argent", after tci.fm/campuses): a light silver map of Lille in the site's colours.
-// 1. intro: a chrome-silver globe turns under "Le studio arrive à Lille";
+// 1. intro: a chrome-silver globe turns under "Le studio arrive proche de Lille";
 // 2. it flies down to Lille, tilted in 3D, where a burgundy pin with the chrome heart sits in a dashed burgundy area
 //    (the exact address isn't known yet), and "Le studio" + the card (Bientôt, Réserve ta place) come in.
 // With a Mapbox token (src/config.ts) the map is Mapbox (light-v11, recoloured); without one, MapLibre + OpenFreeMap
@@ -12,15 +12,15 @@ const LILLE = [3.09, 50.655];
 const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.webp";
 ---
 
-<BaseLayout viewTransition="studio-title" title="Studio de pole dance à Lille : ouverture été 2027 | Studio ODE" description="Ode ouvre son studio de pole dance à Lille à l’été 2027. L’adresse arrive bientôt : réserve ta place parmi les 50 fondatrices." wfPage="6a96e3c256f4431a13f9f238" footer={false}>
+<BaseLayout viewTransition="studio-title" title="Pole dance proche de Lille : ouverture été 2027 | Studio ODE" description="Ode ouvre son studio de pole dance proche de Lille à l’été 2027. L’adresse arrive bientôt : réserve ta place parmi les 50 fondatrices." wfPage="6a96e3c256f4431a13f9f238" footer={false}>
   <main id="main" class="page_main">
     <section class="st" aria-labelledby="st-h1">
-      <div class="st-map" id="st-map" role="region" aria-label="Carte : le studio Ode ouvrira à Lille"></div>
+      <div class="st-map" id="st-map" role="region" aria-label="Carte : le studio Ode ouvrira proche de Lille"></div>
       <div class="st-haze" aria-hidden="true"></div>
 
       <!-- the pin is a map marker (moved into the map by the script) -->
       <div class="st-pin" id="st-pin" role="button" tabindex="0" aria-label="Revenir au studio"><div class="st-pin-in" aria-hidden="true">
-        <span class="st-lbl">Ode · bientôt à Lille</span>
+        <span class="st-lbl">Ode · bientôt proche de Lille</span>
         <span class="st-drop"><img src={HEART} alt="" /></span>
         <span class="st-pulse"></span>
       </div></div>
@@ -33,7 +33,7 @@ const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.w
 
       <!-- 1 · intro over the globe -->
       <div class="st-intro">
-        <h1 id="st-h1" class="st-intro-h"><span id="studio-title" class="vt-title">Le studio</span> arrive à <span class="ode-th">Lille<img class="ode-title-heart ode-icon-pin" src="/images/ode-icon-pin-s.webp" alt="" aria-hidden="true" /></span></h1>
+        <h1 id="st-h1" class="st-intro-h"><span id="studio-title" class="vt-title">Le studio</span> arrive proche de <span class="ode-th">Lille<img class="ode-title-heart ode-icon-pin" src="/images/ode-icon-pin-s.webp" alt="" aria-hidden="true" /></span></h1>
         <p class="st-intro-p">Ouverture à l’été 2027. On t’y emmène.</p>
       </div>
 
