@@ -33,7 +33,7 @@ const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.w
 
       <!-- 1 · intro over the globe -->
       <div class="st-intro">
-        <h1 id="st-h1" class="st-intro-h"><span id="studio-title" class="vt-title">Le studio</span> arrive à <span class="ode-th">Lille<img class="ode-title-heart ode-icon-pin" src="/images/ode-icon-pin-s.webp" alt="" aria-hidden="true" /><span class="st-orb" aria-hidden="true"><img src="/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.webp" alt="" style="--k:0" /><img src="/images/ode-icon-sparkle-s.webp" alt="" style="--k:1" /><img src="/images/Glanzende-chromen-envelop-met-hartzegel-p-300.webp" alt="" style="--k:2" /></span></span></h1>
+        <h1 id="st-h1" class="st-intro-h"><span id="studio-title" class="vt-title">Le studio</span> arrive à <span class="ode-th">Lille<img class="ode-title-heart ode-icon-pin" src="/images/ode-icon-pin-s.webp" alt="" aria-hidden="true" /></span></h1>
         <p class="st-intro-p">Ouverture à l’été 2027. On t’y emmène.</p>
       </div>
 
@@ -273,17 +273,6 @@ const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.w
   .st.is-arrived .st-intro { opacity: 0; transform: translateY(1rem); }
   .st-intro-h { margin: 0; font-family: var(--_typography---font--secondary-family); font-weight: 500; font-size: clamp(2.75rem, 6.4vw, 5.75rem); line-height: .95; letter-spacing: -.03em; color: #1f1d1e; text-wrap: balance; }
   .st-intro-p { margin: 0; font-size: 1rem; color: #5c5759; }
-  /* intro: three small chrome icons circle the pin on "Lille" while the globe turns (they leave with the intro).
-     Two offset back-and-forth movements make a circle: one sideways, one up/down with the size and the layer,
-     so each icon passes in front of the pin at the bottom and behind it at the top. */
-  .st-intro-h .ode-icon-pin { z-index: 1; }
-  .st-orb { position: absolute; right: -.4em; top: -.1em; width: calc((var(--icon-base, max(.34em, 1.5rem)) + 15px) * var(--icon-k, 1)); aspect-ratio: 194 / 300; pointer-events: none; animation: st-orb-in 1s ease 1.6s both; }
-  .st-orb img { --t: 2.4s; position: absolute; left: 50%; top: 50%; width: .3em; height: auto; translate: -50% -50%;
-    animation: st-ox var(--t) ease-in-out infinite alternate, st-oz var(--t) ease-in-out infinite alternate;
-    animation-delay: calc(var(--k) * var(--t) * -2 / 3), calc(var(--k) * var(--t) * -2 / 3 - var(--t) / 2); }
-  @keyframes st-ox { from { translate: calc(-50% - 1.05em) -50%; } to { translate: calc(-50% + 1.05em) -50%; } }
-  @keyframes st-oz { from { top: calc(50% - .22em); scale: .55; opacity: .45; z-index: 0; } to { top: calc(50% + .22em); scale: 1.05; opacity: 1; z-index: 2; } }
-  @keyframes st-orb-in { from { opacity: 0; } to { opacity: 1; } }
 
   /* title + card */
   .st-ui { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 0 6.5% 2.75rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; pointer-events: none; }
@@ -339,6 +328,5 @@ const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.w
   @media (prefers-reduced-motion: reduce) {
     .st-pulse, .st-dot { animation: none; }
     .st-h, .st-card, .st-coord, .st-intro, .st-pin-in, .st-zoom, .st-haze { transition: none; }
-    .st-orb { display: none; }
   }
 </style>
