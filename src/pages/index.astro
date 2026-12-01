@@ -196,65 +196,24 @@ import WaitlistModal from "../components/WaitlistModal.astro";
         <div data-wf--visual-image--variant="wide-16-9" class="u-image-wrapper w-variant-27d05669-180c-3169-9b64-0eda31f8d4d3 parallax"><img src="/images/Hello-please-take-the-style-of-t-391374-HCn.webp" loading="lazy" draggable="false" alt="Danseuse repliée tête en bas sur la barre, figure de pole dance inversée" sizes="(max-width: 1200px) 100vw, 1200px" srcset="/images/Hello-please-take-the-style-of-t-391374-HCn-p-500.webp 500w, /images/Hello-please-take-the-style-of-t-391374-HCn-p-800.webp 800w, /images/Hello-please-take-the-style-of-t-391374-HCn.webp 1254w" class="u-image"></div>
         <div data-wf--media-overlay--variant="blur" data-number="30" class="u-overlay w-variant-496db4ff-9886-22f6-4f25-34f44d73a98e"></div>
       </div>
-      <!-- orbit: a thin drawn pole with its base ring, and the chrome icons spiralling around it as you scroll (in front of the title when they come towards you, behind it when they go round) -->
+      <!-- orbit: a thin drawn pole with its base ring, and four chrome icons slowly spiralling around it as you scroll (in front of the title when they come towards you, faint and blurred behind it when they go round) -->
       <div class="ode-orbit" aria-hidden="true" data-orbit>
         <span class="ode-orbit-line"></span>
         <span class="ode-orbit-ring"></span>
-        {["/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.webp", "/images/ode-icon-sparkle-s.webp", "/images/Glanzende-chromen-envelop-met-hartzegel-p-300.webp", "/images/ode-icon-pin-s.webp", "/images/ode-heart-s.webp", "/images/ode-icon-book-s.webp", "/images/ode-icon-home-s.webp"].map((src) => <img class="ode-orbit-ic" src={src} alt="" loading="lazy" decoding="async" />)}
+        {["/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.webp", "/images/ode-icon-sparkle-s.webp", "/images/ode-icon-pin-s.webp", "/images/Glanzende-chromen-envelop-met-hartzegel-p-300.webp"].map((src) => <img class="ode-orbit-ic" src={src} alt="" loading="lazy" decoding="async" />)}
       </div>
-      <div class="u-container  ">
-        <div data-wf--layout--variant="stack-centered" class="u-layout-wrapper u-margin-bottom-8">
-          <div class="u-layout">
-            <div class="u-layout-column-1 w-variant-d69d5003-e9bc-b347-4e02-eb46976beb1c  ">
-              <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
+      <!-- centred: a small line, the title, then the sentence and the button (they fade in as the orbit turns) -->
+      <div class="u-container ode-ep">
+        <p class="ode-ep-eyebrow">Ouverture été 2027 · proche de Lille</p>
+        <h2 class="ode-ep-title">Studio de<br />pole dance</h2>
+        <div class="ode-ep-after">
+          <p class="ode-ep-lead">Les 50 premières inscrites deviennent fondatrices, gratuitement et sans engagement.</p>
+          <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
                 <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label="Réserve ta place" data-modal-trigger="waitlist" class="clickable_btn"></button></div>
                 <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
                   <div aria-hidden="true" class="button_main_text u-text-style-main">Réserve ta place</div>
                 </div>
               </div>
-            </div>
-            <div class="u-layout-column-2 w-variant-d69d5003-e9bc-b347-4e02-eb46976beb1c  ">
-              <div data-wf--content-wrapper--variant="right" style="" class="u-content-wrapper w-variant-405b6754-709a-81de-bf32-f0102c0c7aa2">
-                <div class="u-display-contents">
-                  <div data-number="15" data-wf--typography-paragraph--variant="h5" class="u-text w-variant-5c484503-e2a0-ac99-680d-56013d859efa u-rich-text w-richtext ode-intro2">
-                    <p>À l’été 2027, Ode ouvre un nouveau studio de pole dance proche de Lille.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div data-wf--content-wrapper--variant="center" style="" class="u-content-wrapper w-variant-4f54624e-ceb1-0769-a238-365d5e220b70 u-margin-bottom-8 u-margin-top-8">
-          <div class="u-display-contents">
-            <div random-stagger-in="" data-number="20" data-wf--typography-heading--variant="display" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="41c609dc-9c80-9eef-75df-03bf0eea00b4" class="u-heading w-variant-41c609dc-9c80-9eef-75df-03bf0eea00b4 w-richtext  ">
-              <p>STUDIO DE POLE DANCE</p>
-            </div>
-          </div>
-        </div>
-        <div data-wf--layout--variant="stack-centered" class="u-layout-wrapper u-margin-top-8">
-          <div class="u-layout">
-            <div class="u-layout-column-1 w-variant-d69d5003-e9bc-b347-4e02-eb46976beb1c  ">
-              <div data-wf--content-wrapper--variant="left" style="" class="u-content-wrapper w-variant-e85a4315-14bc-e5ef-0d3e-2c8c9ed7d2f1">
-                <div class="u-display-contents">
-                  <div data-number="15" data-wf--typography-paragraph--variant="h5" class="u-text w-variant-5c484503-e2a0-ac99-680d-56013d859efa u-rich-text w-richtext ode-2l">
-                    <p>Les 50 premières inscrites deviennent fondatrices, gratuitement et sans engagement</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="u-layout-column-2 w-variant-d69d5003-e9bc-b347-4e02-eb46976beb1c  ">
-              <div data-wf--content-wrapper--variant="center" style="" class="u-content-wrapper w-variant-4f54624e-ceb1-0769-a238-365d5e220b70">
-                <div class="u-display-contents">
-                  <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
-                    <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label="Réserve ta place" data-modal-trigger="waitlist" class="clickable_btn"></button></div>
-                    <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
-                      <div aria-hidden="true" class="button_main_text u-text-style-main">Réserve ta place</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -1250,10 +1209,16 @@ splitTypes.forEach((char,i) => {
 <style is:global>
   /* "Studio de pole dance" section: the orbit sits between the background and the text (text on layer 2, icons on 1 or 3) */
   .ode-orbit-sec .u-container { z-index: 2; }
+  .ode-ep { align-items: center; text-align: center; pointer-events: none; }
+  .ode-ep > * { pointer-events: auto; }
+  .ode-ep-eyebrow { margin: 0 0 1.625rem; font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: rgb(255 255 255 / .7); }
+  .ode-ep-title { margin: 0; font-family: var(--_typography---font--secondary-family); font-weight: var(--_typography---font--primary-medium); font-size: clamp(3.75rem, 8.9vw, 8rem); line-height: .95; letter-spacing: -.02em; color: #fff; }
+  .ode-ep-after { display: flex; flex-direction: column; align-items: center; gap: 1.625rem; margin-top: 2.125rem; }
+  .ode-ep-lead { margin: 0; max-width: 26rem; font-size: 1rem; line-height: 1.55; color: rgb(255 255 255 / .82); }
   .ode-orbit { position: absolute; inset: 0; pointer-events: none; }
-  .ode-orbit-line { position: absolute; z-index: 1; left: 50%; top: 6%; width: 1px; height: 80%; background: rgb(255 255 255 / .5); transform-origin: top; transform: scaleY(0); }
-  .ode-orbit-ring { position: absolute; z-index: 1; left: 50%; top: 86%; width: min(15rem, 40vw); aspect-ratio: 6 / 1; border: 1px solid rgb(255 255 255 / .45); border-radius: 50%; opacity: 0; transform: translate(-50%, -50%); }
-  .ode-orbit-ic { position: absolute; z-index: 1; left: 0; top: 0; width: clamp(3.5rem, 8vw, 8.125rem); height: auto; opacity: 0; will-change: transform, opacity; }
+  .ode-orbit-line { position: absolute; z-index: 1; left: 50%; top: 8%; width: 1px; height: 80%; background: rgb(255 255 255 / .5); transform-origin: top; transform: scaleY(0); }
+  .ode-orbit-ring { position: absolute; z-index: 1; left: 50%; top: 88%; width: min(15rem, 40vw); aspect-ratio: 6 / 1; border: 1px solid rgb(255 255 255 / .45); border-radius: 50%; opacity: 0; transform: translate(-50%, -50%); }
+  .ode-orbit-ic { position: absolute; z-index: 1; left: 0; top: 0; width: clamp(3.5rem, 6.7vw, 6rem); height: auto; opacity: 0; will-change: transform, opacity; }
 </style>
 
 <script>
@@ -1264,6 +1229,7 @@ splitTypes.forEach((char,i) => {
     const line = root.querySelector<HTMLElement>(".ode-orbit-line")!;
     const ring = root.querySelector<HTMLElement>(".ode-orbit-ring")!;
     const ics = [...root.querySelectorAll<HTMLElement>(".ode-orbit-ic")];
+    const after = sec.querySelector<HTMLElement>(".ode-ep-after")!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const cl = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
     const sm = (t: number) => t * t * (3 - 2 * t);
@@ -1273,16 +1239,19 @@ splitTypes.forEach((char,i) => {
       const r = sec.getBoundingClientRect(), vh = innerHeight;
       if (r.bottom < 0 || r.top > vh) return;
       const p = reduce ? 0.5 : cl((vh - r.top) / (vh + r.height));
-      const W = r.width, H = r.height, R = Math.min(W * 0.3, 430), n = ics.length;
+      const W = r.width, H = r.height, R = Math.min(W * 0.25, 360), n = ics.length;
       line.style.transform = `scaleY(${reduce ? 1 : sm(cl(p * 2.2))})`;
-      ring.style.opacity = String(reduce ? 1 : cl((p - 0.25) * 4));
+      ring.style.opacity = String(reduce ? 1 : cl((p - 0.2) * 4));
+      const k = reduce ? 1 : cl((p - 0.3) / 0.15);                     // the sentence and the button
+      after.style.opacity = String(k);
+      after.style.transform = `translateY(${(1 - k) * 14}px)`;
       ics.forEach((el, i) => {
-        const a = p * Math.PI * 5 + (i * Math.PI * 2) / n, d = Math.sin(a);
-        const f = (i / n + p * 1.1) % 1;                       // height along the spiral: bottom -> top
-        const fade = cl(f * 8) * cl((1 - f) * 8);              // fade out at the top before reappearing at the bottom
-        el.style.transform = `translate(${W / 2 + Math.cos(a) * R}px, ${H * (1.02 - f * 1.04)}px) translate(-50%, -50%) scale(${0.72 + 0.38 * d}) rotate(${Math.cos(a) * 18}deg)`;
-        el.style.opacity = String((d > 0 ? 1 : 0.5) * fade);
-        el.style.filter = `${d > 0 ? "" : "blur(2.5px) "}drop-shadow(0 20px 30px rgb(0 0 0 / .35))`;
+        const a = p * Math.PI * 2 * 2.2 + (i * Math.PI * 2) / n, d = Math.sin(a);
+        const f = (i / n + p * 0.9) % 1;                        // height along the spiral: bottom -> top
+        const fade = cl(f * 7) * cl((1 - f) * 7);               // fade out at the top before reappearing at the bottom
+        el.style.transform = `translate(${W / 2 + Math.cos(a) * R}px, ${H * (0.88 - f * 0.8)}px) translate(-50%, -50%) scale(${0.7 + 0.3 * d}) rotate(${Math.cos(a) * 12}deg)`;
+        el.style.opacity = String((d > 0 ? 1 : 0.32) * fade);
+        el.style.filter = `${d > 0 ? "" : "blur(3px) "}drop-shadow(0 18px 26px rgb(0 0 0 / .35))`;
         el.style.zIndex = d > 0 ? "3" : "1";
       });
     };
