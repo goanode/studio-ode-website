@@ -28,9 +28,9 @@ const aka = trick.alias ? ` (${trick.alias})` : "";
 const fit = (...options: string[]) => options.find((o) => o.length <= 160) ?? options[options.length - 1];
 const description = c
   ? fit(
-      `${trick.name}${aka} : ${c.intro.charAt(0).toLowerCase()}${c.intro.slice(1)} Niveau ${lvlN} : étapes et conseil clé.`,
-      `${trick.name}${aka} : ${c.intro.charAt(0).toLowerCase()}${c.intro.slice(1)} Niveau ${lvlN}.`,
-      `${trick.name} : ${c.intro.charAt(0).toLowerCase()}${c.intro.slice(1)}`,
+      `${trick.name}${aka}, ${c.intro.charAt(0).toLowerCase()}${c.intro.slice(1)} Niveau ${lvlN} : étapes et conseil clé.`,
+      `${trick.name}${aka}, ${c.intro.charAt(0).toLowerCase()}${c.intro.slice(1)} Niveau ${lvlN}.`,
+      `${trick.name}, ${c.intro.charAt(0).toLowerCase()}${c.intro.slice(1)}`,
     )
   : fit(`${trick.name}${aka} : ${kind} de pole dance, niveau ${lvlN}. Les étapes pas à pas, le conseil clé et les figures à maîtriser avant.`,
         `${trick.name}${aka} : ${kind} de pole dance, niveau ${lvlN}. Les étapes pas à pas et le conseil clé.`);
