@@ -29,7 +29,7 @@ const sheetLinks = [{ label: "Accueil", href: "/", on: path === "/" || path === 
   </nav>
   <div class="onav-right">
     <button type="button" class="onav-cta" data-modal-trigger="waitlist">Réserve ta place<img class="onav-heart" src={HEART} alt="" aria-hidden="true" /></button>
-    <button type="button" class="onav-menu" aria-expanded="false" aria-controls="onav-sheet"><span class="o">Menu</span><span class="c">Fermer ×</span></button>
+    <button type="button" class="onav-menu" aria-expanded="false" aria-controls="onav-sheet" aria-label="Menu"><span class="onav-mfill" aria-hidden="true"></span><span class="onav-mlab" aria-hidden="true"><span class="o">{[..."Menu"].map((ch, i) => <span class="l" style={`--i:${i}`}>{ch}</span>)}</span><span class="c">{[..."Fermer ×"].map((ch, i) => <span class="l" style={`--i:${i}`}>{ch === " " ? "\u00a0" : ch}</span>)}</span></span></button>
   </div>
 </header>
 <div class="onav-sheet" id="onav-sheet" hidden>
@@ -71,7 +71,6 @@ const sheetLinks = [{ label: "Accueil", href: "/", on: path === "/" || path === 
   .onav-heart { position: absolute; right: -.5rem; top: -.875rem; width: 1.875rem; height: auto; pointer-events: none; opacity: 0; transform: translateY(.75rem) rotate(-30deg) scale(.3); transition: transform .55s cubic-bezier(.3, 1.8, .5, 1), opacity .2s; filter: drop-shadow(0 4px 6px rgb(0 0 0 / 30%)); }
   .onav-cta:hover .onav-heart, .onav-cta:focus-visible .onav-heart { opacity: 1; transform: translateY(-.25rem) rotate(12deg) scale(1); }
   .onav-menu { display: none; padding: .5rem 0; border: 0; background: none; color: inherit; font: inherit; font-size: .9375rem; letter-spacing: .01em; cursor: pointer; }
-  .onav-menu .c { display: none; }
 
   /* full-screen menu (F3): white sheet that slides down like a curtain. Big Freight links on the left; the hovered one (or the
      current page) turns burgundy with its chrome icon sliding in before it, the others fade. A big faint number in the corner
@@ -124,8 +123,6 @@ const sheetLinks = [{ label: "Accueil", href: "/", on: path === "/" || path === 
   }
   @media (prefers-reduced-motion: reduce) { .onav-sheet, .onav-sheet .wi, .onav-icw { transition: none; } }
   html.onav-open .onav { --fg: #1f1d1e; }
-  html.onav-open .onav-menu .o { display: none; }
-  html.onav-open .onav-menu .c { display: inline; }
   html.onav-open, html.onav-open body { overflow: hidden; }
   @media (max-width: 991px) {
     .onav-links, .onav-right > .onav-cta { display: none; }
@@ -142,6 +139,19 @@ const sheetLinks = [{ label: "Accueil", href: "/", on: path === "/" || path === 
     .onav.is-compact .onav-menu, html.onav-open .onav-menu { max-width: 8rem; margin-left: 0; padding: 0 1.25rem; opacity: 1; pointer-events: auto; transform: none; border-color: color-mix(in srgb, var(--fg) 45%, transparent); background: color-mix(in srgb, var(--fg) 12%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
     .onav.is-compact .onav-menu:hover { background: #401f28; border-color: #401f28; color: #fff; }
   }
+  /* Menu -> Fermer ×: the letters roll up one after another, a burgundy fill rises from the bottom and the pill widens to fit */
+  .onav-menu { position: relative; overflow: hidden; isolation: isolate; }
+  .onav-mfill { position: absolute; inset: -1px; z-index: -1; border-radius: inherit; background: #401f28; transform: translateY(102%); transition: transform .55s cubic-bezier(.65, 0, .35, 1); }
+  .onav-mlab { display: grid; justify-items: center; width: var(--wo, auto); transition: width .6s cubic-bezier(.65, 0, .35, 1); }
+  .onav-mlab > span { grid-area: 1 / 1; display: inline-flex; overflow: hidden; padding: .12em 0; white-space: pre; }
+  .onav-mlab .l { display: inline-block; transition: transform .55s cubic-bezier(.65, 0, .35, 1) calc(var(--i) * .028s); }
+  .onav-mlab .c .l { transform: translateY(120%); }
+  html.onav-open .onav-mfill { transform: none; }
+  html.onav-open .onav-mlab { width: var(--wc, auto); }
+  html.onav-open .onav-mlab .o .l { transform: translateY(-120%); }
+  html.onav-open .onav-mlab .c .l { transform: none; transition-delay: calc(.12s + var(--i) * .028s); }
+  html.onav-open .onav .onav-menu { color: #fff; border-color: #401f28; }
+  @media (prefers-reduced-motion: reduce) { .onav-mfill, .onav-mlab, .onav-mlab .l { transition: none; } }
   /* on load the bar comes in: logo first, then the links' letters rise one link after another, then the button / Menu */
   @keyframes onav-in { from { opacity: 0; transform: translateY(-.75rem); } }
   @keyframes onav-ch { from { transform: translateY(115%); } }
@@ -206,9 +216,14 @@ const sheetLinks = [{ label: "Accueil", href: "/", on: path === "/" || path === 
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; tone(); }); }, { passive: true });
   new MutationObserver(tone).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   tone();
+  // the label's width eases between "Menu" and "Fermer ×" (measured once the font is in)
+  const lab = btn.querySelector(".onav-mlab");
+  const measure = () => { lab.style.setProperty("--wo", btn.querySelector(".onav-mlab .o").scrollWidth + "px"); lab.style.setProperty("--wc", btn.querySelector(".onav-mlab .c").scrollWidth + "px"); };
+  measure(); document.fonts && document.fonts.ready.then(measure);
   // mobile menu
   const set = (open) => {
     btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "Fermer le menu" : "Menu");
     document.documentElement.classList.toggle("onav-open", open);
     tone();
     if (window.lenis) open ? lenis.stop() : lenis.start();
