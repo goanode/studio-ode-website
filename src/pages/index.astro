@@ -1164,17 +1164,30 @@ import WaitlistModal from "../components/WaitlistModal.astro";
     rail.addEventListener("scroll", () => requestAnimationFrame(mark), { passive: true }); mark();
   });
   </script>
-  <script is:inline src="/vendor/Flip.min.js"></script>
   <script is:inline>
-  // course filters (All / Poledance / Flexibility / Flow / Strength) work like the Figures filters:
-  // the chosen pill stays burgundy, the other classes fade and shrink away and the rest glide into place (GSAP Flip), slider back to the start.
+  // course filters (All / Poledance / Flexibility / Flow / Strength): the chosen pill stays burgundy, the other classes fade and
+  // shrink away, the slider goes back to the start, and every class that stays is revealed again,
+  // one after the other: the photo opens from the bottom up while it settles from a slight zoom, and the text rises in after it.
   addEventListener("load", () => {
     const btns = [...document.querySelectorAll(".ode-course-filters [data-filter]")];
     const el = document.querySelector("#cours .slider_element");
     if (!btns.length || !el) return;
     const slides = [...el.querySelectorAll(".card_classes_wrap")];
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let cur = "", tl;
+    let cur = "", tl, rv;
+    const R = "round 1rem";
+    const reveal = (cards, delay) => {
+      if (rv) rv.progress(1).kill();
+      rv = gsap.timeline({ delay, onComplete: () => gsap.set([...cards, ...cards.flatMap(parts).flat()], { clearProps: "opacity,clipPath,transform" }) });
+      cards.forEach((c, i) => {
+        const [group, imgs, text] = parts(c), t = i * .09;
+        rv.fromTo(c, { opacity: 0 }, { opacity: 1, duration: .3, ease: "power1.out" }, t)
+          .fromTo(group, { clipPath: `inset(100% 0% 0% 0% ${R})` }, { clipPath: `inset(0% 0% 0% 0% ${R})`, duration: .9, ease: "power3.inOut" }, t)
+          .fromTo(imgs, { scale: 1.14 }, { scale: 1, duration: 1.3, ease: "expo.out" }, t)
+          .fromTo(text, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .6, ease: "expo.out", stagger: .05 }, t + .38);
+      });
+    };
+    const parts = (c) => [c.querySelector(".card_classes_group"), [...c.querySelectorAll(".card_classes_img")], [...c.querySelectorAll(".card_classes_content, .card_classes_teacher")]];
     const apply = (v) => {
       slides.forEach((s) => { s.style.display = !v || s.dataset.category === v || "categoryAll" in s.dataset ? "" : "none"; });
       const sw = el.swiper; // may not exist yet if the slider hasn't been reached
@@ -1185,15 +1198,13 @@ import WaitlistModal from "../components/WaitlistModal.astro";
       if (v === cur) return;
       cur = v;
       btns.forEach((x) => { x.setAttribute("aria-pressed", String(x === b)); x.closest(".button_main_wrap").classList.toggle("is-on", x === b); });
-      if (reduce || !window.Flip || !window.gsap) { apply(v); return; }
-      if (tl) tl.progress(1);
-      const state = Flip.getState(slides);
-      apply(v);
-      tl = Flip.from(state, {
-        duration: .7, ease: "power3.inOut", absolute: true, stagger: .012, prune: true,
-        onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: .92 }, { opacity: 1, scale: 1, duration: .5, ease: "power2.out", delay: .15 }),
-        onLeave: (els) => gsap.to(els, { opacity: 0, scale: .92, duration: .35, ease: "power2.in" }),
-      });
+      if (reduce || !window.gsap) { apply(v); return; }
+      if (tl) tl.progress(1).kill();
+      // 1) the classes that don't match fade and shrink away, 2) the row updates in place, 3) what stays is revealed again
+      const out = slides.filter((s) => s.style.display !== "none" && !(!v || s.dataset.category === v || "categoryAll" in s.dataset));
+      tl = gsap.timeline({ onComplete: () => gsap.set(out, { clearProps: "opacity,transform" }) });
+      if (out.length) tl.to(out, { opacity: 0, scale: .94, duration: .3, ease: "power2.in" });
+      tl.add(() => { apply(v); reveal(slides.filter((s) => s.style.display !== "none"), 0); });
     }));
     btns[0].closest(".button_main_wrap").classList.add("is-on");
   });
