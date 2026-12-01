@@ -18,11 +18,24 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const c = content[trick.slug];
 const kind = trick.category === "Inversion" ? "une inversion" : trick.category === "Sol" ? "un mouvement au sol" : trick.category === "Rotation" ? "une rotation" : trick.category === "Montée" ? "une montée" : trick.category === "Assise" ? "une assise" : "une figure tenue";
 const lvl = trick.level.toLowerCase();
+// "niveau" is masculine: niveau débutant / intermédiaire / avancé (the level names themselves stay feminine elsewhere)
+const lvlN = ({ "Débutante": "débutant", "Intermédiaire": "intermédiaire", "Avancée": "avancé" } as const)[trick.level];
 // SEO: every page names the figure, its alias, "pole dance", its level and Lille
-const intro = c?.intro ?? `${trick.name}${trick.alias ? `, aussi appelée « ${trick.alias} »,` : ""} est ${kind} de pole dance de niveau ${lvl}, enseignée en cours au studio Ode à Lille.`;
+const intro = c?.intro ?? `${trick.name}${trick.alias ? `, aussi appelée « ${trick.alias} »,` : ""} est ${kind} de pole dance de niveau ${lvlN}, enseignée en cours au studio Ode à Lille.`;
 // the catalogue aims at pole dancers everywhere (not only Lille): "how to do X in pole dance", steps, tips, level
 const aka = trick.alias ? ` (${trick.alias})` : "";
-const description = `${trick.name}${aka} en pole dance, niveau ${lvl} : ${c ? c.intro + " " : ""}Les étapes, le conseil clé et les figures à maîtriser avant.`;
+// meta description (aim: under ~160 characters so Google shows it whole): the figure's name, what it is, its level, what the page gives
+const fit = (...options: string[]) => options.find((o) => o.length <= 160) ?? options[options.length - 1];
+const description = c
+  ? fit(
+      `${trick.name}${aka} : ${c.intro.charAt(0).toLowerCase()}${c.intro.slice(1)} Niveau ${lvlN} : étapes et conseil clé.`,
+      `${trick.name}${aka} : ${c.intro.charAt(0).toLowerCase()}${c.intro.slice(1)} Niveau ${lvlN}.`,
+      `${trick.name} : ${c.intro.charAt(0).toLowerCase()}${c.intro.slice(1)}`,
+    )
+  : fit(`${trick.name}${aka} : ${kind} de pole dance, niveau ${lvlN}. Les étapes pas à pas, le conseil clé et les figures à maîtriser avant.`,
+        `${trick.name}${aka} : ${kind} de pole dance, niveau ${lvlN}. Les étapes pas à pas et le conseil clé.`);
+// title: under ~60 characters so it isn't cut off in Google
+const title = [`${trick.name} en pole dance : étapes et conseils | Studio ODE`, `${trick.name} en pole dance : étapes | Studio ODE`, `${trick.name} en pole dance | Studio ODE`].find((t) => t.length <= 60) ?? `${trick.name} | Studio ODE`;
 // internal links: figures to master first, then others of the same level (same type first)
 const bySlug = Object.fromEntries(tricks.map((t) => [t.slug, t]));
 const pre = (c?.pre ?? []).map((sl) => bySlug[sl]).filter(Boolean);
@@ -37,7 +50,7 @@ const last = _w.pop();
 const head = _w.length ? _w.join(" ") + " " : "";
 ---
 
-<BaseLayout title={`${trick.name} en pole dance : étapes et conseils (${lvl}) | Ode`} viewTransition="trick-main" description={description} wfPage="6a96e3c256f4431a13f9f238">
+<BaseLayout title={title} viewTransition="trick-main" description={description} wfPage="6a96e3c256f4431a13f9f238">
   <main id="main" class="page_main tp u-theme-light">
     <a class="back" href="/figures" data-back><span aria-hidden="true">←</span> Toutes les figures</a>
     <div class="cols">

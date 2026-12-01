@@ -38,7 +38,7 @@ const cset = (src: string) => {
 const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((c) => !c[2]).sort((a, b) => b[0] - a[0]).slice(0, 2).map((c) => c[1]));
 ---
 
-<BaseLayout title="Figures de pole dance par niveau : étapes et conseils | Ode" viewTransition="fg-grid" description={`Le catalogue des figures de pole dance : ${tricks.length} figures de débutante à avancée (chair spin, superman, ayesha…), avec les étapes et conseils pour les réussir.`} wfPage="6a96e3c256f4431a13f9f238">
+<BaseLayout title="Figures de pole dance : étapes et conseils | Studio ODE" viewTransition="fg-grid" description={`Le catalogue des figures de pole dance : ${tricks.length} figures de débutante à avancée (chair spin, superman, ayesha…), avec les étapes et conseils pour les réussir.`} wfPage="6a96e3c256f4431a13f9f238">
   <main id="main" class="page_main fx u-theme-light">
     <section class="hero" aria-label="Figures">
       <div class="col">
