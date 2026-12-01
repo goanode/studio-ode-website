@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import WaitlistModal from "../components/WaitlistModal.astro";
 // the chrome footer letters for the "ODE STUDIO" section, with their width / height
-const PIN_LETTERS: [string, number][] = [["O", 0.9756], ["D", 1.0499], ["E", 0.8949], ["S", 0.7162], ["T", 0.8949], ["U", 1.0243], ["D", 1.0499], ["I", 0.625], ["O", 0.9756]];
+const PIN_LETTERS: [string, number][] = [["O", 0.9756], ["D", 1.0499], ["E", 0.8949]];
 ---
 
 <BaseLayout viewTransition="main" title="Cours de pole dance proche de Lille | Studio ODE" description="Ode, studio de pole dance proche de Lille : cours de débutante à avancée, pole flow, souplesse et renforcement, en petit groupe. Ouverture à l’été 2027." wfPage="6a96e3c256f4431a13f9f238" flutedGlass>
@@ -193,8 +193,8 @@ const PIN_LETTERS: [string, number][] = [["O", 0.9756], ["D", 1.0499], ["E", 0.8
         </div>
       </div>
     </section>
-    <!-- "ODE STUDIO" (locked while you scroll): giant chrome ODE slides in from the left and STUDIO from the right on a light
-         background and shrink into the title; each letter turns into a window on the photo, the photo spreads out, the chrome
+    <!-- "ODE" (locked while you scroll): giant chrome letters come in on a light background (O from the left, D from below,
+         E from the right) and shrink into the word; each letter turns into a window on the photo, the photo spreads out, the chrome
          letters come back on top, then the two sentences and the buttons appear. Then the page carries on. -->
     <section class="ode-pin" data-ode-pin aria-label="Ode Studio, studio de pole dance proche de Lille">
       <div class="ode-pin-stage">
@@ -1261,8 +1261,8 @@ splitTypes.forEach((char,i) => {
       if (r.bottom < 0 || r.top > vh) return;
       const p = reduce ? 1 : cl(-r.top / Math.max(1, r.height - vh));
       const W = stage.clientWidth, S = stage.clientHeight;
-      const H = Math.min(S * 0.19, (W * 0.88) / 4.9);                 // final letter height: fits "STUDIO" on phones
-      // the final title on two lines: ODE / STUDIO
+      const H = Math.min(S * 0.34, (W * 0.8) / 2.75);                 // final letter height: "ODE" fits the width on phones
+      // the final word, one line
       const row = (from: number, to: number, cy: number) => {
         const ov = 0.09 * H; let total = -ov * (to - from - 1);
         for (let i = from; i < to; i++) total += ars[i] * H;
@@ -1270,17 +1270,18 @@ splitTypes.forEach((char,i) => {
         for (let i = from; i < to; i++) { const w = ars[i] * H; out.push([x + w / 2, cy]); x += w - ov; }
         return out;
       };
-      const fin = [...row(0, 3, S / 2 - 0.58 * H), ...row(3, 9, S / 2 + 0.58 * H)];
+      const fin = row(0, 3, S / 2);
       const t = io(cl(p / 0.42));                                       // slide in + shrink
       const sp = sm(cl((p - 0.56) / 0.12));                             // the photo spreads out
       const back = sm(cl((p - 0.68) / 0.1));                            // chrome comes back on top
       const end = cl((p - 0.82) / 0.1);                                 // sentences + buttons
       const bg = Math.max(W, S), bx = (W - bg) / 2, by = (S - bg) * 0.3;  // the photo as "cover", 50% 30%
       els.forEach((el, i) => {
-        const left = i < 3, g = 1 + (1 - t) * 1.6;
+        const g = 1 + (1 - t) * 1.6;
         const [fx, fy] = fin[i];
-        const cx = fx + (fx - W / 2) * (g - 1) + (1 - t) * (left ? -1 : 1) * W * 1.05;
-        const cy = fy + (fy - S / 2) * (g - 1);
+        const from = [[-1, 0], [0, 1], [1, 0]][i];                       // O from the left, D from below, E from the right
+        const cx = fx + (fx - W / 2) * (g - 1) + (1 - t) * from[0] * W * 1.05;
+        const cy = fy + (fy - S / 2) * (g - 1) + (1 - t) * from[1] * S * 1.1;
         const h = H * g, w = ars[i] * h, x = cx - w / 2, y = cy - h / 2;
         const ph = sm(cl((p - 0.42 - i * 0.012) / 0.1));
         el.style.width = w + "px"; el.style.height = h + "px";
