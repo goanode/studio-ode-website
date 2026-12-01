@@ -42,7 +42,7 @@ const sheetLinks = [{ label: "Accueil", href: "/", on: path === "/" || path === 
   </div>
   <div class="onav-foot">
     <span>Studio de pole dance · Lille</span>
-    <span class="onav-soc"><span>Instagram</span><span>TikTok</span></span>
+    <span class="onav-soc"><a href="https://www.instagram.com/ode.polestudio" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@studio.ode" target="_blank" rel="noopener">TikTok</a></span>
     <span class="onav-cr"><i class="onav-dot"></i>©2026</span>
   </div>
 </div>
@@ -110,6 +110,8 @@ const sheetLinks = [{ label: "Accueil", href: "/", on: path === "/" || path === 
   .onav-sheet:has(li:nth-child(4) a:is(:hover, :focus-visible)) .onav-num::after { content: "04"; }
   .onav-foot { display: grid; grid-template-columns: 1fr auto; row-gap: .625rem; align-items: center; font-size: .625rem; letter-spacing: .08em; text-transform: uppercase; }
   .onav-soc { grid-column: 1 / -1; order: -1; display: flex; gap: 1.25rem; }
+  .onav-soc a { color: inherit; text-decoration: none; transition: opacity .3s; }
+  .onav-soc a:hover, .onav-soc a:focus-visible { opacity: .6; }
   .onav-cr { justify-self: end; display: flex; align-items: center; gap: .625rem; }
   .onav-dot { width: .5rem; height: .5rem; border-radius: 50%; background: #401f28; }
   @media (min-width: 992px) {
