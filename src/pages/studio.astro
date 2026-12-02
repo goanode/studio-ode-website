@@ -79,10 +79,10 @@ const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.w
     s.onerror = () => section.classList.add("is-arrived", "no-map");
     document.head.appendChild(s);
 
-    // "Ode Argent": brushed silver like the studio walls, white streets, with burgundy touches (main roads, borders, place names, the studio area)
-    const C = { land: "#efeded", block: "#e4e1e2", edge: "#d6d1d3", street: "#ffffff", casing: "#d1ccce", water: "#d7d5d9", park: "#e9e7e5", rail: "#c4bfc1", label: "#8a8486", halo: "#f3f1f1", wine: "#401f28", roof: "#ebe8e9",
-      // subtle burgundy details: main roads in a pale wine, country borders and city names in wine
-      road: "#d8b2bc", border: "#9a5266", region: "#dcc4ca", place: "#6e3443" };
+    // "Ode Argent": chrome and steel silver, white streets and borders; the only colour is the burgundy studio area
+    const C = { land: "#e6e7e9", block: "#dfe1e4", edge: "#cfd3d7", street: "#ffffff", casing: "#cdd1d5", water: "#b4b9c0", park: "#e2e4e6", rail: "#c0c4c9", label: "#80858b", halo: "#f4f5f6", wine: "#401f28", roof: "#e9ebed",
+      // chrome details: white borders and main roads like polished highlights, place names in steel grey
+      road: "#f7f8f9", border: "#ffffff", region: "#f3f4f5", place: "#5c6168" };
 
     // the area where the studio will be: a 7.5 km circle. The address isn't known, so the map never zooms in closer
     // than the zoom where the whole circle still fits on screen (otherwise the pin would look like an exact street).
@@ -118,6 +118,10 @@ const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.w
         cooperativeGestures: small(),
         maxPitch: 70,
       });
+
+      // a chrome shine over the turning globe (highlight top left, darker rim); it fades as soon as we fly down
+      const sheen = document.createElement("div"); sheen.className = "st-sheen"; sheen.setAttribute("aria-hidden", "true");
+      map.getCanvas().after(sheen);
 
       map.on("style.load", () => {
         if (useMapbox) map.setFog({ color: "#ffffff", "high-color": "#eceaeb", "horizon-blend": 0.1, "space-color": "#f2f1f1", "star-intensity": 0 });
@@ -199,7 +203,7 @@ const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.w
       };
       map.on("moveend", () => spinning && spin());
       const fly = (dur) => {
-        spinning = false; flown = true;
+        spinning = false; flown = true; section.classList.add("is-flying");
         if (!dur) { map.jumpTo(view()); section.classList.add("is-arrived"); return showPin(); }
         map.flyTo({ ...view(), duration: dur, curve: 1.5, essential: true });
         setTimeout(() => section.classList.add("is-arrived"), dur * 0.55);
@@ -221,7 +225,7 @@ const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.w
       // click the pin: fly back to the studio view, the whole circle in sight
       const toPin = (e) => {
         e.stopPropagation();
-        spinning = false; flown = true; section.classList.add("is-arrived");
+        spinning = false; flown = true; section.classList.add("is-arrived", "is-flying");
         map.flyTo({ ...view(), duration: reduce ? 0 : 2400, curve: 1.4, essential: true });
       };
       pin.addEventListener("click", toPin);
@@ -236,6 +240,13 @@ const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.w
     background: radial-gradient(ellipse 70% 60% at 50% 44%, #ffffff 0%, #f3f2f2 55%, #e7e5e6 100%); }
   .st-map, .st-map.maplibregl-map, .st-map.mapboxgl-map { position: absolute; inset: 0; width: 100%; height: 100%; }
   .st-map canvas { outline: none; }
+  .st-sheen { --d: 470px; position: absolute; left: 50%; top: 50%; width: var(--d); height: var(--d); transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; transition: opacity .6s ease;
+    background:
+      radial-gradient(circle at 34% 28%, rgb(255 255 255 / .9) 0%, rgb(255 255 255 / .35) 14%, rgb(255 255 255 / 0) 32%),
+      radial-gradient(circle at 70% 78%, rgb(255 255 255 / .35) 0%, rgb(255 255 255 / 0) 22%),
+      radial-gradient(circle closest-side, rgb(40 44 50 / 0) 58%, rgb(40 44 50 / .16) 82%, rgb(40 44 50 / .32) 96%, rgb(40 44 50 / 0) 100%); }
+  @media (max-width: 767px) { .st-sheen { --d: 218px; } }
+  .st.is-flying .st-sheen, .st.is-arrived .st-sheen { opacity: 0; }
   .st-haze { position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: linear-gradient(to bottom, #fff 0%, rgb(255 255 255 / .85) 9%, rgb(255 255 255 / 0) 28%, rgb(255 255 255 / 0) 52%, rgb(255 255 255 / .78) 78%, #fff 100%);
     opacity: 0; transition: opacity 1.4s ease; }
