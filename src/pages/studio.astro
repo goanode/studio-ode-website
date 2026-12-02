@@ -79,10 +79,8 @@ const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.w
     s.onerror = () => section.classList.add("is-arrived", "no-map");
     document.head.appendChild(s);
 
-    // "Ode Argent": chrome and steel silver, white streets and borders; the only colour is the burgundy studio area
-    const C = { land: "#e6e7e9", block: "#dfe1e4", edge: "#cfd3d7", street: "#ffffff", casing: "#cdd1d5", water: "#b4b9c0", park: "#e2e4e6", rail: "#c0c4c9", label: "#80858b", halo: "#f4f5f6", wine: "#401f28", roof: "#e9ebed",
-      // chrome details: white borders and main roads like polished highlights, place names in steel grey
-      road: "#f7f8f9", border: "#ffffff", region: "#f3f4f5", place: "#5c6168" };
+    // "Ode Argent": brushed silver like the studio walls, white streets, the only colour is the burgundy studio area
+    const C = { land: "#efeded", block: "#e4e1e2", edge: "#d6d1d3", street: "#ffffff", casing: "#d1ccce", water: "#d7d5d9", park: "#e9e7e5", rail: "#c4bfc1", label: "#8a8486", halo: "#f3f1f1", wine: "#401f28", roof: "#ebe8e9" };
 
     // the area where the studio will be: a 7.5 km circle. The address isn't known, so the map never zooms in closer
     // than the zoom where the whole circle still fits on screen (otherwise the pin would look like an exact street).
@@ -119,10 +117,6 @@ const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.w
         maxPitch: 70,
       });
 
-      // a chrome shine over the turning globe (highlight top left, darker rim); it fades as soon as we fly down
-      const sheen = document.createElement("div"); sheen.className = "st-sheen"; sheen.setAttribute("aria-hidden", "true");
-      map.getCanvas().after(sheen);
-
       map.on("style.load", () => {
         if (useMapbox) map.setFog({ color: "#ffffff", "high-color": "#eceaeb", "horizon-blend": 0.1, "space-color": "#f2f1f1", "star-intensity": 0 });
         else {
@@ -149,12 +143,11 @@ const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.w
             if (/water|river|canal|stream/.test(id)) set("setPaintProperty", l.id, "line-color", C.water);
             else if (/rail/.test(id)) set("setPaintProperty", l.id, "line-color", C.rail);
             else if (/case|casing|outline/.test(id)) set("setPaintProperty", l.id, "line-color", C.casing);
-            else if (/admin|boundary/.test(id)) set("setPaintProperty", l.id, "line-color", /_2|country|admin_0|level-2/.test(id) ? C.border : C.region);
-            else if (/motorway|trunk|primary|major/.test(id)) set("setPaintProperty", l.id, "line-color", C.road);
+            else if (/admin|boundary/.test(id)) set("setPaintProperty", l.id, "line-color", C.casing);
             else if (/road|street|highway|bridge|tunnel|motorway|trunk|primary|secondary|tertiary|minor|service|path|link|transportation|ferry|aeroway/.test(id)) set("setPaintProperty", l.id, "line-color", C.street);
           } else if (t === "symbol") {
             if (/poi|transit|station|airport|aerodrome|shield|ref|number|housenum|oneway|ferry|rail/.test(id)) set("setLayoutProperty", l.id, "visibility", "none");
-            else { set("setPaintProperty", l.id, "text-color", /place|country|city|capital|town/.test(id) ? C.place : C.label); set("setPaintProperty", l.id, "text-halo-color", C.halo); set("setPaintProperty", l.id, "text-halo-width", 1.5); set("setPaintProperty", l.id, "icon-opacity", 0); }
+            else { set("setPaintProperty", l.id, "text-color", C.label); set("setPaintProperty", l.id, "text-halo-color", C.halo); set("setPaintProperty", l.id, "text-halo-width", 1.5); set("setPaintProperty", l.id, "icon-opacity", 0); }
           } else if (t === "fill-extrusion") map.removeLayer(l.id);
         }
       };
@@ -203,7 +196,7 @@ const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.w
       };
       map.on("moveend", () => spinning && spin());
       const fly = (dur) => {
-        spinning = false; flown = true; section.classList.add("is-flying");
+        spinning = false; flown = true;
         if (!dur) { map.jumpTo(view()); section.classList.add("is-arrived"); return showPin(); }
         map.flyTo({ ...view(), duration: dur, curve: 1.5, essential: true });
         setTimeout(() => section.classList.add("is-arrived"), dur * 0.55);
@@ -225,7 +218,7 @@ const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.w
       // click the pin: fly back to the studio view, the whole circle in sight
       const toPin = (e) => {
         e.stopPropagation();
-        spinning = false; flown = true; section.classList.add("is-arrived", "is-flying");
+        spinning = false; flown = true; section.classList.add("is-arrived");
         map.flyTo({ ...view(), duration: reduce ? 0 : 2400, curve: 1.4, essential: true });
       };
       pin.addEventListener("click", toPin);
@@ -240,13 +233,6 @@ const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.w
     background: radial-gradient(ellipse 70% 60% at 50% 44%, #ffffff 0%, #f3f2f2 55%, #e7e5e6 100%); }
   .st-map, .st-map.maplibregl-map, .st-map.mapboxgl-map { position: absolute; inset: 0; width: 100%; height: 100%; }
   .st-map canvas { outline: none; }
-  .st-sheen { --d: 470px; position: absolute; left: 50%; top: 50%; width: var(--d); height: var(--d); transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; transition: opacity .6s ease;
-    background:
-      radial-gradient(circle at 34% 28%, rgb(255 255 255 / .9) 0%, rgb(255 255 255 / .35) 14%, rgb(255 255 255 / 0) 32%),
-      radial-gradient(circle at 70% 78%, rgb(255 255 255 / .35) 0%, rgb(255 255 255 / 0) 22%),
-      radial-gradient(circle closest-side, rgb(40 44 50 / 0) 58%, rgb(40 44 50 / .16) 82%, rgb(40 44 50 / .32) 96%, rgb(40 44 50 / 0) 100%); }
-  @media (max-width: 767px) { .st-sheen { --d: 218px; } }
-  .st.is-flying .st-sheen, .st.is-arrived .st-sheen { opacity: 0; }
   .st-haze { position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: linear-gradient(to bottom, #fff 0%, rgb(255 255 255 / .85) 9%, rgb(255 255 255 / 0) 28%, rgb(255 255 255 / 0) 52%, rgb(255 255 255 / .78) 78%, #fff 100%);
     opacity: 0; transition: opacity 1.4s ease; }
