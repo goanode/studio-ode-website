@@ -79,8 +79,10 @@ const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.w
     s.onerror = () => section.classList.add("is-arrived", "no-map");
     document.head.appendChild(s);
 
-    // "Ode Argent": brushed silver like the studio walls, white streets, the only colour is the burgundy studio area
-    const C = { land: "#efeded", block: "#e4e1e2", edge: "#d6d1d3", street: "#ffffff", casing: "#d1ccce", water: "#d7d5d9", park: "#e9e7e5", rail: "#c4bfc1", label: "#8a8486", halo: "#f3f1f1", wine: "#401f28", roof: "#ebe8e9" };
+    // "Ode Argent": brushed silver like the studio walls, white streets, with burgundy touches (main roads, borders, place names, the studio area)
+    const C = { land: "#efeded", block: "#e4e1e2", edge: "#d6d1d3", street: "#ffffff", casing: "#d1ccce", water: "#d7d5d9", park: "#e9e7e5", rail: "#c4bfc1", label: "#8a8486", halo: "#f3f1f1", wine: "#401f28", roof: "#ebe8e9",
+      // subtle burgundy details: main roads in a pale wine, country borders and city names in wine
+      road: "#d8b2bc", border: "#9a5266", region: "#dcc4ca", place: "#6e3443" };
 
     // the area where the studio will be: a 7.5 km circle. The address isn't known, so the map never zooms in closer
     // than the zoom where the whole circle still fits on screen (otherwise the pin would look like an exact street).
@@ -143,11 +145,12 @@ const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.w
             if (/water|river|canal|stream/.test(id)) set("setPaintProperty", l.id, "line-color", C.water);
             else if (/rail/.test(id)) set("setPaintProperty", l.id, "line-color", C.rail);
             else if (/case|casing|outline/.test(id)) set("setPaintProperty", l.id, "line-color", C.casing);
-            else if (/admin|boundary/.test(id)) set("setPaintProperty", l.id, "line-color", C.casing);
+            else if (/admin|boundary/.test(id)) set("setPaintProperty", l.id, "line-color", /_2|country|admin_0|level-2/.test(id) ? C.border : C.region);
+            else if (/motorway|trunk|primary|major/.test(id)) set("setPaintProperty", l.id, "line-color", C.road);
             else if (/road|street|highway|bridge|tunnel|motorway|trunk|primary|secondary|tertiary|minor|service|path|link|transportation|ferry|aeroway/.test(id)) set("setPaintProperty", l.id, "line-color", C.street);
           } else if (t === "symbol") {
             if (/poi|transit|station|airport|aerodrome|shield|ref|number|housenum|oneway|ferry|rail/.test(id)) set("setLayoutProperty", l.id, "visibility", "none");
-            else { set("setPaintProperty", l.id, "text-color", C.label); set("setPaintProperty", l.id, "text-halo-color", C.halo); set("setPaintProperty", l.id, "text-halo-width", 1.5); set("setPaintProperty", l.id, "icon-opacity", 0); }
+            else { set("setPaintProperty", l.id, "text-color", /place|country|city|capital|town/.test(id) ? C.place : C.label); set("setPaintProperty", l.id, "text-halo-color", C.halo); set("setPaintProperty", l.id, "text-halo-width", 1.5); set("setPaintProperty", l.id, "icon-opacity", 0); }
           } else if (t === "fill-extrusion") map.removeLayer(l.id);
         }
       };
