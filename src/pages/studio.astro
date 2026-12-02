@@ -118,7 +118,7 @@ const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.w
       });
 
       map.on("style.load", () => {
-        if (useMapbox) map.setFog({ color: "#ffffff", "high-color": "#eceaeb", "horizon-blend": 0.1, "space-color": "#f2f1f1", "star-intensity": 0 });
+        if (useMapbox) map.setFog({ color: "#ffffff", "high-color": "#b8798b", "horizon-blend": 0.12, "space-color": "#f2f1f1", "star-intensity": 0 });
         else {
           map.setProjection({ type: "globe" });
           map.setSky({ "sky-color": "#ffffff", "horizon-color": "#eceaeb", "fog-color": "#ffffff", "sky-horizon-blend": 0.5, "horizon-fog-blend": 0.6, "fog-ground-blend": 0.35, "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 0.7, 5, 0.3, 8, 0] });
@@ -233,6 +233,9 @@ const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.w
     background: radial-gradient(ellipse 70% 60% at 50% 44%, #ffffff 0%, #f3f2f2 55%, #e7e5e6 100%); }
   .st-map, .st-map.maplibregl-map, .st-map.mapboxgl-map { position: absolute; inset: 0; width: 100%; height: 100%; }
   .st-map canvas { outline: none; }
+  /* a soft wine glow around the turning globe (follows its edge: the canvas is see-through around it); it fades once we've flown down to Lille */
+  .st-map canvas { filter: drop-shadow(0 0 .35rem rgb(150 40 70 / .45)) drop-shadow(0 0 2rem rgb(140 36 64 / .3)) drop-shadow(0 0 6rem rgb(120 30 55 / .22)); transition: filter .8s ease; }
+  .st.is-arrived .st-map canvas { filter: none; }
   .st-haze { position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: linear-gradient(to bottom, #fff 0%, rgb(255 255 255 / .85) 9%, rgb(255 255 255 / 0) 28%, rgb(255 255 255 / 0) 52%, rgb(255 255 255 / .78) 78%, #fff 100%);
     opacity: 0; transition: opacity 1.4s ease; }
