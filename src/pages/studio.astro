@@ -118,13 +118,7 @@ const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.w
       });
 
       map.on("style.load", () => {
-        // Mapbox: a burgundy atmosphere around the globe (rosy at the rim, wine higher up), fading back to white haze as we zoom down to Lille
-        if (useMapbox) map.setFog({
-          color: ["interpolate", ["linear"], ["zoom"], 3, "#ecd6dc", 8, "#ffffff"],
-          "high-color": ["interpolate", ["linear"], ["zoom"], 3, "#8a2c46", 8, "#eceaeb"],
-          "horizon-blend": ["interpolate", ["linear"], ["zoom"], 3, 0.18, 8, 0.1],
-          "space-color": "#f2f1f1", "star-intensity": 0,
-        });
+        if (useMapbox) map.setFog({ color: "#ffffff", "high-color": "#eceaeb", "horizon-blend": 0.1, "space-color": "#f2f1f1", "star-intensity": 0 });
         else {
           map.setProjection({ type: "globe" });
           map.setSky({ "sky-color": "#ffffff", "horizon-color": "#eceaeb", "fog-color": "#ffffff", "sky-horizon-blend": 0.5, "horizon-fog-blend": 0.6, "fog-ground-blend": 0.35, "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 0.7, 5, 0.3, 8, 0] });
