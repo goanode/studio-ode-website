@@ -203,7 +203,7 @@ export const content: Record<string, TrickContent> = {
     pre: ["cupid"],
   },
   "spatchy": {
-    intro: "Une figure avancée, aussi appelée spatchcock : les pieds verrouillés sur la barre, le buste passe devant pour que la barre se cale dans le dos, jambes ouvertes.",
+    intro: "Une figure avancée, aussi appelée spatchcock : les pieds verrouillés sur la barre, le buste passe devant pour que la barre se cale dans le dos.",
     tip: "Ne lâche les mains que quand les jambes et le dos sont complètement calés : c'est le serrage des cuisses et la poitrine ouverte qui tiennent la barre.",
     steps: [
       { title: "Monte et inverse-toi", text: "Fais au moins deux montées pour avoir de la hauteur, inverse-toi et crochète une suspension solide par la jambe intérieure." },
