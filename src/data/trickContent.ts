@@ -86,6 +86,16 @@ export const content: Record<string, TrickContent> = {
       { title: "Dessine la jambe libre", text: "Garde l'autre jambe pliée, repliée ou à moitié allongée, sans descendre en grand écart. Selon la variante, tu peux attraper ton genou ou ton pied." },
     ],
   },
+  "ballerina": {
+    intro: "Une pose inspirée de l'arabesque, souvent sur barre spinning ou depuis une montée, une assise ou une prise twistée : buste ouvert, jambe arrière allongée comme en danse classique.",
+    tip: "Grandis-toi : poitrine levée, dos long et pieds pointés, c'est ce qui donne la ligne de ballerine.",
+    steps: [
+      { title: "Place ta base", text: "Pars d'une montée, d'une assise de côté ou debout à côté de la barre, la jambe intérieure ancrée ou enroulée selon ta variante." },
+      { title: "Engage ta prise", text: "Prends une prise sûre, par exemple la main ou le bras intérieur en ancrage et la main extérieure plus haut ou en prise twistée, épaules engagées." },
+      { title: "Tourne et ouvre le buste", text: "Fais pivoter le buste vers l'extérieur, loin de la barre selon la forme voulue, en levant la poitrine et en gardant le dos long." },
+      { title: "Allonge la jambe arrière", text: "Étire la jambe extérieure loin derrière toi, pied pointé, pour dessiner la ligne de danse classique. Ou adapte selon ta variante : ballerina spin, jambes croisées ou jambe attrapée." },
+    ],
+  },
   "chair-spin": {
     intro: "Une rotation assise dans le vide : genoux pliés et serrés, comme si tu t'asseyais sur une chaise invisible en tournant.",
     tip: "Pense « genoux vers la poitrine » : plus tu es compacte, plus tu tournes vite et longtemps.",
