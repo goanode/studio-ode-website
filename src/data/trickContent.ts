@@ -55,6 +55,17 @@ export const content: Record<string, TrickContent> = {
       { title: "Penche-toi en arrière", text: "Bascule doucement le haut du corps en arrière en gardant la tension dans les abdos, le pli du genou et la prise à la cheville. Les variantes plus avancées lâchent une main ou les deux." },
     ],
   },
+  "aerial-invert": {
+    intro: "La première inversion sans toucher le sol : depuis la barre, tu montes les hanches au-dessus des épaules pour passer tête en bas, avec contrôle.",
+    tip: "Pas d'élan ni de coup de jambe : ce sont les hanches qui montent vers les mains, portées par le dos et les abdos.",
+    steps: [
+      { title: "Place ta prise", text: "Monte à la barre ou pars d'un stronghold ou d'une assise. Main du haut plus haut sur la barre, bras du bas dans ta prise d'inversion habituelle (avant-bras ou coude engagé), épaules basses, loin des oreilles." },
+      { title: "Engage le haut du corps et le gainage", text: "Tire vers le bas et légèrement vers la barre avec les bras et le dos, en serrant abdos et fessiers." },
+      { title: "Monte les hanches", text: "Ramène les genoux vers la poitrine ou les épaules et monte les hanches vers les mains, sans donner de coup de jambe." },
+      { title: "Bascule en douceur", text: "Emmène la tête et le haut du corps en arrière dans un arc contrôlé, pendant que les hanches passent au-dessus des épaules." },
+      { title: "Aligne et tiens", text: "Place les genoux ou ouvre les jambes en straddle, garde les épaules engagées (sans te laisser tomber dans les articulations), tiens un instant puis redescends avec contrôle." },
+    ],
+  },
   "chair-spin": {
     intro: "Une rotation assise dans le vide : genoux pliés et serrés, comme si tu t'asseyais sur une chaise invisible en tournant.",
     tip: "Pense « genoux vers la poitrine » : plus tu es compacte, plus tu tournes vite et longtemps.",
