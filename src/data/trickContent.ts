@@ -120,6 +120,17 @@ export const content: Record<string, TrickContent> = {
     ],
     pre: ["scorpio"],
   },
+  "aerial-shoulder-mount": {
+    intro: "Une montée en force sans toucher le sol : l'épaule calée contre la barre, tu passes sous toi pour monter les hanches au-dessus de la tête.",
+    tip: "Commence tout près du sol pour pouvoir sortir en sécurité, et vérifie la hauteur du plafond avant de monter.",
+    steps: [
+      { title: "Commence bas", text: "Entraîne-toi d'abord à quelques centimètres du sol (petite montée, ou crochet de jambe en masthead) pour pouvoir sortir en sécurité. Pense à la hauteur du plafond." },
+      { title: "Place l'épaule et la tête", text: "Pose l'arrière de l'épaule de travail haut sur la barre, dans la partie molle vers le cou (pas sur la clavicule). Décale la tête de l'autre côté et regarde vers le plafond, côté épaule." },
+      { title: "Place ta prise", text: "Reste sur ton côté et ta prise habituels. En général, la main du côté de l'épaule de travail va plus bas et l'autre plus haut, en prise cup (pouce aligné avec les doigts, pas enroulé)." },
+      { title: "Passe de l'extension au groupé", text: "L'entrée part souvent le dos plus étiré et le bassin basculé vers l'avant. Engage les dorsaux, le gainage et les omoplates pour ramener les coudes vers les hanches, puis enroule le bassin en passant sous toi pour monter." },
+      { title: "Monte et stabilise", text: "Avec un élan contrôlé, ou en montant les jambes en straddle ou les genoux, pousse les hanches vers le haut jusqu'au shoulder mount, puis stabilise-toi." },
+    ],
+  },
   "chair-spin": {
     intro: "Une rotation assise dans le vide : genoux pliés et serrés, comme si tu t'asseyais sur une chaise invisible en tournant.",
     tip: "Pense « genoux vers la poitrine » : plus tu es compacte, plus tu tournes vite et longtemps.",
