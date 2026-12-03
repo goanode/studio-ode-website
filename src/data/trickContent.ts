@@ -23,6 +23,15 @@ export const content: Record<string, TrickContent> = {
       { title: "Redescends en douceur", text: "Repose les pieds au sol avec contrôle, sans te laisser tomber." },
     ],
   },
+  "back-support-tuck": {
+    intro: "Une figure tenue dos à la barre, genoux repliés contre la poitrine : compacte, centrée et contrôlée.",
+    tip: "Ne te laisse pas pendre dans tes articulations : épaules, dos et gainage restent engagés du début à la fin.",
+    steps: [
+      { title: "Place-toi et prépare ta posture", text: "Mets-toi contre la barre, avec la peau en contact là où il faut (évite les manches qui glissent sur une barre en métal). Engage épaules, dos et gainage, poitrine ouverte, et bascule légèrement le bassin pour laisser la place aux genoux sans te pencher en avant." },
+      { title: "Monte sur la pointe des pieds", text: "Tire et engage dans les bras et les épaules en montant sur la pointe des pieds. Transfère ton poids en douceur, sans sauter dans la figure." },
+      { title: "Replie les genoux", text: "Monte d'abord un genou vers la poitrine pour tester ton équilibre, puis rejoins-le avec le second en position groupée. Garde le gainage actif et le corps centré pour ne pas partir en balancier." },
+    ],
+  },
   "chair-spin": {
     intro: "Une rotation assise dans le vide : genoux pliés et serrés, comme si tu t'asseyais sur une chaise invisible en tournant.",
     tip: "Pense « genoux vers la poitrine » : plus tu es compacte, plus tu tournes vite et longtemps.",
