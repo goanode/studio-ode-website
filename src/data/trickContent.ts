@@ -156,6 +156,17 @@ export const content: Record<string, TrickContent> = {
     ],
     pre: ["flatline"],
   },
+  "inverted-eagle": {
+    intro: "Une inversion en cambré, tenue par les jambes, les mains qui attrapent les chevilles : le corps s'ouvre comme un aigle, tête en bas.",
+    tip: "Ne lâche les mains que quand la prise des jambes est vraiment solide, et reprends la barre avant de défaire le verrou des jambes.",
+    steps: [
+      { title: "Inverse-toi et verrouille", text: "Passe tête en bas et prends une prise de jambe solide sur la barre (crochet du genou, ou intérieur de la cuisse et pli du genou). Vérifie que le contact des jambes tient bien avant de lâcher les mains." },
+      { title: "Descends en cambré", text: "Lâche les mains avec précaution et descends le buste dans un cambré contrôlé ou en suspension verticale. Garde le gainage actif, sans te laisser tomber d'un coup." },
+      { title: "Attrape tes chevilles", text: "Tends un bras après l'autre vers l'arrière pour trouver et tenir ta cheville ou ton pied, puis ajoute la seconde main." },
+      { title: "Ouvre en forme d'aigle", text: "Cambre le dos et ouvre les jambes largement, en aigle ou presque en grand écart, en gardant la prise des jambes active sur la barre." },
+      { title: "Sors avec contrôle", text: "Ramène les jambes ensemble, reprends la barre avec les mains avant de lâcher le verrou des jambes, et redescends en sécurité." },
+    ],
+  },
   "chair-spin": {
     intro: "Une rotation assise dans le vide : genoux pliés et serrés, comme si tu t'asseyais sur une chaise invisible en tournant.",
     tip: "Pense « genoux vers la poitrine » : plus tu es compacte, plus tu tournes vite et longtemps.",
