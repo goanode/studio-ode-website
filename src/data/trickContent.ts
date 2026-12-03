@@ -108,6 +108,18 @@ export const content: Record<string, TrickContent> = {
     ],
     pre: ["layback"],
   },
+  "flatline": {
+    intro: "Une inversion à l'horizontale : le corps forme une longue ligne parallèle au sol, tenu par la jambe, la hanche et le bras du bas.",
+    tip: "Tourne le flanc vers la barre : c'est la hanche qui porte, pas le dos posé à plat.",
+    steps: [
+      { title: "Pars de ton entrée", text: "Inverse-toi en suspension par la jambe intérieure (inside leg hang, ou butterfly), jambe bien crochetée et mains stables." },
+      { title: "Place la prise du bras du bas", text: "Fais glisser la main intérieure plus bas sur la barre, doigts vers le bas (index pointé vers le sol), et pousse activement. Épaules basses, loin des oreilles." },
+      { title: "Tourne le buste sur le côté", text: "Oriente légèrement la poitrine et le nombril vers la barre, pour que le flanc et le creux de la hanche soient en contact avec la barre plutôt que le dos à plat." },
+      { title: "Aligne le corps à l'horizontale", text: "Engage le gainage et le soutien latéral en tendant la jambe extérieure et en allongeant le buste, jusqu'à former une longue ligne parallèle au sol." },
+      { title: "Finis la ligne", text: "Quand tu es équilibrée et soutenue par la jambe, la hanche et le bras du bas, lâche la main du haut et allonge-la au-dessus de la tête, dans le prolongement du corps." },
+    ],
+    pre: ["scorpio"],
+  },
   "chair-spin": {
     intro: "Une rotation assise dans le vide : genoux pliés et serrés, comme si tu t'asseyais sur une chaise invisible en tournant.",
     tip: "Pense « genoux vers la poitrine » : plus tu es compacte, plus tu tournes vite et longtemps.",
