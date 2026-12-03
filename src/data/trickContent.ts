@@ -13,6 +13,16 @@ export interface TrickContent {
 }
 
 export const content: Record<string, TrickContent> = {
+  "air-walk": {
+    intro: "Une rotation où tu marches dans le vide autour de la barre : les jambes alternent, pointes tendues, comme une balade dans les airs.",
+    tip: "Garde les épaules basses, loin des oreilles, et le gainage actif : c'est lui qui te porte, pas seulement les bras.",
+    steps: [
+      { title: "Place tes mains", text: "Prise bracket : main du haut tendue loin au-dessus, main du bas à hauteur de hanches, et ce bras pousse légèrement pour éloigner tes hanches de la barre. Version débutante : crochète la barre avec le coude intérieur, main extérieure plus bas, index pointé vers le sol." },
+      { title: "Décolle", text: "Un petit pas ou une légère impulsion pour quitter le sol. Engage le gainage et garde les épaules basses." },
+      { title: "Marche dans les airs", text: "Ouvre légèrement le buste et les hanches sur le côté, puis alterne des pas lents avec les jambes. Pointes tendues, genoux à peine pliés." },
+      { title: "Redescends en douceur", text: "Repose les pieds au sol avec contrôle, sans te laisser tomber." },
+    ],
+  },
   "chair-spin": {
     intro: "Une rotation assise dans le vide : genoux pliés et serrés, comme si tu t'asseyais sur une chaise invisible en tournant.",
     tip: "Pense « genoux vers la poitrine » : plus tu es compacte, plus tu tournes vite et longtemps.",
