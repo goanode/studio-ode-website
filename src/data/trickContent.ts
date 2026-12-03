@@ -131,6 +131,18 @@ export const content: Record<string, TrickContent> = {
       { title: "Monte et stabilise", text: "Avec un élan contrôlé, ou en montant les jambes en straddle ou les genoux, pousse les hanches vers le haut jusqu'au shoulder mount, puis stabilise-toi." },
     ],
   },
+  "batwing": {
+    intro: "Une inversion tenue par les deux coudes, le buste ouvert loin de la barre et les jambes libres, comme des ailes de chauve-souris.",
+    tip: "Ne lâche le crochet de la jambe que quand les deux coudes tiennent et que les abdos et les obliques sont engagés.",
+    steps: [
+      { title: "Inverse-toi et crochète", text: "Inverse-toi en suspension par la jambe intérieure (ou pars d'un broken doll ou d'une suspension par la jambe extérieure, puis change), jusqu'à te sentir stable et équilibrée." },
+      { title: "Passe le bras intérieur", text: "Glisse le bras intérieur jusqu'à la barre et crochète-la solidement avec le coude du bas." },
+      { title: "Place les jambes", text: "Change ou place les jambes pour que la jambe intérieure soit bien crochetée et que la jambe du dessus reste libre." },
+      { title: "Ajoute le second coude", text: "Descends le bras du haut pour crocheter aussi la barre avec ce coude." },
+      { title: "Ouvre et attrape", text: "Ouvre la poitrine loin de la barre en engageant les abdos et les obliques. Passe les mains derrière la barre pour attraper tes cuisses, puis lâche le crochet de la jambe et allonge les jambes en straddle ou en V." },
+    ],
+    pre: ["scorpio"],
+  },
   "chair-spin": {
     intro: "Une rotation assise dans le vide : genoux pliés et serrés, comme si tu t'asseyais sur une chaise invisible en tournant.",
     tip: "Pense « genoux vers la poitrine » : plus tu es compacte, plus tu tournes vite et longtemps.",
