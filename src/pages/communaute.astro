@@ -80,6 +80,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
         </div>
         <figure class="grow">
           <img src={I.big} alt="Danseuse en spin à la barre, bras ouverts, au studio de pole dance Ode proche de Lille" />
+          <img class="gb" src="/images/communaute-hero-blur.webp" alt="" aria-hidden="true" />
           <span class="dim" aria-hidden="true"></span>
         </figure>
         <div class="pil u-theme-dark" aria-label="Notre communauté">
@@ -129,7 +130,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
       const figs = [...root.querySelectorAll(".cf")];
       const slot = root.querySelector(".slot");
       const grow = root.querySelector(".grow");
-      const gimg = grow.querySelector("img");
+      const gimg = grow.querySelectorAll("img");   // the photo and its pre-blurred copy move together
       const words = [...root.querySelectorAll(".tick .w")];
       const paras = [...root.querySelectorAll(".para p")];
       const tick = root.querySelector(".tick");
@@ -174,7 +175,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
       tl.fromTo(grow, { clipPath: clipFrom }, { clipPath: "inset(0px 0px 0px 0px)", duration: 1.4, ease: "power1.inOut" }, 0)
         .fromTo(gimg, { x: () => imgFrom().x, y: () => imgFrom().y, scale: () => imgFrom().scale }, { x: 0, y: 0, scale: 1, duration: 1.4, ease: "power1.inOut" }, 0)
         .to(figs, { y: (i, el) => -innerHeight * 0.45 * +el.dataset.depth, x: (i, el) => +el.dataset.side * innerWidth * 0.06 * +el.dataset.depth, opacity: 0, duration: 1.2, ease: "power1.in" }, 0)
-        .fromTo(".cv .dim", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power1.in" }, .2)
+        .fromTo([".cv .dim", ".cv .gb"], { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power1.in" }, .2)
         .fromTo(".cv .pil", { autoAlpha: 0 }, { autoAlpha: 1, duration: .4 }, 1.2)
 
       // the active word sits in the middle of the screen: shift the row so word k's centre lands on the screen's centre
@@ -271,7 +272,9 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
   .b-pil { position: absolute; left: 50%; bottom: 1.25rem; transform: translateX(-50%); z-index: 2; white-space: nowrap; }
   .grow { position: absolute; inset: 0; z-index: 3; margin: 0; overflow: hidden; background: var(--red); will-change: clip-path; }
   .grow img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block; transform-origin: 50% 50%; will-change: transform; }
-  .dim { position: absolute; inset: 0; background: rgb(31 29 30 / 35%); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); opacity: 0; will-change: opacity; }
+  .dim { position: absolute; inset: 0; background: rgb(31 29 30 / 35%); opacity: 0; will-change: opacity; }
+  /* the frosted look comes from a pre-blurred copy of the photo faded in on top (a live backdrop blur this size made Chrome draw seams) */
+  .grow img.gb { opacity: 0; will-change: transform, opacity; }
 
   /* 2 · pillars over the photo */
   .pil { position: absolute; inset: 0; z-index: 4; color: #fff; visibility: hidden; background: none; }
@@ -289,7 +292,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
   .still .stage { position: relative; height: auto; overflow: visible; }
   .still .col { position: relative; height: 100svh; height: 100dvh; }
   .still .grow { position: relative; height: 100svh; clip-path: none; }
-  .still .dim { opacity: 1; }
+  .still .dim, .still .gb { opacity: 1; }
   .still .pil { visibility: visible; top: 100svh; height: 100svh; }
   .still .tick { flex-direction: column; gap: .25rem; }
   .still .para, .still .slot { display: none; }

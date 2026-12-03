@@ -500,9 +500,8 @@ figure {
   background-color: color-mix(in srgb, black calc(var(--number) / 100 * 60%), transparent);
 }
 
+/* "blur" overlay: the photos behind it are pre-blurred files (…-blur.webp), so no live backdrop blur (it made Chrome draw seams) */
 .u-overlay:where(.w-variant-496db4ff-9886-22f6-4f25-34f44d73a98e) {
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
 }
 
 .u-eyebrow-wrapper {
