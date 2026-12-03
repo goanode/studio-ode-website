@@ -190,6 +190,18 @@ export const content: Record<string, TrickContent> = {
       { title: "Lâche et allonge", text: "Décroche la jambe et ouvre les deux jambes en grand écart ou en stag, hanches hautes et proches de la barre." },
     ],
   },
+  "russian-split": {
+    intro: "Un grand écart depuis le cupid : la jambe du bas verrouillée contre la barre, les hanches qui s'éloignent et la jambe du haut qui s'allonge.",
+    tip: "Garde les mains un peu plus haut que le genou du bas : à hauteur du genou ou en dessous, il devient bien plus difficile et risqué de revenir.",
+    steps: [
+      { title: "Installe ton cupid", text: "Monte par traction ou par une montée, crochète une jambe en cupid et garde les hanches à environ 45 degrés de la barre." },
+      { title: "Tourne la poitrine", text: "Tourne la poitrine loin de la barre et plie le genou de la jambe crochetée pour que le verrou du genou tienne sans glisser." },
+      { title: "Ajuste ta prise", text: "Place les mains un peu plus haut que le genou du bas. On utilise souvent une prise cup ou en C, selon ton entrée." },
+      { title: "Pousse les hanches et allonge", text: "Presse fermement la jambe ou le pied du bas contre la barre en poussant les hanches loin d'elle, et allonge la jambe du haut vers la ligne du grand écart." },
+      { title: "Sors en sécurité", text: "Fais le mouvement à l'envers : ramène les jambes vers le cupid, garde une prise ferme et les épaules engagées, et redescends en glissant avec contrôle. Utilise un tapis de réception pendant l'apprentissage." },
+    ],
+    pre: ["cupid"],
+  },
   "chair-spin": {
     intro: "Une rotation assise dans le vide : genoux pliés et serrés, comme si tu t'asseyais sur une chaise invisible en tournant.",
     tip: "Pense « genoux vers la poitrine » : plus tu es compacte, plus tu tournes vite et longtemps.",
