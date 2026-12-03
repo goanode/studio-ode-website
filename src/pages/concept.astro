@@ -33,6 +33,12 @@ const COL: [string, number, number, number, number, boolean, boolean, number][] 
 ];
 // descriptions for the main collage photos (the small faded ones stay decorative)
 const ALT: Record<string, string> = {
+  "/images/figures-stargazer-p-500.webp": "Danseuse en stargazer, accrochée par le genou à la barre de pole dance",
+  "/images/please-look-at-the-first-pose----265877-w4L-p-500.webp": "Danseuse en équilibre sur la pointe des pieds, bras ouverts le long de la barre",
+  "/images/37165de30ebb4909ab52aaa06a86c422-p-500.avif": "Danseuse en noir, bras ouverts le long de la barre de pole dance",
+  "/images/evoluer-p-500.webp": "Danseuse en body bordeaux en extension à la barre, bras tendu",
+  "/images/figures/air-walk-p-500.webp": "Danseuse en air walk, une main haute sur la barre",
+  "/images/a919359daba17134b7c9ce30dbfe9490-p-500.avif": "Danseuse suspendue d'une main à la barre, jambes allongées",
   "/images/aerial-invert-p-800.webp": "Danseuse en inversion à la barre, figure de pole dance au studio Ode proche de Lille",
   "/images/communaute-p-800.webp": "Danseuse en body bordeaux qui monte à la barre de pole dance",
   "/images/communaute-hero-p-500.webp": "Danseuse en body bordeaux en extension contre la barre de pole dance",
@@ -65,7 +71,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
         <div class="col">
           {COL.map(([src, x, y, w, h, faded, hm, depth], i) => (
             <figure class:list={["cf", { faded, hm }]} data-depth={depth} data-side={x + w / 2 < 720 ? -1 : 1} style={`--x:${pct(x, 1440)};--y:${pct(y, 900)};--w:${pct(w, 1440)};--h:${pct(h, 900)}`}>
-              <img src={src} srcset={cset(src)} sizes={`(max-width: 767px) 40vw, ${(w / 14.4).toFixed(1)}vw`} alt={faded ? "" : ALT[src] ?? ""} decoding="async" loading={hm ? "lazy" : undefined} fetchpriority={lead.has(i) ? "high" : undefined} />
+              <img src={src} srcset={cset(src)} sizes={`(max-width: 767px) 40vw, ${(w / 14.4).toFixed(1)}vw`} alt={ALT[src] ?? ""} decoding="async" loading={hm ? "lazy" : undefined} fetchpriority={lead.has(i) ? "high" : undefined} />
             </figure>
           ))}
         </div>

@@ -23,6 +23,19 @@ const COL: [string, number, number, number, number, boolean, boolean, number][] 
   [IMG + "a919359daba17134b7c9ce30dbfe9490-p-500.avif", 1140, 560, 120, 160, true, false, 1.4],
   [IMG + "aerial-invert-p-500.webp", 1300, 700, 160, 200, true, true, 1.1],
 ];
+// short descriptions for the collage photos (matched by file name, whatever the size)
+const COL_ALT: Record<string, string> = {
+  "figures-stargazer": "Danseuse en stargazer, accrochée par le genou à la barre de pole dance",
+  "aerial-invert": "Danseuse en aerial invert, tête en bas à la barre",
+  "please-look-at-the-first-pose----265877-w4L": "Danseuse en équilibre sur la pointe des pieds, bras ouverts le long de la barre",
+  "37165de30ebb4909ab52aaa06a86c422": "Danseuse en noir, bras ouverts le long de la barre de pole dance",
+  "Hello-please-take-the-style-of-t-329741-ZHu": "Danseuse en noir, une main haute sur la barre, en appui sur la pointe des pieds",
+  "f830ef2fd533f1f45b6d4d1beba1face": "Danseuse en noir en extension, une jambe tendue devant elle contre la barre",
+  "Hello-please-take-the-style-of-t-391374-HCn": "Danseuse repliée tête en bas sur la barre de pole dance",
+  "please-keep-the-background--the-233555-iP0": "Danseuse en arabesque contre la barre de pole dance",
+  "a919359daba17134b7c9ce30dbfe9490": "Danseuse suspendue d'une main à la barre, jambes allongées",
+};
+const colAlt = (src: string) => COL_ALT[src.replace(IMG, "").replace(/(-p-\d+)?\.(webp|avif)$/, "")] ?? "";
 const pct = (x: number, total: number) => `${((x / total) * 100).toFixed(3)}%`;
 const srcset = (base: string) => `${base}-p-500.webp 500w, ${base}-p-800.webp 800w, ${base}.webp 1000w`;
 
@@ -44,7 +57,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
       <div class="col">
         {COL.map(([src, x, y, w, h, faded, hm, depth], i) => (
           <figure class:list={["cf", { faded, hm }]} data-depth={depth} data-side={x + w / 2 < 720 ? -1 : 1} style={`--x:${pct(x, 1440)};--y:${pct(y, 900)};--w:${pct(w, 1440)};--h:${pct(h, 900)}`}>
-            <img src={src} srcset={cset(src)} sizes={`(max-width: 767px) 40vw, ${(w / 14.4).toFixed(1)}vw`} alt="" decoding="async" loading={hm ? "lazy" : undefined} fetchpriority={lead.has(i) ? "high" : undefined} />
+            <img src={src} srcset={cset(src)} sizes={`(max-width: 767px) 40vw, ${(w / 14.4).toFixed(1)}vw`} alt={colAlt(src)} decoding="async" loading={hm ? "lazy" : undefined} fetchpriority={lead.has(i) ? "high" : undefined} />
           </figure>
         ))}
       </div>
