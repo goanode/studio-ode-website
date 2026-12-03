@@ -1,14 +1,14 @@
 ---
 // Cookie banner (CNIL): Google Analytics only loads after "Accepter", and only on the real
 // domain (studio-ode.fr), so staging visits are never counted. "Refuser" is as visible as "Accepter".
-// The choice is kept 6 months in localStorage ("odeConsent"); any element with [data-cookie-settings] (the footer's
+// The choice is kept 6 months in localStorage ("odeConsent2"; renamed when Google signals were added, so everyone is asked again); any element with [data-cookie-settings] (the footer's
 // "Cookies" link) opens the banner again. Withdrawing consent deletes the Google Analytics cookies.
 const GA_ID = "G-L4RGBZPCJV";   // Google Analytics 4 measurement ID
 const HOSTS = ["studio-ode.fr", "www.studio-ode.fr"];
 ---
 <div class="ock" id="ock" role="dialog" aria-modal="false" aria-labelledby="ock-h" aria-describedby="ock-p" hidden>
   <p class="ock-h" id="ock-h">Un petit cookie&nbsp;?<img src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></p>
-  <p class="ock-p" id="ock-p">On aimerait utiliser Google Analytics pour savoir comment le site est visité et l’améliorer. Uniquement si tu es d’accord&nbsp;: tu peux changer d’avis à tout moment via «&nbsp;Cookies&nbsp;» en bas de page. <a href="/confidentialite#cookies">En savoir plus</a></p>
+  <p class="ock-p" id="ock-p">On aimerait utiliser Google Analytics pour savoir comment le site est visité, l’améliorer et mieux connaître notre public (âge, centres d’intérêt, en statistiques globales via Google). Uniquement si tu es d’accord&nbsp;: tu peux changer d’avis à tout moment via «&nbsp;Cookies&nbsp;» en bas de page. <a href="/confidentialite#cookies">En savoir plus</a></p>
   <div class="ock-btns">
     <button type="button" class="ock-btn" data-ock="denied">Refuser</button>
     <button type="button" class="ock-btn" data-ock="granted">Accepter</button>
@@ -17,7 +17,7 @@ const HOSTS = ["studio-ode.fr", "www.studio-ode.fr"];
 
 <script is:inline define:vars={{ GA_ID, HOSTS }}>
   (() => {
-    const KEY = "odeConsent", SIX_MONTHS = 1000 * 60 * 60 * 24 * 182;
+    const KEY = "odeConsent2", SIX_MONTHS = 1000 * 60 * 60 * 24 * 182;
     const box = document.getElementById("ock");
     const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); return v && Date.now() - v.t < SIX_MONTHS ? v.c : null; } catch { return null; } };
     const save = (c) => { try { localStorage.setItem(KEY, JSON.stringify({ c, t: Date.now() })); } catch {} };
