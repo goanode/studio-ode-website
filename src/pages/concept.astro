@@ -15,6 +15,7 @@ const I = {
   r7: "/images/ea27f15c4ddd5e50ea8bd0309f3aae76-p-800.webp",
   r8: "/images/figures/air-walk-p-500.webp",
   r9: "/images/please-look-at-the-first-pose----265877-w4L-p-500.webp",
+  r10: "/images/communaute-hero-p-500.webp",
   big: "/images/please-keep-the-background--the-233555-iP0.webp",
 };
 // collage, laid out on a 1440 × 900 board: [image, x, y, w, h, faded, hidden on mobile, depth]
@@ -27,13 +28,14 @@ const COL: [string, number, number, number, number, boolean, boolean, number][] 
   [I.r8, 200, 500, 120, 150, true, true, 1.2],
   [I.r6, 430, 600, 200, 220, false, false, 1],
   [I.r7, 690, 610, 200, 290, false, true, 0.8],
-  [I.r5, 1140, 560, 120, 160, true, false, 1.4],
+  [I.r10, 1100, 520, 180, 230, false, false, 1],
   [I.r1, 1300, 700, 160, 200, true, true, 1.1],
 ];
 // descriptions for the main collage photos (the small faded ones stay decorative)
 const ALT: Record<string, string> = {
   "/images/aerial-invert-p-800.webp": "Danseuse en inversion à la barre, figure de pole dance au studio Ode proche de Lille",
   "/images/communaute-p-800.webp": "Danseuse en body bordeaux qui monte à la barre de pole dance",
+  "/images/communaute-hero-p-500.webp": "Danseuse en body bordeaux en extension contre la barre de pole dance",
   "/images/ea27f15c4ddd5e50ea8bd0309f3aae76-p-800.webp": "Danseuse repliée tête en bas sur la barre, en pleine figure de pole dance",
 };
 const pct = (x: number, total: number) => `${((x / total) * 100).toFixed(3)}%`;
