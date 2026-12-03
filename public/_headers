@@ -1,0 +1,4 @@
+# Keep the test addresses (studio-ode-website.goanrobert.workers.dev and its preview versions) out of search engines.
+# They still work for testing; only the real domain studio-ode.fr gets indexed.
+https://:sub.goanrobert.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
