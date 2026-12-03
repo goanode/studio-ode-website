@@ -179,6 +179,17 @@ export const content: Record<string, TrickContent> = {
     ],
     pre: ["allegra"],
   },
+  "pegasus": {
+    intro: "Une figure avancée tenue par le bras derrière la nuque et le coude autour de la barre, les jambes qui s'ouvrent en grand écart comme des ailes.",
+    tip: "Garde les hanches hautes et proches de la barre : si elles s'éloignent, la figure tire sur les bras.",
+    steps: [
+      { title: "Place la suspension", text: "Installe-toi dans une suspension solide par la jambe extérieure, le buste légèrement tourné vers le plafond." },
+      { title: "Place la main extérieure", text: "Monte la main extérieure derrière ta nuque ou ta tête, pour que la barre passe devant ton visage ou ton cou et que le bras et l'avant-bras puissent s'engager." },
+      { title: "Place la prise du bras intérieur", text: "Passe l'autre bras en prise de coude autour de la barre et attrape ta cuisse. C'est plus facile en commençant près de l'intérieur de la cuisse, avant de remonter vers le genou." },
+      { title: "Descends et aligne", text: "Descends légèrement dans ta prise pour engager le bras, l'avant-bras et l'épaule, sans laisser les hanches s'éloigner de la barre." },
+      { title: "Lâche et allonge", text: "Décroche la jambe et ouvre les deux jambes en grand écart ou en stag, hanches hautes et proches de la barre." },
+    ],
+  },
   "chair-spin": {
     intro: "Une rotation assise dans le vide : genoux pliés et serrés, comme si tu t'asseyais sur une chaise invisible en tournant.",
     tip: "Pense « genoux vers la poitrine » : plus tu es compacte, plus tu tournes vite et longtemps.",
