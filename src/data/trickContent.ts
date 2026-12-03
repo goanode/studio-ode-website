@@ -76,6 +76,16 @@ export const content: Record<string, TrickContent> = {
       { title: "Ouvre le buste et ajuste les mains", text: "Quand le coude et la jambe ou la hanche sont bien verrouillés, ouvre légèrement le buste loin de la barre en engageant le dos et le gainage. Attrape ta jambe, ton tibia ou ton pied, ou allonge le bras libre, seulement quand tu te sens stable." },
     ],
   },
+  "baby-jade": {
+    intro: "Une inversion tenue par l'intérieur de la cuisse et l'aisselle, la jambe libre pliée : la petite sœur du jade split, sans le grand écart.",
+    tip: "Serre l'intérieur de la cuisse contre la barre comme si tu la ramenais vers ton centre : ce sont tes adducteurs qui t'empêchent de glisser.",
+    steps: [
+      { title: "Mets-toi en position", text: "Monte ou inverse-toi en suspension par la jambe (le plus souvent une suspension par la jambe extérieure, ou Gemini), pour avoir de l'espace et du contrôle près de la barre." },
+      { title: "Verrouille la jambe intérieure", text: "Passe la jambe intérieure autour de la barre pour que l'intérieur de la cuisse soit bien collé contre elle. Ramène-la vers ton centre en engageant les adducteurs pour ne pas glisser." },
+      { title: "Place la prise du haut du corps", text: "Amène ta main vers ta hanche ou le bas du dos et serre l'aisselle et le bras contre la barre pour ancrer le buste." },
+      { title: "Dessine la jambe libre", text: "Garde l'autre jambe pliée, repliée ou à moitié allongée, sans descendre en grand écart. Selon la variante, tu peux attraper ton genou ou ton pied." },
+    ],
+  },
   "chair-spin": {
     intro: "Une rotation assise dans le vide : genoux pliés et serrés, comme si tu t'asseyais sur une chaise invisible en tournant.",
     tip: "Pense « genoux vers la poitrine » : plus tu es compacte, plus tu tournes vite et longtemps.",
