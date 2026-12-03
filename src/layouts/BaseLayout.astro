@@ -17,10 +17,17 @@ interface Props {
   viewTransition?: string;
   /** leave the footer out (the 404 page is one full-screen space) */
   footer?: boolean;
+  /** this page's name in the breadcrumb (Accueil › name), for Google's structured data */
+  crumb?: string;
+  /** extra schema.org objects for this page (JSON-LD) */
+  ld?: object[];
 }
 
-const { title, description, wfPage, flutedGlass = false, viewTransition, footer = true } = Astro.props;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const { title, description, wfPage, flutedGlass = false, viewTransition, footer = true, crumb, ld = [] } = Astro.props;
+// canonical = the clean address the site serves (/concept, not /concept.html), same as the sitemap
+const cleanPath = Astro.url.pathname.replace(/(index)?\.html$/, "").replace(/(.)\/$/, "$1");
+const is404 = cleanPath === "/404";
+const canonical = Astro.site && !is404 ? new URL(cleanPath, Astro.site) : undefined;
 // share preview image (WhatsApp, Instagram, Messenger…): needs a full address; staging until `site` is set to the real domain
 const ogImage = new URL("/og-ode-v3.jpg", Astro.site ?? "https://studio-ode-website.goanrobert.workers.dev").href;
 import CookieBanner from "../components/CookieBanner.astro";
@@ -58,6 +65,20 @@ import CookieBanner from "../components/CookieBanner.astro";
     {description && <meta name="twitter:description" content={description} />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {canonical && <link rel="canonical" href={canonical} />}
+    {is404 && <meta name="robots" content="noindex" />}
+    {(() => {
+      const base = Astro.site ?? "https://studio-ode.fr";
+      const items = [...ld];
+      if (crumb) items.push({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Accueil", item: new URL("/", base).href },
+          { "@type": "ListItem", position: 2, name: crumb, item: new URL(cleanPath, base).href },
+        ],
+      });
+      return items.length ? <script type="application/ld+json" set:html={JSON.stringify(items.length === 1 ? items[0] : items)} /> : null;
+    })()}
 
     <!-- Hide animated elements until the site's animations have set their starting state (prevents a flash) -->
     <style is:inline>html.w-mod-js:not(.w-mod-ix3) :is([random-stagger-in], .footer_bottom_letter) {visibility: hidden !important;}</style>

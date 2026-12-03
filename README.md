@@ -41,8 +41,7 @@ public/
   with her first name. A Brevo automation ("contact added to list") sends the confirmation e-mail (templates in `email/`).
   Settings are the `vars` in `wrangler.jsonc` (list ID, first-name attribute, optional "Nouvelle fondatrice" notification);
   the Brevo API key is a secret, `BREVO_API_KEY`, set in Cloudflare (Workers → studio-ode-website → Settings → Variables and secrets).
-- **Staging mode**: `public/_headers` and `public/robots.txt` tell search engines not to index the site.
-  Remove/relax both on launch day.
+- **Live on https://studio-ode.fr** (Cloudflare Workers custom domain). Search engines are allowed (`public/robots.txt`), and `src/pages/sitemap.xml.ts` lists every page.
 - **Fonts**: PP Mori is self-hosted. Instrument Sans and the other Google fonts load from Google.
   *freight-big-pro* comes from the Adobe Fonts kit `xbu1shi`. Add the new domain to that kit's allowed domains in Adobe Fonts,
   or the serif headings will fall back to a default font.

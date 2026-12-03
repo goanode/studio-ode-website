@@ -1,3 +1,4 @@
-# STAGING: blocks all crawlers. Replace with "Allow: /" on launch day.
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://studio-ode.fr/sitemap.xml

@@ -31,6 +31,8 @@ const description = c
       `${trick.name}${aka}, ${c.intro.charAt(0).toLowerCase()}${c.intro.slice(1)} Niveau ${lvlN} : étapes et conseil clé.`,
       `${trick.name}${aka}, ${c.intro.charAt(0).toLowerCase()}${c.intro.slice(1)} Niveau ${lvlN}.`,
       `${trick.name}, ${c.intro.charAt(0).toLowerCase()}${c.intro.slice(1)}`,
+      `${trick.name}${aka} en pole dance : ${kind} de niveau ${lvlN}. Les étapes pas à pas et le conseil clé.`,
+      `${trick.name} en pole dance : ${kind} de niveau ${lvlN}. Étapes et conseil clé.`,
     )
   : fit(`${trick.name}${aka} : ${kind} de pole dance, niveau ${lvlN}. Les étapes pas à pas, le conseil clé et les figures à maîtriser avant.`,
         `${trick.name}${aka} : ${kind} de pole dance, niveau ${lvlN}. Les étapes pas à pas et le conseil clé.`);
@@ -43,6 +45,33 @@ const related = tricks
   .filter((t) => t.slug !== trick.slug && t.level === trick.level && !pre.includes(t))
   .sort((a, b) => Number(b.category === trick.category) - Number(a.category === trick.category))
   .slice(0, 4);
+// structured data for Google: the breadcrumb (Accueil › Figures › name) and the steps as a HowTo
+const siteBase = Astro.site ?? "https://studio-ode-website.goanrobert.workers.dev";
+const pageUrl = new URL(`/figures/${trick.slug}`, siteBase).href;
+const ld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Accueil", item: new URL("/", siteBase).href },
+      { "@type": "ListItem", position: 2, name: "Figures", item: new URL("/figures", siteBase).href },
+      { "@type": "ListItem", position: 3, name: trick.name, item: pageUrl },
+    ],
+  },
+  ...(c
+    ? [{
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        name: `${trick.name} en pole dance`,
+        description: c.intro,
+        inLanguage: "fr",
+        url: pageUrl,
+        image: new URL(`${trick.image}-p-800.webp`, siteBase).href,
+        ...(trick.alias ? { alternateName: trick.alias } : {}),
+        step: c.steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.title, text: s.text, url: `${pageUrl}#etape-${i + 1}` })),
+      }]
+    : []),
+];
 const srcset = (base: string) => `${base}-p-500.webp 500w, ${base}-p-800.webp 800w, ${base}.webp 1024w`;
 // the title heart hangs off the last word, wherever the name wraps
 const _w = trick.name.split(" ");
@@ -74,7 +103,7 @@ const head = _w.length ? _w.join(" ") + " " : "";
         {c ? (
           <ol class="steps">
             {c.steps.map((s, i) => (
-              <li>
+              <li id={`etape-${i + 1}`}>
                 <span class="n">{pad(i + 1)}</span>
                 <div><h2 class="st">{s.title}</h2><p>{s.text}</p></div>
               </li>
@@ -107,6 +136,7 @@ const head = _w.length ? _w.join(" ") + " " : "";
   </main>
   <WaitlistModal slot="after-footer" />
   <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
     <script is:inline>
       // arriving from the catalogue with a page transition: let the photo land before the name rises
       addEventListener("pagereveal", (e) => {

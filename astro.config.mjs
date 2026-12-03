@@ -2,8 +2,8 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  // Set this to the live domain once it's known (used for canonical URLs).
-  // site: "https://www.example.com",
+  // the live domain: used for canonical URLs, share previews, structured data and the sitemap
+  site: "https://studio-ode.fr",
   build: {
     // Output /concept.html instead of /concept/index.html, matching the old Webflow URLs.
     format: "file",

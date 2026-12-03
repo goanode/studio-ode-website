@@ -1,9 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import WaitlistModal from "../components/WaitlistModal.astro";
+import { ORGANIZATION, WEBSITE, FAQ_PAGE } from "../data/seo";
 ---
 
-<BaseLayout viewTransition="main" title="Cours de pole dance proche de Lille | Studio ODE" description="Ode, studio de pole dance proche de Lille : cours de débutante à avancée, pole flow, souplesse et renforcement, en petit groupe. Ouverture à l’été 2027." wfPage="6a96e3c256f4431a13f9f238" flutedGlass>
+<BaseLayout viewTransition="main" title="Cours de pole dance proche de Lille | Studio ODE" description="Ode, studio de pole dance proche de Lille : cours de débutante à avancée, pole flow, souplesse et renforcement, en petit groupe. Ouverture à l’été 2027." ld={[ORGANIZATION, WEBSITE, FAQ_PAGE]} wfPage="6a96e3c256f4431a13f9f238" flutedGlass>
   <Fragment slot="head">
   <script is:inline>
     (() => {
