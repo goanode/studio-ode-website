@@ -143,6 +143,19 @@ export const content: Record<string, TrickContent> = {
     ],
     pre: ["scorpio"],
   },
+  "dragontail-drop": {
+    intro: "Une descente spectaculaire depuis le dragon tail : la main derrière le dos, tu lâches les jambes et tu glisses à la verticale le long de la barre, en freinant avec les bras.",
+    tip: "Le drop se contrôle avec les bras et le buste : garde la tension du tiré et du poussé jusqu'en bas.",
+    steps: [
+      { title: "Place la suspension", text: "Inverse-toi en suspension par la jambe (extérieure ou intérieure) ou en flatline, avec assez de hauteur pour le drop." },
+      { title: "Prends la prise derrière le dos", text: "Passe la main du haut (extérieure) derrière ton dos et attrape la barre, pouce vers le haut." },
+      { title: "Place le bras du bas", text: "Fais glisser la main du bas (intérieure) plus bas sur la barre pour que ce bras puisse s'appuyer et pousser loin de la barre quand tu tournes." },
+      { title: "Installe-toi en dragon tail", text: "Tourne le buste et la poitrine vers le sol et la barre, allonge ou ouvre les jambes comme tu veux, et engage activement le tiré et le poussé." },
+      { title: "Lance le drop", text: "Lâche la prise des jambes et bascule le buste vers le bas pour que la gravité t'emmène dans une descente verticale le long de la barre." },
+      { title: "Contrôle la descente", text: "Garde une tension active dans les bras et le buste pour freiner, jusqu'à ce que tes pieds arrivent près du sol. Termine accroupie ou debout." },
+    ],
+    pre: ["flatline"],
+  },
   "chair-spin": {
     intro: "Une rotation assise dans le vide : genoux pliés et serrés, comme si tu t'asseyais sur une chaise invisible en tournant.",
     tip: "Pense « genoux vers la poitrine » : plus tu es compacte, plus tu tournes vite et longtemps.",
