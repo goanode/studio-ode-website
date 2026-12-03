@@ -32,6 +32,17 @@ export const content: Record<string, TrickContent> = {
       { title: "Replie les genoux", text: "Monte d'abord un genou vers la poitrine pour tester ton équilibre, puis rejoins-le avec le second en position groupée. Garde le gainage actif et le corps centré pour ne pas partir en balancier." },
     ],
   },
+  "figurehead": {
+    intro: "Une figure tenue de côté, accrochée par le genou, l'aisselle et la cheville, le buste ouvert vers l'avant comme une figure de proue.",
+    tip: "Tout repose sur trois points : le pli du genou, l'aisselle et la cheville. Ne lâche les bras que quand les trois tiennent bien.",
+    steps: [
+      { title: "Place tes mains", text: "Debout à côté de la barre, main intérieure à hauteur du visage ou du cou, main extérieure juste au-dessus, en prise stronghold." },
+      { title: "Crochète la jambe intérieure", text: "Monte la jambe intérieure et serre le pli du genou autour de la barre, talon tiré vers les fessiers." },
+      { title: "Engage l'aisselle", text: "Tire vers le bas avec les deux bras, pousse les hanches vers la barre et cale bien la barre dans ton aisselle intérieure." },
+      { title: "Verrouille la jambe extérieure", text: "Tends la jambe extérieure vers le bas, derrière la barre, et presse le dessus du pied ou la cheville contre le métal pour créer l'opposition." },
+      { title: "Allonge les bras", text: "Quand genou, aisselle et cheville tiennent, lâche le bras extérieur pour l'ouvrir, ou tends les deux bras pour la ligne finale." },
+    ],
+  },
   "chair-spin": {
     intro: "Une rotation assise dans le vide : genoux pliés et serrés, comme si tu t'asseyais sur une chaise invisible en tournant.",
     tip: "Pense « genoux vers la poitrine » : plus tu es compacte, plus tu tournes vite et longtemps.",
