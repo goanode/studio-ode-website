@@ -42,6 +42,7 @@ public/
   Settings are the `vars` in `wrangler.jsonc` (list ID, first-name attribute, optional "Nouvelle fondatrice" notification);
   the Brevo API key is a secret, `BREVO_API_KEY`, set in Cloudflare (Workers → studio-ode-website → Settings → Variables and secrets).
 - **Live on https://studio-ode.fr** (Cloudflare Workers custom domain). Search engines are allowed (`public/robots.txt`), and `src/pages/sitemap.xml.ts` lists every page.
+- **IndexNow**: after each build of `main`, `scripts/indexnow.mjs` tells Bing & co. which pages changed (key file in `public/`).
 - **Fonts**: PP Mori is self-hosted. Instrument Sans and the other Google fonts load from Google.
   *freight-big-pro* comes from the Adobe Fonts kit `xbu1shi`. Add the new domain to that kit's allowed domains in Adobe Fonts,
   or the serif headings will fall back to a default font.
