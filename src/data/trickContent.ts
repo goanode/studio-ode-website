@@ -202,6 +202,19 @@ export const content: Record<string, TrickContent> = {
     ],
     pre: ["cupid"],
   },
+  "spatchy": {
+    intro: "Une figure avancée, aussi appelée spatchcock : les pieds verrouillés sur la barre, le buste passe devant pour que la barre se cale dans le dos, jambes ouvertes.",
+    tip: "Ne lâche les mains que quand les jambes et le dos sont complètement calés : c'est le serrage des cuisses et la poitrine ouverte qui tiennent la barre.",
+    steps: [
+      { title: "Monte et inverse-toi", text: "Fais au moins deux montées pour avoir de la hauteur, inverse-toi et crochète une suspension solide par la jambe intérieure." },
+      { title: "Place ta prise tiré-poussé", text: "Fais glisser la main du bas plus bas sur la barre, bras légèrement plié (un peu plus de 90 degrés), pour repousser le buste pendant que la main du haut tire." },
+      { title: "Place la nuque et la première jambe", text: "Cale l'arrière de la nuque ou le haut des trapèzes contre la barre. Décroche la jambe intérieure et fais glisser ce pied le long de la barre jusqu'à ce qu'il tienne bien sous ta main du haut." },
+      { title: "Amène le second pied", text: "Cambre légèrement le dos et plie-toi aux hanches (en forme de pancake) pour faire passer la jambe du bas autour et crocheter ce pied sur la barre, à côté du premier ou tout près." },
+      { title: "Passe le buste", text: "Quand les deux chevilles ou pieds sont verrouillés contre la barre, fais passer entièrement le haut du corps par l'espace devant la barre, jusqu'à ce qu'elle repose au milieu ou en bas du dos." },
+      { title: "Verrouille et lâche (optionnel)", text: "Serre l'intérieur des cuisses et ouvre la poitrine pour bien caler la barre dans ton dos. Ne lâche les mains que quand les jambes et le dos sont complètement calés." },
+    ],
+    pre: ["scorpio"],
+  },
   "chair-spin": {
     intro: "Une rotation assise dans le vide : genoux pliés et serrés, comme si tu t'asseyais sur une chaise invisible en tournant.",
     tip: "Pense « genoux vers la poitrine » : plus tu es compacte, plus tu tournes vite et longtemps.",
