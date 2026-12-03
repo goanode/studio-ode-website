@@ -167,6 +167,18 @@ export const content: Record<string, TrickContent> = {
       { title: "Sors avec contrôle", text: "Ramène les jambes ensemble, reprends la barre avec les mains avant de lâcher le verrou des jambes, et redescends en sécurité." },
     ],
   },
+  "jallegra": {
+    intro: "Une inversion avancée tenue par le coude derrière le dos, le buste ouvert et les jambes en grand écart : un mélange d'allegra et de jade split.",
+    tip: "Tout part du coude bien crocheté derrière l'épaule : ne change de jambes que quand il tient.",
+    steps: [
+      { title: "Monte et inverse-toi", text: "Monte et inverse-toi en suspension par la jambe solide. Beaucoup partent d'une suspension par la jambe intérieure, ou passent par une suspension par la jambe extérieure ou un flatline." },
+      { title: "Crochète le coude", text: "Déplace ton poids et crochète la barre avec le coude opposé (celui du bas), derrière ton dos ou ton épaule, en tournant dans l'alignement de l'allegra ou du broken doll." },
+      { title: "Change les jambes", text: "Relâche en douceur la première suspension et change de jambes : une jambe s'allonge pendant que l'autre se place autour de la barre ou vers ta prise." },
+      { title: "Verrouille le grand écart", text: "Engage le haut du dos, ouvre la poitrine et allonge les jambes en grand écart ou en V ouvert. Selon la variante, ta main attrape le pied ou la cheville, ou s'appuie contre la jambe ou le buste pour plus de stabilité." },
+      { title: "Sors avec contrôle", text: "Recrochète bien la jambe ou repasse par un broken doll avant de lâcher le coude, puis redescends en sécurité." },
+    ],
+    pre: ["allegra"],
+  },
   "chair-spin": {
     intro: "Une rotation assise dans le vide : genoux pliés et serrés, comme si tu t'asseyais sur une chaise invisible en tournant.",
     tip: "Pense « genoux vers la poitrine » : plus tu es compacte, plus tu tournes vite et longtemps.",
