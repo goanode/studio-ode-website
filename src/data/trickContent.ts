@@ -43,6 +43,18 @@ export const content: Record<string, TrickContent> = {
       { title: "Allonge les bras", text: "Quand genou, aisselle et cheville tiennent, lâche le bras extérieur pour l'ouvrir, ou tends les deux bras pour la ligne finale." },
     ],
   },
+  "stargazer": {
+    intro: "Une figure tenue en hauteur, accrochée par le genou, le buste qui part en arrière comme pour regarder les étoiles.",
+    tip: "Garde la tension partout en te penchant : abdos, pli du genou et main sur la cheville travaillent ensemble.",
+    steps: [
+      { title: "Monte", text: "Fais une ou deux montées à la barre pour avoir assez de hauteur et d'espace." },
+      { title: "Place ta prise", text: "Jambe intérieure du même côté de la barre que ton corps. Bras intérieur en prise avant-bras (ou main) à hauteur du menton ou de l'épaule, l'autre main tendue haut au-dessus." },
+      { title: "Crochète la jambe", text: "Plie les genoux, éloigne légèrement les hanches de la barre et amène la jambe extérieure vers l'avant pour crocheter fermement la barre avec le pli du genou ou le mollet." },
+      { title: "Attrape ta cheville", text: "Version débutante : attrape avec la main la cheville ou le pied de la jambe crochetée et tire-le légèrement vers toi pour plus de tenue." },
+      { title: "Descends avec contrôle", text: "Fais glisser la jambe intérieure le long de la barre jusqu'à ce que la plus grande partie de la cuisse soit en contact." },
+      { title: "Penche-toi en arrière", text: "Bascule doucement le haut du corps en arrière en gardant la tension dans les abdos, le pli du genou et la prise à la cheville. Les variantes plus avancées lâchent une main ou les deux." },
+    ],
+  },
   "chair-spin": {
     intro: "Une rotation assise dans le vide : genoux pliés et serrés, comme si tu t'asseyais sur une chaise invisible en tournant.",
     tip: "Pense « genoux vers la poitrine » : plus tu es compacte, plus tu tournes vite et longtemps.",
