@@ -96,6 +96,18 @@ export const content: Record<string, TrickContent> = {
       { title: "Allonge la jambe arrière", text: "Étire la jambe extérieure loin derrière toi, pied pointé, pour dessiner la ligne de danse classique. Ou adapte selon ta variante : ballerina spin, jambes croisées ou jambe attrapée." },
     ],
   },
+  "crescent-moon": {
+    intro: "Une figure en layback, les mains qui poussent la barre derrière la tête : le corps dessine un grand arc, comme un croissant de lune.",
+    tip: "Pense sécurité : un tapis de réception et quelqu'un qui te pare, surtout les premières fois.",
+    steps: [
+      { title: "Monte et place-toi", text: "Fais une montée pour avoir assez de hauteur, en pensant à la sécurité : de préférence avec un tapis de réception et quelqu'un pour te parer." },
+      { title: "Place la prise des jambes", text: "Croise les chevilles ou les jambes et serre fort les cuisses contre la barre pour garder ta prise." },
+      { title: "Penche-toi en arrière", text: "Bascule doucement en layback et descends le haut du corps vers le sol avec contrôle." },
+      { title: "Place les mains et pousse", text: "Pose les mains sur la barre derrière ta tête, à un endroit où tu peux bien pousser (ni trop haut ni trop bas). Tends les bras et repousse la barre en ouvrant la poitrine dans un arc." },
+      { title: "Allonge la ligne", text: "Laisse un peu descendre les jambes ou allonge-les pour dessiner la ligne en croissant de lune, en gardant la tension dans le dos, les abdos et les cuisses." },
+    ],
+    pre: ["layback"],
+  },
   "chair-spin": {
     intro: "Une rotation assise dans le vide : genoux pliés et serrés, comme si tu t'asseyais sur une chaise invisible en tournant.",
     tip: "Pense « genoux vers la poitrine » : plus tu es compacte, plus tu tournes vite et longtemps.",
