@@ -55,7 +55,6 @@ const RAW: [string, Level, Category, string?][] = [
   ["Superman", "Intermédiaire", "Figure tenue"],
   ["Aerial shoulder mount", "Avancée", "Montée"],
   ["Allegra", "Avancée", "Figure tenue", "Closed allegra"],
-  ["Annabesque", "Avancée", "Figure tenue"],
   ["Ayesha", "Avancée", "Inversion", "Inverted V, Static V"],
   ["Batwing", "Avancée", "Inversion"],
   ["Dragontail drop", "Avancée", "Inversion"],
