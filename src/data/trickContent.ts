@@ -66,6 +66,16 @@ export const content: Record<string, TrickContent> = {
       { title: "Aligne et tiens", text: "Place les genoux ou ouvre les jambes en straddle, garde les épaules engagées (sans te laisser tomber dans les articulations), tiens un instant puis redescends avec contrôle." },
     ],
   },
+  "anastasia": {
+    intro: "Une figure tenue de côté, accrochée par le coude, la hanche et la jambe, une jambe allongée et le buste ouvert loin de la barre.",
+    tip: "Ouvre le buste et lâche une main seulement quand le coude et la jambe sont bien verrouillés.",
+    steps: [
+      { title: "Monte et prends de la hauteur", text: "Fais une montée simple et contrôlée pour avoir assez de place en dessous pour glisser ou allonger les jambes. Gainage engagé, épaules actives." },
+      { title: "Engage ta prise principale", text: "Crochète ou verrouille la jambe ou la hanche intérieure et cale la barre dans le pli du coude ou le haut du bras. Glisse légèrement dans la prise si besoin, pour que la barre tienne bien au coude, à la hanche et à la jambe sans glisser." },
+      { title: "Place la ligne des jambes", text: "Selon la variante, allonge une jambe vers l'extérieur ou vers le haut (ou en grand écart) et plie ou replie l'autre pour équilibrer ton centre de gravité. Pointe les pieds pour garder la tension et des lignes nettes." },
+      { title: "Ouvre le buste et ajuste les mains", text: "Quand le coude et la jambe ou la hanche sont bien verrouillés, ouvre légèrement le buste loin de la barre en engageant le dos et le gainage. Attrape ta jambe, ton tibia ou ton pied, ou allonge le bras libre, seulement quand tu te sens stable." },
+    ],
+  },
   "chair-spin": {
     intro: "Une rotation assise dans le vide : genoux pliés et serrés, comme si tu t'asseyais sur une chaise invisible en tournant.",
     tip: "Pense « genoux vers la poitrine » : plus tu es compacte, plus tu tournes vite et longtemps.",
