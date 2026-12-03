@@ -4,7 +4,6 @@
 // The choice is kept 6 months in localStorage ("odeConsent"); any element with [data-cookie-settings] (the footer's
 // "Cookies" link) opens the banner again. Withdrawing consent deletes the Google Analytics cookies.
 const GA_ID = "G-L4RGBZPCJV";   // Google Analytics 4 measurement ID
-const GTM_ID = "GTM-N8KCSBNR";  // Google Tag Manager container: loads with the same consent as Google Analytics
 const HOSTS = ["studio-ode.fr", "www.studio-ode.fr"];
 ---
 <div class="ock" id="ock" role="dialog" aria-modal="false" aria-labelledby="ock-h" aria-describedby="ock-p" hidden>
@@ -16,7 +15,7 @@ const HOSTS = ["studio-ode.fr", "www.studio-ode.fr"];
   </div>
 </div>
 
-<script is:inline define:vars={{ GA_ID, GTM_ID, HOSTS }}>
+<script is:inline define:vars={{ GA_ID, HOSTS }}>
   (() => {
     const KEY = "odeConsent", SIX_MONTHS = 1000 * 60 * 60 * 24 * 182;
     const box = document.getElementById("ock");
@@ -32,10 +31,6 @@ const HOSTS = ["studio-ode.fr", "www.studio-ode.fr"];
       window.gtag("config", GA_ID, { cookie_expires: 60 * 60 * 24 * 395 });   // 13 months, as the CNIL recommends
       const s = document.createElement("script"); s.async = true; s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
       document.head.appendChild(s);
-      // Google Tag Manager (standard snippet), only after consent too
-      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-      const g = document.createElement("script"); g.async = true; g.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
-      document.head.appendChild(g);
     };
     // refusing after accepting: remove the Google Analytics cookies (_ga, _ga_XXXX) on this domain and its parent
     const clearGA = () => {
