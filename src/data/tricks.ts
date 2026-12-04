@@ -74,12 +74,16 @@ const RAW: [string, Level, Category, string?][] = [
 const slugify = (s: string) =>
   s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
+// figures hidden for now (no new studio photo yet): no card, no page, not in the sitemap. Remove a slug to show it again.
+export const HIDDEN = new Set(["boomerang", "crescent-moon", "cross-ankle-release", "crucifix", "inverted-crucifix", "extended-butterfly", "russian-split"]);
+
 // one photo per figure, in public/images/figures/<slug>(-p-500|-p-800).webp
-export const tricks: Trick[] = RAW.map(([name, level, category, alias]) => {
+export const allTricks: Trick[] = RAW.map(([name, level, category, alias]) => {
   const slug = slugify(name);
   const d = (dims as Record<string, { w: number; h: number; w500: number; w800: number }>)[slug];
   return { slug, name, level, category, alias, image: `/images/figures/${slug}`, imagePosition: "50% 40%", mirrored: false, ...d };
 });
+export const tricks: Trick[] = allTricks.filter((t) => !HIDDEN.has(t.slug));
 
 export const LEVELS: Level[] = ["Débutante", "Intermédiaire", "Avancée"];
 export const CATEGORIES: Category[] = (["Rotation", "Montée", "Assise", "Inversion", "Figure tenue", "Sol"] as Category[]).filter((c) => tricks.some((t) => t.category === c));
