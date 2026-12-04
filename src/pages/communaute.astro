@@ -15,7 +15,7 @@ const I = {
   r7: "/images/figures/spatchy-p-800.webp",
   r8: "/images/figures/air-walk-p-500.webp",
   r9: "/images/please-look-at-the-first-pose----265877-w4L-p-500.webp",
-  big: "/images/communaute-hero.webp",
+  big: "/images/communaute-big.webp",
 };
 // collage, laid out on a 1440 × 900 board: [image, x, y, w, h, faded, hidden on mobile, depth]
 const COL: [string, number, number, number, number, boolean, boolean, number][] = [
@@ -79,8 +79,8 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
           <h1 class="sub">Un studio de pole dance proche de Lille où l’on progresse ensemble, sans jugement.</h1>
         </div>
         <figure class="grow">
-          <img src={I.big} alt="Danseuse en bow and arrow, tête en bas, une jambe tendue loin de la barre, au studio de pole dance Ode proche de Lille" />
-          <img class="gb" src="/images/communaute-hero-blur.webp" alt="" aria-hidden="true" />
+          <img src={I.big} srcset="/images/communaute-big-p-800.webp 800w, /images/communaute-big-p-1400.webp 1400w, /images/communaute-big.webp 2200w" sizes="100vw" alt="Danseuse en allegra, à l’horizontale tête en bas, les jambes croisées autour de la barre, au studio de pole dance Ode proche de Lille" />
+          <img class="gb" src="/images/communaute-big-blur.webp" alt="" aria-hidden="true" />
           <span class="dim" aria-hidden="true"></span>
         </figure>
         <div class="pil u-theme-dark" aria-label="Notre communauté">
