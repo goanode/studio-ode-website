@@ -18,7 +18,7 @@ const COL: [string, number, number, number, number, boolean, boolean, number][] 
   [IMG + "37165de30ebb4909ab52aaa06a86c422-p-500.avif", 1290, 120, 130, 170, true, false, 1.3],
   [IMG + "Hello-please-take-the-style-of-t-329741-ZHu-p-500.webp", -30, 230, 130, 180, true, false, 1.5],
   [IMG + "f830ef2fd533f1f45b6d4d1beba1face-p-500.avif", 200, 500, 120, 150, true, true, 1.2],
-  [IMG + "figures/boomerang-p-800.webp", 430, 600, 200, 220, false, false, 1],
+  [IMG + "figures/spatchy-p-800.webp", 430, 600, 200, 220, false, false, 1],
   [IMG + "please-keep-the-background--the-233555-iP0-p-800.webp", 690, 610, 200, 290, false, true, 0.8],
   [IMG + "a919359daba17134b7c9ce30dbfe9490-p-500.avif", 1140, 560, 120, 160, true, false, 1.4],
   [IMG + "aerial-invert-p-500.webp", 1300, 700, 160, 200, true, true, 1.1],
@@ -27,14 +27,14 @@ const COL: [string, number, number, number, number, boolean, boolean, number][] 
 const COL_ALT: Record<string, string> = {
   "figures-stargazer": "Danseuse en stargazer, accrochée par le genou à la barre de pole dance",
   "aerial-invert": "Danseuse en aerial invert, tête en bas à la barre",
-  "please-look-at-the-first-pose----265877-w4L": "Danseuse en équilibre sur la pointe des pieds, bras ouverts le long de la barre",
-  "37165de30ebb4909ab52aaa06a86c422": "Danseuse en noir, bras ouverts le long de la barre de pole dance",
-  "Hello-please-take-the-style-of-t-329741-ZHu": "Danseuse en noir, une main haute sur la barre, en appui sur la pointe des pieds",
-  "f830ef2fd533f1f45b6d4d1beba1face": "Danseuse en noir en extension, une jambe tendue devant elle contre la barre",
-  "Hello-please-take-the-style-of-t-391374-HCn": "Danseuse repliée tête en bas sur la barre de pole dance",
-  "figures/boomerang": "Danseuse en boomerang, une jambe tendue à l’horizontale, une main haute sur la barre de pole dance",
-  "please-keep-the-background--the-233555-iP0": "Danseuse en arabesque contre la barre de pole dance",
-  "a919359daba17134b7c9ce30dbfe9490": "Danseuse suspendue d'une main à la barre, jambes allongées",
+  "please-look-at-the-first-pose----265877-w4L": "Danseuse en chair spin, assise dans le vide autour de la barre",
+  "37165de30ebb4909ab52aaa06a86c422": "Danseuse en figurehead, un bras tendu, une jambe pliée contre la barre de pole dance",
+  "Hello-please-take-the-style-of-t-329741-ZHu": "Danseuse en hood ornament, une main haute sur la barre, jambes croisées",
+  "f830ef2fd533f1f45b6d4d1beba1face": "Danseuse en dragonfly, tête en bas, une jambe tendue à l’horizontale",
+  "Hello-please-take-the-style-of-t-391374-HCn": "Danseuse en aerial shoulder mount, repliée tête en bas sur la barre",
+  "figures/spatchy": "Danseuse en spatchy, tête en bas, jambes ouvertes autour de la barre de pole dance",
+  "please-keep-the-background--the-233555-iP0": "Danseuse en anastasia, jambes tendues, une main haute sur la barre de pole dance",
+  "a919359daba17134b7c9ce30dbfe9490": "Danseuse en inverted eagle, tête en bas, une jambe repliée contre la barre",
 };
 const colAlt = (src: string) => COL_ALT[src.replace(IMG, "").replace(/(-p-\d+)?\.(webp|avif)$/, "")] ?? "";
 const pct = (x: number, total: number) => `${((x / total) * 100).toFixed(3)}%`;
