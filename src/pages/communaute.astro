@@ -73,7 +73,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
             </figure>
           ))}
         </div>
-        <span class="slot" aria-hidden="true" style={`--x:${pct(1120, 1440)};--y:${pct(60, 900)};--w:${pct(240, 1440)};--h:${pct(370, 900)}`}></span>
+        <span class="slot" aria-hidden="true" style={`--x:${pct(1000, 1440)};--y:${pct(60, 900)};--w:${pct(240, 1440)};--h:${pct(370, 900)}`}></span>
         <div class="center">
           <p class="ttl"><span class="ode-th"><span id="communaute-title" class="vt-title">Communauté</span><img class="ode-title-heart" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></span></p>
           <h1 class="sub">Un studio de pole dance proche de Lille où l’on progresse ensemble, sans jugement.</h1>
@@ -260,7 +260,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
   .cf.faded img { opacity: .35; }
   .cf img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
   .slot { visibility: hidden; pointer-events: none; }
-  /* "Communauté" is longer than "Concept": a little smaller, centred, and the photo slot sits further right so they don't touch */
+  /* "Communauté" is longer than "Concept": the photo slot sits just right of the title, clear of it */
   .center { position: absolute; left: 50%; top: 53%; z-index: 2; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: min(1.5rem, 2.5vh); text-align: center; }
   .ttl { margin: 0; padding-bottom: .12em; font-size: min(7rem, 11.5vh); line-height: 1; white-space: nowrap; color: var(--ink); }
   .vt-title { view-transition-name: communaute-title; }
