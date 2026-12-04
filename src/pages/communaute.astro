@@ -12,7 +12,7 @@ const I = {
   r4: "/images/Hello-please-take-the-style-of-t-391374-HCn.webp",
   r5: "/images/a919359daba17134b7c9ce30dbfe9490-p-500.avif",
   r6: "/images/communaute-p-800.webp",
-  r7: "/images/figures/boomerang-p-800.webp",
+  r7: "/images/figures/spatchy-p-800.webp",
   r8: "/images/figures/air-walk-p-500.webp",
   r9: "/images/please-look-at-the-first-pose----265877-w4L-p-500.webp",
   big: "/images/communaute-hero.webp",
@@ -33,14 +33,14 @@ const COL: [string, number, number, number, number, boolean, boolean, number][] 
 // descriptions for the main collage photos (the small faded ones stay decorative)
 const ALT: Record<string, string> = {
   "/images/figures-stargazer-p-500.webp": "Danseuse en stargazer, accrochée par le genou à la barre de pole dance",
-  "/images/please-look-at-the-first-pose----265877-w4L-p-500.webp": "Danseuse en équilibre sur la pointe des pieds, bras ouverts le long de la barre",
-  "/images/37165de30ebb4909ab52aaa06a86c422-p-500.avif": "Danseuse en noir, bras ouverts le long de la barre de pole dance",
-  "/images/evoluer-p-500.webp": "Danseuse en body bordeaux en extension à la barre, bras tendu",
+  "/images/please-look-at-the-first-pose----265877-w4L-p-500.webp": "Danseuse en chair spin, assise dans le vide autour de la barre",
+  "/images/37165de30ebb4909ab52aaa06a86c422-p-500.avif": "Danseuse en figurehead, un bras tendu, une jambe pliée contre la barre de pole dance",
+  "/images/evoluer-p-500.webp": "Danseuse en ayesha, tête en bas, jambes ouvertes en V",
   "/images/figures/air-walk-p-500.webp": "Danseuse en air walk, une main haute sur la barre",
-  "/images/a919359daba17134b7c9ce30dbfe9490-p-500.avif": "Danseuse suspendue d'une main à la barre, jambes allongées",
+  "/images/a919359daba17134b7c9ce30dbfe9490-p-500.avif": "Danseuse en inverted eagle, tête en bas, une jambe repliée contre la barre",
   "/images/aerial-invert-p-800.webp": "Danseuse en inversion à la barre, figure de pole dance au studio Ode proche de Lille",
-  "/images/communaute-p-800.webp": "Danseuse en body bordeaux qui monte à la barre de pole dance",
-  "/images/figures/boomerang-p-800.webp": "Danseuse en boomerang, une jambe tendue à l’horizontale, une main haute sur la barre de pole dance",
+  "/images/communaute-p-800.webp": "Danseuse en body bordeaux droite contre la barre de pole dance, une main haute",
+  "/images/figures/spatchy-p-800.webp": "Danseuse en spatchy, tête en bas, jambes ouvertes autour de la barre de pole dance",
 };
 const pct = (x: number, total: number) => `${((x / total) * 100).toFixed(3)}%`;
 const PILLARS = [
@@ -79,7 +79,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
           <h1 class="sub">Un studio de pole dance proche de Lille où l’on progresse ensemble, sans jugement.</h1>
         </div>
         <figure class="grow">
-          <img src={I.big} alt="Danseuse en spin à la barre, bras ouverts, au studio de pole dance Ode proche de Lille" />
+          <img src={I.big} alt="Danseuse en bow and arrow, tête en bas, une jambe tendue loin de la barre, au studio de pole dance Ode proche de Lille" />
           <img class="gb" src="/images/communaute-hero-blur.webp" alt="" aria-hidden="true" />
           <span class="dim" aria-hidden="true"></span>
         </figure>
