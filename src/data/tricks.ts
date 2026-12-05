@@ -74,10 +74,10 @@ const RAW: [string, Level, Category, string?][] = [
 const slugify = (s: string) =>
   s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-// figures hidden for now (no new studio photo yet): no card, no page, not in the sitemap. Remove a slug to show it again.
+// figures hidden for now (no new studio photo yet; the old photos are deleted): no card, no page, not in the sitemap. To show one again: add its photos + figureDims.json entry, run scripts/og-images.mjs, remove the slug here.
 export const HIDDEN = new Set(["boomerang", "crescent-moon", "cross-ankle-release", "crucifix", "inverted-crucifix", "extended-butterfly", "russian-split"]);
 
-// one photo per figure, in public/images/figures/<slug>(-p-500|-p-800).webp
+// one photo per figure, in public/images/figures/<slug>(-p-500|-p-800).webp, plus its share image public/og/figures/<slug>.jpg (scripts/og-images.mjs)
 export const allTricks: Trick[] = RAW.map(([name, level, category, alias]) => {
   const slug = slugify(name);
   const d = (dims as Record<string, { w: number; h: number; w500: number; w800: number }>)[slug];
