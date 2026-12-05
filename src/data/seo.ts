@@ -10,7 +10,7 @@ export const ORGANIZATION = {
   alternateName: ["Ode", "ODE pole studio"],
   url: `${SITE}/`,
   logo: `${SITE}/icon-512.png`,
-  image: `${SITE}/og-ode-v3.jpg`,
+  image: `${SITE}/og/ode.jpg`,
   description: "Studio de pole dance proche de Lille : cours de débutante à avancée, pole flow, souplesse et renforcement, en petit groupe. Ouverture à l’été 2027.",
   email: "bonjour@studio-ode.fr",
   telephone: "+33674218649",
