@@ -33,6 +33,7 @@ const RAW: [string, Level, Category, string?][] = [
   ["Figurehead", "Débutante", "Figure tenue", "Anjo"],
   ["Hood ornament", "Débutante", "Figure tenue", "Figure skater"],
   ["Martini sit", "Débutante", "Assise", "Tea party"],
+  ["One hand flying", "Débutante", "Rotation"],
   ["Stargazer", "Débutante", "Figure tenue"],
   ["Aerial invert", "Intermédiaire", "Inversion"],
   ["Anastasia", "Intermédiaire", "Figure tenue"],

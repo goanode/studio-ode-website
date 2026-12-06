@@ -257,6 +257,16 @@ export const content: Record<string, TrickContent> = {
     ],
     pre: ["cupid"],
   },
+  "one-hand-flying": {
+    intro: "Une rotation où tu t'élances autour de la barre avec une seule main en haut : les hanches et les jambes volent, l'épaule et le gainage te tiennent.",
+    tip: "Garde l'omoplate basse et l'épaule active pendant tout le vol : c'est elle qui protège ton épaule.",
+    steps: [
+      { title: "Position de départ", text: "Place-toi à côté de la barre, main intérieure en haut dans une prise solide. Tire l'omoplate vers le bas et vers l'arrière pour activer l'épaule." },
+      { title: "Prends de l'élan", text: "Fais quelques pas ou une petite course autour de la barre pour prendre de la vitesse, en gainant le centre du corps et les hanches." },
+      { title: "Décolle et envole-toi", text: "Monte sur la pointe des pieds, pousse fort au sol et lance les jambes et les hanches dans les airs autour de la barre, une seule main en haut." },
+      { title: "Atterris", text: "Garde le contrôle avec l'épaule et le gainage, puis pose les pieds en douceur en laissant la rotation ralentir tranquillement." },
+    ],
+  },
   "scorpio": {
     intro: "L'inside leg : inversée, la jambe intérieure accrochée à la barre et la jambe extérieure tendue en arrière.",
     tip: "Garde le buste haut en t'inversant pour que la barre reste sous les côtes.",
