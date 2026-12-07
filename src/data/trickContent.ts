@@ -13,6 +13,102 @@ export interface TrickContent {
 }
 
 export const content: Record<string, TrickContent> = {
+  "aline-k": {
+    intro: "Une figure tenue en grande cambrure : les mains agrippées haut, un pied en appui sur la barre et l'autre jambe repliée en arrière.",
+    tip: "Pousse dans le pied d'appui et garde les épaules engagées avant de cambrer.",
+    steps: [
+      { title: "Place tes mains", text: "Saisis la barre à deux mains, l'une au-dessus de l'autre." },
+      { title: "Cale ton pied", text: "Place un pied bas contre la barre, jambe presque tendue." },
+      { title: "Décolle", text: "Pousse dans ce pied, tire sur les bras et quitte le sol." },
+      { title: "Cambre", text: "Monte la poitrine, ouvre le dos et laisse la tête suivre en arrière." },
+      { title: "Dessine la jambe libre", text: "Plie-la derrière toi, pointe tendue." },
+    ],
+  },
+  "stag-spin": {
+    intro: "Une rotation élégante : une jambe repliée autour de la barre, l'autre allongée, comme un cerf en plein saut.",
+    tip: "Épaules basses et actives : tire avec le bras du haut, pousse avec celui du bas.",
+    steps: [
+      { title: "Place tes mains", text: "Main intérieure haute (poignée de main ou cup grip), main extérieure devant la poitrine sur la barre, en prise poussée." },
+      { title: "Avance et pivote", text: "Fais un pas avec le pied intérieur, sur la demi-pointe, et pivote légèrement pour lancer la rotation." },
+      { title: "Dessine le cerf", text: "Replie une jambe autour de la barre et allonge l'autre vers l'arrière, genou bien soutenu." },
+      { title: "Contrôle la rotation", text: "Garde le buste haut jusqu'à la réception, en douceur." },
+    ],
+  },
+  "rainbow": {
+    intro: "Une figure renversée tout en arc : un genou crocheté, l'autre jambe tendue et le dos arrondi comme un arc-en-ciel.",
+    tip: "Ne relâche une prise que lorsque tu te sens parfaitement stable.",
+    steps: [
+      { title: "Monte et assieds-toi", text: "Grimpe et installe-toi en Cross knee sit ou en Stargazer." },
+      { title: "Penche-toi en arrière", text: "Une main sur la barre, éloigne le buste avec contrôle et descends la tête vers le sol." },
+      { title: "Tends la jambe libre", text: "Garde un genou bien crocheté, décroise l'autre jambe et allonge-la de l'autre côté de la barre." },
+      { title: "Attrape ta cheville", text: "Avec une main, saisis la cheville de la jambe crochetée." },
+      { title: "Ferme l'arc", text: "Arrondis la ligne avec contrôle, rapproche la cheville et laisse l'autre bras descendre vers le sol." },
+    ],
+  },
+  "baby-valentine": {
+    intro: "Une inversion cambrée : la cheville pousse contre la barre, l'autre jambe file à l'horizontale, tenue par le bras intérieur.",
+    tip: "Sois bien en confiance dans ton Gemini avant de relâcher le moindre point de contact.",
+    steps: [
+      { title: "Pars du Gemini", text: "Monte en inversion et installe un Outside leg hang solide." },
+      { title: "Attrape ta cuisse", text: "Passe le bras intérieur sous ta jambe et saisis l'arrière ou l'intérieur de la cuisse." },
+      { title: "Ouvre la jambe", text: "Emmène la jambe vers l'arrière en verrouillant le coude contre la barre." },
+      { title: "Place la main du bas", text: "La main extérieure saisit la barre vers le sol, en prise poignée de main, cup grip ou classique." },
+      { title: "Presse la cheville", text: "Relâche un peu le crochet du genou pour que la cheville appuie fermement sur la barre, pression constante dans les bras." },
+    ],
+  },
+  "archer": {
+    intro: "Une inversion sur le côté : un pied pousse contre la barre, l'autre jambe se replie en arrière et le buste s'ouvre.",
+    tip: "Garde les épaules et les fessiers engagés : tu tiens la forme, sans t'affaisser dans les articulations.",
+    steps: [
+      { title: "Inverse et crochète", text: "Monte en inversion et crochète le genou extérieur. Pour apprendre, tu peux partir près du sol." },
+      { title: "Place tes mains", text: "Une main saisit la barre sous ta tête, coude vers le bas, l'autre la tient plus haut, bras tendu. Épaules actives." },
+      { title: "Pousse avec le pied", text: "Tends la jambe intérieure vers le haut et presse fermement le pied contre la barre." },
+      { title: "Ouvre la forme", text: "Glisse un peu avec contrôle, tourne les hanches et la poitrine à l'opposé de la barre et replie la jambe libre en arrière." },
+    ],
+  },
+  "archer-split": {
+    intro: "Une inversion en grand écart : une jambe monte le long de la barre, l'autre s'ouvre vers le bas, comme un arc tendu.",
+    tip: "La barre peut donner des crampes au pied : habitue-toi progressivement et garde la pointe active.",
+    steps: [
+      { title: "Choisis ton entrée", text: "Selon la variation : Outside leg hang, Fallen star, Tabletop ou position d'archer." },
+      { title: "Ancre le haut du corps", text: "Cale l'épaule contre la barre et saisis-la sous ta tête, coude vers le bas. Gaine : tu ne dois pas tenir qu'avec la main." },
+      { title: "Place la jambe du haut", text: "Tends-la vers le haut et presse fermement le pied contre la barre." },
+      { title: "Ouvre le grand écart", text: "Descends l'autre jambe loin de la barre pour allonger la ligne." },
+      { title: "Attrape ta jambe", text: "Une fois stable, saisis ton tibia avec la main libre et ouvre davantage." },
+    ],
+  },
+  "arabesque": {
+    intro: "Une figure tenue toute en lignes : un pied en appui sur la barre, l'autre jambe tendue en arrière et la poitrine ouverte.",
+    tip: "Pousse les hanches vers la barre et dans ton pied d'appui avant de lâcher la main du haut.",
+    steps: [
+      { title: "Pars de l'assise", text: "Monte et installe-toi en assise, jambes croisées, légèrement inclinée sur le côté intérieur." },
+      { title: "Place tes mains", text: "Main extérieure haute, pouce vers le bas. Le bras intérieur tient la barre au creux du coude." },
+      { title: "Verrouille le pied", text: "Décroise les jambes et descends la jambe extérieure le long de la barre, pied ou cheville bien pressés contre elle." },
+      { title: "Envoie la jambe en arrière", text: "Libère la jambe intérieure, tends-la derrière toi et attrape ta cuisse avec la main du bras enroulé : la barre reste serrée au creux du coude." },
+      { title: "Ouvre et lâche", text: "Tourne la poitrine vers l'extérieur, puis lâche la main du haut et allonge le bras vers l'avant ou le ciel." },
+    ],
+  },
+  "mermaid-sit": {
+    intro: "Une assise tout en courbes : jambes serrées et repliées d'un côté, buste ouvert, comme une sirène.",
+    tip: "Serre les jambes en continu : ce sont elles qui te tiennent.",
+    steps: [
+      { title: "Pars de l'assise", text: "Installe-toi bien en assise, la barre entre les jambes." },
+      { title: "Place tes mains", text: "Une main haute sur la barre, l'autre en bas ou à l'extérieur, là où tu te sens stable." },
+      { title: "Bascule et serre", text: "Déplace légèrement ton poids sur le côté, presse l'intérieur des cuisses et les mollets contre la barre, jambes serrées." },
+      { title: "Dessine la sirène", text: "Oriente les jambes d'un côté et ouvre le buste en l'éloignant doucement, dans la courbe." },
+    ],
+  },
+  "albatros": {
+    intro: "Une figure tenue en équilibre, jambes verrouillées sur la barre et buste penché vers l'avant, bras grands ouverts comme des ailes.",
+    tip: "Garde les mains sur la barre tant que tes jambes ne sont pas bien verrouillées.",
+    steps: [
+      { title: "Monte et assieds-toi", text: "Grimpe et installe-toi en assise de base, une main haute sur la barre." },
+      { title: "Crochète la jambe du bas", text: "Plie le genou et serre la barre avec la cuisse et le creux du genou, pas seulement l'arrière du genou." },
+      { title: "Tends la jambe du haut", text: "Décroise-la et presse l'arrière de la cuisse ou la cheville contre la barre, derrière toi. Jambe bien tendue : c'est ton contrepoids." },
+      { title: "Bascule le buste", text: "Penche-toi lentement depuis les hanches, dos plat, poitrine parallèle au sol." },
+      { title: "Ouvre les bras", text: "Lâche la barre et ouvre les bras en T, omoplates serrées. En variante, comme sur la photo, attrape ton pied arrière et tends l'autre bras devant." },
+    ],
+  },
   "air-walk": {
     intro: "Une rotation où tu marches dans le vide autour de la barre : les jambes alternent, pointes tendues, comme une balade dans les airs.",
     tip: "Garde les épaules basses, loin des oreilles, et le gainage actif : c'est lui qui te porte, pas seulement les bras.",
