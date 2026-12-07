@@ -312,7 +312,23 @@ import CookieBanner from "../components/CookieBanner.astro";
         requestAnimationFrame(raf);
         // Parallax images
         const images = document.querySelectorAll(".parallax");
-        new Ukiyo(images, { scale: 1.5, speed: 1.5, willChange: true });
+        // Phones get their own version: Ukiyo freezes the height in px, so when Safari's toolbar makes a section taller a dark band
+        // shows under the photo. Here the photo is sized in % of its section, so it always covers it.
+        if (window.matchMedia("(min-width: 768px)").matches) new Ukiyo(images, { scale: 1.5, speed: 1.5, willChange: true });
+        else if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          const SHIFT = 0.2; // how far the photo drifts each way, as a share of the section height
+          const layers = [...images].map((box) => [box, box.querySelector("img")]).filter(([, img]) => img);
+          layers.forEach(([, img]) => Object.assign(img.style, { position: "absolute", left: "0", top: -SHIFT * 100 + "%", width: "100%", height: (1 + 2 * SHIFT) * 100 + "%", maxWidth: "none", objectFit: "cover", willChange: "transform" }));
+          const drift = () => {
+            layers.forEach(([box, img]) => {
+              const r = box.getBoundingClientRect();
+              const p = Math.min(1, Math.max(0, (window.innerHeight - r.top) / (window.innerHeight + r.height)));
+              img.style.transform = `translate3d(0, ${((p - 0.5) * 2 * SHIFT * r.height).toFixed(1)}px, 0)`;
+            });
+            requestAnimationFrame(drift);
+          };
+          drift();
+        }
 
         // Call-to-action pills (waitlist + formules + course filters): on hover they turn burgundy and a small chrome heart pops out (design B7)
         document.querySelectorAll(".button_main_wrap").forEach((wrap) => {
