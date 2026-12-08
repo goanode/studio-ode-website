@@ -2823,6 +2823,9 @@ figure {
 .ode-fp.is-monthly, .ode-fp.is-6monthly { display: none; }   /* annual shown first, like the main price; the period switch swaps them */
 .ode-fp-off { opacity: .7; }
 .ode-founder b.ode-fp { font-size: 1.15em; font-weight: 600; }
+.ode-founder { margin-bottom: .25rem; }
+.ode-hourly { margin: 0 0 1rem; font-size: .8125rem; line-height: 1.5; opacity: .85; }
+.ode-hourly-f { font-style: italic; }
 .ode-formules-note { margin: 1.5rem auto 0; max-width: 38rem; font-size: .875rem; line-height: 1.5; text-align: center; opacity: .75; }
 
 /* homepage line "Les 50 premières inscrites…": two lines at most */
