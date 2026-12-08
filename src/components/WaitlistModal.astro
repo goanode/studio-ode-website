@@ -11,15 +11,16 @@
       <button type="button" class="wl-x" data-modal-close="" aria-label="Fermer">×</button>
     </div>
     <div class="wl-body">
-      <h2 class="wl-h">Réserve ta place</h2>
-      <p class="wl-lead" tabindex="-1" autofocus>Les 50 premières inscrites deviennent fondatrices&nbsp;: premier cours offert, -15&nbsp;% sur ta formule la première année et place réservée à l’ouverture.</p>
+      <h2 class="wl-h">Rejoins la liste d’ouverture</h2>
+      <p class="wl-lead" tabindex="-1" autofocus>Laisse ton prénom et ton e-mail, c’est tout. Les 50 premières deviennent «&nbsp;fondatrices&nbsp;»&nbsp;: premier cours offert, -15&nbsp;% sur ta formule la première année et place réservée à l’ouverture.</p>
       <div class="w-form">
         <form id="waitlist-form" name="waitlist" method="POST" action="/api/waitlist" data-waitlist-form="" class="wl-form">
           <input type="hidden" name="formule" value="" data-wl-plan>
           <input type="checkbox" name="botcheck" class="u-display-none" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label class="wl-f"><span class="u-sr-only">Prénom</span><input name="name" type="text" required autocomplete="given-name" placeholder="Prénom" /></label>
           <label class="wl-f"><span class="u-sr-only">E-mail</span><input name="email" type="email" required inputmode="email" autocomplete="email" placeholder="E-mail" /></label>
-          <button type="submit" class="wl-btn">Réserver ma place<img src="/images/ode-heart-s.webp" alt="" aria-hidden="true" loading="lazy" /></button>
+          <button type="submit" class="wl-btn">Garder ma place<img src="/images/ode-heart-s.webp" alt="" aria-hidden="true" loading="lazy" /></button>
+          <p class="wl-free">Gratuit · Aucune carte bancaire · Aucun engagement</p>
           <p class="wl-fine">En t’inscrivant, tu acceptes de recevoir les nouvelles d’Ode (ouverture, avantages fondatrices). Désinscription en un clic. <a href="/confidentialite#donnees">Confidentialité</a></p>
         </form>
         <!-- after signing up: chrome heart, a clear "it's reserved", the three founder perks and a close button -->
@@ -140,6 +141,7 @@ modalSystem.list[modalId] = { open: openModal, close: closeModal };
   .wl-btn img { position: absolute; right: -.375rem; top: -.875rem; width: 1.875rem; height: auto; opacity: 0; transform: translateY(.75rem) rotate(-30deg) scale(.3); transition: transform .55s cubic-bezier(.3, 1.8, .5, 1), opacity .2s; filter: drop-shadow(0 4px 6px rgb(0 0 0 / 30%)); pointer-events: none; }
   .wl-btn:hover img, .wl-btn:focus-visible img { opacity: 1; transform: translateY(-.25rem) rotate(12deg) scale(1); }
   .wl-btn:focus-visible, .wl-x:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .wl-free { margin: .625rem 0 0; text-align: center; font-size: .8125rem; color: #fff; }
   .wl-fine { margin: .5rem auto 0; max-width: 20rem; font-size: .6875rem; line-height: 1.45; color: rgb(255 255 255 / 55%); }
   .wl-fine a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
   .wl-body.is-done .wl-h, .wl-body.is-done .wl-h ~ .wl-lead { display: none; }
@@ -174,6 +176,8 @@ modalSystem.list[modalId] = { open: openModal, close: closeModal };
     .wl-ok-heart { width: 3.5rem; margin-bottom: .875rem; }
    
     .wl-lead { margin-bottom: 1.25rem; font-size: .875rem; }
+    .wl-free { font-size: .75rem; }
+    @media (max-height: 760px) { .wl-pan { grid-template-rows: 20% 1fr; } .wl-body { padding-top: 1.25rem; padding-bottom: 1rem; } .wl-h { font-size: 2.125rem; margin-bottom: .75rem; } .wl-lead { margin-bottom: .875rem; } }
   }
 </style>
 
