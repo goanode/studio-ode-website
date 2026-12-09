@@ -13,6 +13,51 @@ export interface TrickContent {
 }
 
 export const content: Record<string, TrickContent> = {
+  "reversed-superman": {
+    intro: "Une figure tenue à l'horizontale : jambes serrées sur la barre, buste et tête en arrière, un bras tendu loin de la barre.",
+    tip: "Éloigne les épaules des oreilles et serre bien les cuisses pour que ta prise ne glisse pas.",
+    steps: [
+      { title: "Pars de l'assise", text: "Grimpe ou hisse-toi en assise, jambes et cuisses bien serrées autour de la barre." },
+      { title: "Penche-toi en arrière", text: "Mains devant la poitrine, laisse partir la tête et le buste en arrière, avec contrôle, jusqu'à l'horizontale." },
+      { title: "Verrouille la main du bas", text: "Saisis la barre sous ton corps avec la main du bas (pistol grip) pour construire la tension." },
+      { title: "Tends le bras du haut", text: "Lâche doucement la main du haut et allonge ce bras au-dessus de la tête, parallèle au sol." },
+      { title: "Garde la tension", text: "Éloigne les épaules des oreilles, serre les cuisses et incline légèrement le bassin pour que la prise ne glisse pas." },
+    ],
+  },
+  "dove": {
+    intro: "Une figure tenue en grande cambrure : à partir du Superman, les mains saisissent la barre dans le dos et la poitrine s'ouvre.",
+    tip: "Garde les fessiers et les cuisses serrés tout du long : ce sont eux qui te tiennent.",
+    steps: [
+      { title: "Pars du Superman", text: "Installe un Superman solide, cuisses serrées contre la barre et fessiers engagés." },
+      { title: "Descends un peu les hanches", text: "Laisse les orteils plonger vers le sol et les hanches glisser à peine, pour rapprocher le haut du dos de la barre." },
+      { title: "Tire et attrape derrière", text: "Tire le buste vers la barre avec le bras de prise, puis envoie l'autre main derrière le dos saisir la barre au-dessus des fessiers, en cup grip, pouce vers le bas." },
+      { title: "Passe la deuxième main", text: "Lâche la main de devant, passe-la derrière le dos et saisis la barre juste au-dessus ou en dessous de l'autre, pouce vers le bas aussi." },
+      { title: "Tourne et cambre", text: "Ouvre la poitrine à l'opposé de la barre et pousse dans les mains pour envoyer le haut du corps vers l'avant." },
+      { title: "Relève les jambes", text: "Serre fessiers et quadriceps, pointe les pieds et ramène les talons vers le plafond pour créer la contre-pression et finir la cambrure." },
+    ],
+  },
+  "bird-of-paradise": {
+    intro: "Une inversion en liaison : le bras enroulé autour de la barre attrape le pied de la jambe libre, avant de s'étirer en ligne.",
+    tip: "Ne relâche la jambe crochetée que lorsque la liaison et l'alignement hanche-épaule sont bien stables.",
+    steps: [
+      { title: "Entre en leg hang", text: "Monte assez haut pour avoir de l'espace, inverse-toi et crochète la jambe. Beaucoup commencent en Inside leg hang puis passent en Outside pour ouvrir la hanche." },
+      { title: "Place tête et épaule", text: "Tourne le buste et appuie l'oreille ou la joue contre la barre, en créant de l'espace autour de la hanche et de l'épaule." },
+      { title: "Enroule le bras du bas", text: "Passe le bras du bas autour de la barre, au creux du coude ou contre l'épaule. Aide-toi de l'autre main pour placer le coude." },
+      { title: "Passe la jambe libre", text: "Fais tourner la jambe libre vers l'épaule ou l'aisselle, hanche ouverte, quadriceps et fléchisseurs actifs." },
+      { title: "Joins les mains", text: "Passe la main libre sous la jambe pour attraper la cheville ou le pied, puis relie tes doigts pour fermer la liaison." },
+      { title: "Étire et relâche", text: "Tends doucement les jambes, pointe les pieds et ouvre la poitrine, puis relâche peu à peu la jambe crochetée en extension." },
+    ],
+  },
+  "backbend": {
+    intro: "Une cambrure debout à la barre : la poitrine s'ouvre, la tête part en arrière et le bras tendu te soutient.",
+    tip: "Pars du haut du dos et de la poitrine, sans t'effondrer dans le bas du dos.",
+    steps: [
+      { title: "Saisis la barre", text: "Place-toi à côté de la barre, ou légèrement devant, et saisis-la de la main intérieure (ou en baseball grip, avant-bras enroulé)." },
+      { title: "Place tes pieds", text: "Écarte-les légèrement, à la largeur des hanches, et monte sur la pointe pour une belle ligne et plus d'équilibre." },
+      { title: "Lance le mouvement", text: "Pars de la poitrine et regarde derrière toi, sans plier les genoux trop tôt ni t'effondrer dans le bas du dos." },
+      { title: "Étire et ouvre", text: "Allonge le bras sur la barre et, si c'est confortable, envoie l'autre bras derrière pour ouvrir poitrine et épaules." },
+    ],
+  },
   "aline-k": {
     intro: "Une figure tenue en grande cambrure : les mains agrippées haut, un pied en appui sur la barre et l'autre jambe repliée en arrière.",
     tip: "Pousse dans le pied d'appui et garde les épaules engagées avant de cambrer.",
@@ -616,13 +661,14 @@ export const content: Record<string, TrickContent> = {
     pre: ["bow-and-arrow"],
   },
   "meathook": {
-    intro: "Une inversion enroulée : même placement qu'un Open V, mais le corps s'enroule vers l'intérieur.",
-    tip: "Monte le bassin bien plus haut qu'en Open V avant d'envoyer le buste vers le bas.",
+    intro: "Une inversion compacte : en leg hang, tête vers le sol, une jambe crochète la barre et l'autre s'ouvre, bassin bien haut.",
+    tip: "Garde obliques et abdos engagés pour que les hanches restent hautes, sans s'affaisser.",
     steps: [
-      { title: "Place-toi comme pour un Open V", text: "Mains et corps en position d'inversion." },
-      { title: "Enroule-toi", text: "Fais la montée en enroulant le corps vers l'intérieur." },
-      { title: "Monte le bassin", text: "Monte le bassin plus haut que les mains." },
-      { title: "Envoie le buste et les jambes", text: "Envoie le buste vers le bas, ainsi que les jambes, celle du bas tendue ou pliée." },
+      { title: "Place la prise et le leg hang", text: "Installe un Outside leg hang avec une prise solide. Le bras du bas reste actif sur la barre pour porter ton poids." },
+      { title: "Laisse tomber la tête", text: "Descends la tête droit vers le sol : la barre passe derrière l'épaule et le buste reste aligné." },
+      { title: "Crochète et serre", text: "Fais tourner la jambe intérieure pour crocheter ou serrer la barre. Obliques et abdos engagés, hanches hautes." },
+      { title: "Allonge et compresse", text: "Envoie la jambe libre vers le haut ou sur le côté, puis rapproche le genou de la poitrine pour compresser, jambe crochetée active." },
+      { title: "Ajuste tes mains", text: "Garde la deuxième main sur la barre le temps de trouver ton équilibre. Ne lâche ou n'allonge la main du haut que lorsque le bras du bas et le crochet de jambe te tiennent bien." },
     ],
     pre: ["aerial-invert"],
   },

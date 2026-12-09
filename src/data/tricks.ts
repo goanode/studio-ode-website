@@ -27,6 +27,7 @@ const RAW: [string, Level, Category, string?][] = [
   ["Apprentice", "Débutante", "Figure tenue", "Jamilla"],
   ["Baby angel", "Débutante", "Rotation", "Angel spin"],
   ["Back support tuck", "Débutante", "Assise", "Teddy tuck"],
+  ["Backbend", "Débutante", "Figure tenue", "Cambré"],
   ["Boomerang", "Débutante", "Rotation", "Straddle spin"],
   ["Chair spin", "Débutante", "Rotation", "Tour chaise"],
   ["Cross knee release", "Débutante", "Assise", "Figure 4 layback"],
@@ -49,6 +50,7 @@ const RAW: [string, Level, Category, string?][] = [
   ["Cross ankle release", "Intermédiaire", "Assise", "Full layback"],
   ["Crucifix", "Intermédiaire", "Assise"],
   ["Cupid", "Intermédiaire", "Figure tenue"],
+  ["Dove", "Intermédiaire", "Figure tenue", "Colombe"],
   ["Dragonfly", "Intermédiaire", "Figure tenue", "Dolphin, Thigh hold"],
   ["Flatline", "Intermédiaire", "Inversion"],
   ["Genie", "Intermédiaire", "Figure tenue", "Wombat"],
@@ -57,6 +59,7 @@ const RAW: [string, Level, Category, string?][] = [
   ["Layback", "Intermédiaire", "Assise", "Leanback"],
   ["Meathook", "Intermédiaire", "Inversion"],
   ["Rainbow", "Intermédiaire", "Inversion"],
+  ["Reversed superman", "Intermédiaire", "Figure tenue", "Superman inversé"],
   ["Scorpio", "Intermédiaire", "Inversion", "Inside leg hang"],
   ["Superman", "Intermédiaire", "Figure tenue"],
   ["Aerial shoulder mount", "Avancée", "Montée"],
@@ -66,6 +69,7 @@ const RAW: [string, Level, Category, string?][] = [
   ["Archer split", "Avancée", "Inversion"],
   ["Ayesha", "Avancée", "Inversion", "Inverted V, Static V"],
   ["Batwing", "Avancée", "Inversion"],
+  ["Bird of paradise", "Avancée", "Inversion", "Oiseau de paradis"],
   ["Dragontail drop", "Avancée", "Inversion"],
   ["Extended butterfly", "Avancée", "Figure tenue"],
   ["Flatline scorpio", "Avancée", "Inversion", "Gemini plank"],
@@ -85,7 +89,7 @@ const slugify = (s: string) =>
   s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 // figures hidden for now (no new studio photo yet; the old photos are deleted): no card, no page, not in the sitemap. To show one again: add its photos + figureDims.json entry, run scripts/og-images.mjs, remove the slug here.
-export const HIDDEN = new Set(["boomerang", "crescent-moon", "cross-ankle-release", "crucifix", "inverted-crucifix", "extended-butterfly", "russian-split", "yogini", "spatchy", "meathook"]);
+export const HIDDEN = new Set(["boomerang", "crescent-moon", "cross-ankle-release", "crucifix", "inverted-crucifix", "extended-butterfly", "russian-split", "yogini", "spatchy"]);
 
 // one photo per figure, in public/images/figures/<slug>(-p-500|-p-800).webp, plus its share image public/og/figures/<slug>.jpg (scripts/og-images.mjs)
 export const allTricks: Trick[] = RAW.map(([name, level, category, alias]) => {
