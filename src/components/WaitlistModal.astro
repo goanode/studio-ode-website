@@ -2,42 +2,46 @@
 // Waitlist window (design D2): a centred split window over the blurred page. Left: a still of the fluted-glass photo
 // with a round close button. Right: burgundy panel with the Freight title, one line of perks,
 // first name + e-mail in translucent pills, a white button and the consent line. On phones the photo is a strip on top.
+// On the English homepage the window is in English (the confirmation e-mail stays in French), and sign-ups are marked "EN".
+import { langOf, tr } from "../i18n";
+const lang = langOf(Astro.url);
+const t = tr(lang);
 ---
-<dialog data-wf--modal--variant="split" data-modal-target="waitlist" class="wl" aria-label="Réserve ta place parmi les fondatrices">
+<dialog data-wf--modal--variant="split" data-modal-target="waitlist" class="wl" aria-label={t("Réserve ta place parmi les fondatrices", "Save your spot among the founders")} data-wl-lang={lang}>
   <div class="wl-bd" data-modal-close=""></div>
   <div class="wl-pan" data-lenis-prevent="">
     <div class="wl-ph">
       <img src="/images/ode-invitation-cercle-2x.webp" srcset="/images/ode-invitation-cercle.webp 620w, /images/ode-invitation-cercle-2x.webp 1086w" sizes="(max-width: 767px) 100vw, 29rem" alt="" aria-hidden="true" loading="lazy" width="1086" height="1448" />
-      <button type="button" class="wl-x" data-modal-close="" aria-label="Fermer">×</button>
+      <button type="button" class="wl-x" data-modal-close="" aria-label={t("Fermer", "Close")}>×</button>
     </div>
     <div class="wl-body">
-      <h2 class="wl-h">Rejoins la liste d’attente</h2>
-      <p class="wl-lead" tabindex="-1" autofocus>Laisse ton prénom et ton e-mail, c’est tout. Les 50 premières deviennent «&nbsp;fondatrices&nbsp;»&nbsp;: premier cours offert, -15&nbsp;% sur ta formule la première année et place réservée à l’ouverture.</p>
+      <h2 class="wl-h">{t("Rejoins la liste d’attente", "Join the waitlist")}</h2>
+      <p class="wl-lead" tabindex="-1" autofocus set:html={t("Laisse ton prénom et ton e-mail, c’est tout. Les 50 premières deviennent «&nbsp;fondatrices&nbsp;»&nbsp;: premier cours offert, -15&nbsp;% sur ta formule la première année et place réservée à l’ouverture.", "Just your first name and email, that’s all. The first 50 become “founders”: a free first class, 15% off your plan for the first year and a guaranteed spot at opening.")}></p>
       <div class="w-form">
         <form id="waitlist-form" name="waitlist" method="POST" action="/api/waitlist" data-waitlist-form="" class="wl-form">
           <input type="hidden" name="formule" value="" data-wl-plan>
           <input type="checkbox" name="botcheck" class="u-display-none" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label class="wl-f"><span class="u-sr-only">Prénom</span><input name="name" type="text" required autocomplete="given-name" placeholder="Prénom" /></label>
-          <label class="wl-f"><span class="u-sr-only">E-mail</span><input name="email" type="email" required inputmode="email" autocomplete="email" placeholder="E-mail" /></label>
-          <button type="submit" class="wl-btn">Garder ma place<img src="/images/ode-heart-s.webp" alt="" aria-hidden="true" loading="lazy" /></button>
-          <p class="wl-free">Gratuit · Aucune carte bancaire · Aucun engagement</p>
-          <p class="wl-fine">En t’inscrivant, tu acceptes de recevoir les nouvelles d’Ode (ouverture, avantages fondatrices). Désinscription en un clic. <a href="/confidentialite#donnees">Confidentialité</a></p>
+          <label class="wl-f"><span class="u-sr-only">{t("Prénom", "First name")}</span><input name="name" type="text" required autocomplete="given-name" placeholder={t("Prénom", "First name")} /></label>
+          <label class="wl-f"><span class="u-sr-only">{t("E-mail", "Email")}</span><input name="email" type="email" required inputmode="email" autocomplete="email" placeholder={t("E-mail", "Email")} /></label>
+          <button type="submit" class="wl-btn">{t("Garder ma place", "Save my spot")}<img src="/images/ode-heart-s.webp" alt="" aria-hidden="true" loading="lazy" /></button>
+          <p class="wl-free">{t("Gratuit · Aucune carte bancaire · Aucun engagement", "Free · No credit card · No commitment")}</p>
+          <p class="wl-fine">{t("En t’inscrivant, tu acceptes de recevoir les nouvelles d’Ode (ouverture, avantages fondatrices). Désinscription en un clic.", "By signing up, you agree to receive news from Ode (opening, founder perks), in French. Unsubscribe in one click.")} <a href="/confidentialite#donnees">{t("Confidentialité", "Privacy (in French)")}</a></p>
         </form>
         <!-- after signing up: chrome heart, a clear "it's reserved", the three founder perks and a close button -->
         <div class="w-form-done wl-msg" role="status">
           <img class="wl-ok-heart" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" />
-          <p class="wl-ok-eyebrow">Place réservée ✓</p>
-          <p class="wl-ok-h">Bienvenue<span data-wl-name></span>&nbsp;!</p>
-          <p class="wl-ok-p">Tu fais maintenant partie du Cercle des fondatrices d’Ode.</p>
+          <p class="wl-ok-eyebrow">{t("Place réservée ✓", "Spot saved ✓")}</p>
+          <p class="wl-ok-h">{t("Bienvenue", "Welcome")}<span data-wl-name></span>&nbsp;!</p>
+          <p class="wl-ok-p">{t("Tu fais maintenant partie du Cercle des fondatrices d’Ode.", "You’re now part of Ode’s Founders’ Circle.")}</p>
           <ul class="wl-ok-list" role="list">
-            <li><img src="/images/ode-icon-sparkle-s.webp" alt="" aria-hidden="true" />Ton premier cours offert</li>
-            <li><img src="/images/ode-icon-sparkle-s.webp" alt="" aria-hidden="true" />-15&nbsp;% sur ta formule la 1<sup>re</sup>&nbsp;année</li>
-            <li><img src="/images/ode-icon-sparkle-s.webp" alt="" aria-hidden="true" />Ta place réservée à l’ouverture</li>
+            <li><img src="/images/ode-icon-sparkle-s.webp" alt="" aria-hidden="true" />{t("Ton premier cours offert", "Your first class free")}</li>
+            <li><img src="/images/ode-icon-sparkle-s.webp" alt="" aria-hidden="true" />{lang === "en" ? "15% off your plan for the first year" : <Fragment set:html="-15&nbsp;% sur ta formule la 1<sup>re</sup>&nbsp;année" />}</li>
+            <li><img src="/images/ode-icon-sparkle-s.webp" alt="" aria-hidden="true" />{t("Ta place réservée à l’ouverture", "Your spot saved for opening")}</li>
           </ul>
-          <p class="wl-ok-note">Ton e-mail de confirmation arrive dans quelques minutes&nbsp;💌 Pas reçu&nbsp;? <strong>Vérifie tes spams.</strong></p>
-          <button type="button" class="wl-btn wl-ok-close" data-modal-close="">Fermer</button>
+          <p class="wl-ok-note" set:html={t("Ton e-mail de confirmation arrive dans quelques minutes&nbsp;💌 Pas reçu&nbsp;? <strong>Vérifie tes spams.</strong>", "Your confirmation email (in French) arrives in a few minutes&nbsp;💌 Not there? <strong>Check your spam.</strong>")}></p>
+          <button type="button" class="wl-btn wl-ok-close" data-modal-close="">{t("Fermer", "Close")}</button>
         </div>
-        <div class="w-form-fail wl-err">Oups, un problème est survenu. Réessaie dans un instant.</div>
+        <div class="w-form-fail wl-err">{t("Oups, un problème est survenu. Réessaie dans un instant.", "Oops, something went wrong. Please try again in a moment.")}</div>
       </div>
     </div>
   </div>
@@ -110,6 +114,8 @@ modalSystem.list[modalId] = { open: openModal, close: closeModal };
     if (!t || !f) return;
     const on = document.querySelector(".compare_toggle_option.is-active");
     f.value = t.dataset.plan ? `${t.dataset.plan}${on ? ` (${on.textContent.trim()})` : ""}` : "";
+    // sign-ups from the English homepage are marked, so the studio knows to reply in English if needed
+    if (document.querySelector("[data-wl-lang='en']")) f.value = f.value ? `${f.value} · EN` : "EN";
   }, true);
 </script>
 

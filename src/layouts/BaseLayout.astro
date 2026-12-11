@@ -34,10 +34,15 @@ const canonical = Astro.site && !is404 ? new URL(cleanPath, Astro.site) : undefi
 // share preview image (WhatsApp, Instagram, Messenger…): needs a full address; staging until `site` is set to the real domain
 const ogImage = new URL(ogPath, Astro.site ?? "https://studio-ode-website.goanrobert.workers.dev").href;
 import CookieBanner from "../components/CookieBanner.astro";
+import { langOf, ALTERNATES } from "../i18n";
+const lang = langOf(Astro.url);
+// pages that exist in French and English point to each other, so Google shows each person the right one (x-default = French)
+const frPath = lang === "en" ? Object.keys(ALTERNATES).find((k) => ALTERNATES[k] === cleanPath) : cleanPath;
+const alt = frPath && ALTERNATES[frPath] && Astro.site ? { fr: new URL(frPath, Astro.site).href, en: new URL(ALTERNATES[frPath], Astro.site).href } : null;
 ---
 
 <!doctype html>
-<html data-wf-page={wfPage} data-wf-site="6a96e3c056f4431a13f9f154" lang="fr">
+<html data-wf-page={wfPage} data-wf-site="6a96e3c056f4431a13f9f154" lang={lang}>
   <head>
     <meta charset="utf-8" />
     {viewTransition && (
@@ -58,7 +63,8 @@ import CookieBanner from "../components/CookieBanner.astro";
     <meta name="twitter:title" content={title} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Studio Ode" />
-    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale" content={lang === "en" ? "en_GB" : "fr_FR"} />
+    {alt && <meta property="og:locale:alternate" content={lang === "en" ? "fr_FR" : "en_GB"} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -69,6 +75,7 @@ import CookieBanner from "../components/CookieBanner.astro";
     {description && <meta name="twitter:description" content={description} />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {canonical && <link rel="canonical" href={canonical} />}
+    {alt && <><link rel="alternate" hreflang="fr" href={alt.fr} /><link rel="alternate" hreflang="en" href={alt.en} /><link rel="alternate" hreflang="x-default" href={alt.fr} /></>}
     {is404 ? <meta name="robots" content="noindex" /> : <meta name="robots" content="max-image-preview:large" />}
     {(() => {
       const base = Astro.site ?? "https://studio-ode.fr";

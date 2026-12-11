@@ -1,0 +1,1251 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import WaitlistModal from "../components/WaitlistModal.astro";
+import { ORGANIZATION, WEBSITE, FAQ_PAGE, FAQ_PAGE_EN } from "../data/seo";
+import { tr, type Lang } from "../i18n";
+// The homepage, in French (/) and English (/en): every text is written as t("French", "English").
+interface Props { lang?: Lang }
+const { lang = "fr" } = Astro.props;
+const t = tr(lang);
+---
+
+<BaseLayout viewTransition="main" title={t("Cours de pole dance proche de Lille | Studio ODE", "Pole dance classes near Lille | Studio ODE")} description={t("Pole dance proche de Lille : rejoins les 50 fondatrices d’Ode, avec premier cours offert et -15 % la première année. Sans engagement.", "Pole dance near Lille: join Ode’s 50 founders for a free first class and 15% off your first year. No commitment.")} ogAlt={t("Danseuse en allegra à la barre, au studio de pole dance Ode proche de Lille", "Dancer in an allegra on the pole, at Ode pole dance studio near Lille")} ld={[ORGANIZATION, WEBSITE, lang === "en" ? FAQ_PAGE_EN : FAQ_PAGE]} wfPage="6a96e3c256f4431a13f9f238" flutedGlass>
+  <Fragment slot="head">
+  <script is:inline>
+    (() => {
+      const MAP = { "/concept": [".vt-concept", "concept-title"], "/communaute": [".vt-communaute", "communaute-title"], "/figures": [".vt-figures", "figures-title"] };
+      const key = (u) => { try { return new URL(u, location.href).pathname.replace(/\.html$/, "").replace(/\/$/, ""); } catch { return ""; } };
+      const name = (u) => { const m = MAP[key(u)]; if (!m) return null; const el = document.querySelector(m[0]); if (el) el.style.viewTransitionName = m[1]; return el; };
+      // leaving the homepage for one of the three pages
+      addEventListener("pageswap", (e) => { if (!window.__odeNavVT && e.viewTransition && e.activation && e.activation.entry) name(e.activation.entry.url); });
+      // coming back to the homepage from one of them
+      addEventListener("pagereveal", (e) => {
+        const from = window.navigation && navigation.activation && navigation.activation.from;
+        if (!e.viewTransition || !from) return;
+        const el = name(from.url);
+        if (el) e.viewTransition.finished.finally(() => { el.style.viewTransitionName = ""; });
+      });
+    })();
+  </script>
+  <script is:inline>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("has-pl");</script>
+  <style is:inline>
+    .pl { display: none; }
+    html.has-pl .pl { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; background: #fff; color: #1f1d1e; animation: pl-up .75s cubic-bezier(.76, 0, .24, 1) 1.8s forwards; pointer-events: none; }
+    @keyframes pl-up { to { transform: translateY(-100%); visibility: hidden; } }
+    .pl-wrap { position: relative; display: flex; flex-direction: column; align-items: center; }
+    .pl-word { display: block; overflow: hidden; padding: 0 .04em .06em; font-family: var(--_typography---font--secondary-family), Georgia, serif; font-size: 7.5rem; line-height: 1.05; letter-spacing: -.03em; }
+    .pl-word span { display: inline-block; transform: translateY(105%); animation: pl-rise .9s cubic-bezier(.16, 1, .3, 1) calc(.1s + var(--i) * .07s) forwards; }
+    @keyframes pl-rise { to { transform: none; } }
+    .pl-slot { position: absolute; right: -3.25rem; top: -.5rem; width: 3.25rem; height: 3.25rem; }
+    .pl-slot img { position: absolute; inset: 0; width: 100%; height: auto; opacity: 0; filter: drop-shadow(0 .25rem .5rem rgb(0 0 0 / 22%)); animation: pl-swap .42s cubic-bezier(.3, 1.4, .5, 1) calc(.45s + var(--k) * .35s) both; }
+    @keyframes pl-swap { 0% { opacity: 0; transform: scale(.6) rotate(-15deg); } 40%, 70% { opacity: 1; transform: scale(1) rotate(8deg); } 100% { opacity: 0; transform: scale(.85) rotate(20deg); } }
+    .pl-slot img.last { animation: pl-land .5s cubic-bezier(.3, 1.6, .5, 1) 1.5s both; }
+    @keyframes pl-land { from { opacity: 0; transform: scale(.4) rotate(-30deg); } to { opacity: 1; transform: scale(1) rotate(10deg); } }
+    .pl-cnt { position: absolute; bottom: 1.5rem; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: rgb(31 29 30 / 55%); opacity: 0; animation: pl-fade .6s ease .2s forwards; }
+    .pl-cnt { right: var(--site--margin, 2.5rem); bottom: 1.25rem; font-family: var(--_typography---font--secondary-family), Georgia, serif; font-size: 2.75rem; line-height: 1; letter-spacing: -.02em; text-transform: none; font-variant-numeric: tabular-nums; color: #1f1d1e; }
+    .pl-cnt b { font-weight: 400; }
+    @keyframes pl-fade { to { opacity: 1; } }
+    @media (max-width: 767px) { .pl-cnt { font-size: 2rem; } .pl-word { font-size: 5rem; } .pl-slot { right: -2.25rem; top: -.375rem; width: 2.25rem; height: 2.25rem; } }
+    /* the homepage intro (hero letters, text, navbar) starts as the curtain lifts */
+    html.has-pl .ode-hero-word .gsap_split_letter { animation-delay: calc(2.05s + var(--i) * .05s); }
+    html.has-pl [fade-in] { animation-delay: calc(2.9s + var(--i, 0) * .05s); }
+    html.has-pl .onav-logo { animation-delay: 2s; }
+    html.has-pl .onav-links .ch { animation-delay: calc(2.15s + var(--li, 0) * .07s + var(--d) * .012s); }
+    html.has-pl .onav-right > * { animation-delay: 2.4s; }
+  </style>
+  <style is:inline>
+    strong, b {
+      font-weight: inherit;
+      opacity: 0.5;
+    }
+    /* Title hearts: same size as the heart on the Concept page title */
+    /* Section titles (Concept, Communauté, Figures, La pole dance proche de Lille…, Choisis ton cours, Questions?): 90px on desktop, scaled down on mobile */
+    main .u-heading.w-variant-792802b6-ccdb-f982-5023-5fa970cf03d0, #faq .u-heading { --_text-style---font-size: calc(var(--_typography---font-size--h1) * 1.125); }
+    .ode-th { --icon-base: calc(.34 * clamp(4rem, 6.7vw, 7.5rem)); }
+    .ode-th .ode-title-heart:not(.ode-icon-question) { right: -.6em; }
+    .ode-th .ode-title-heart.ode-icon-book { right: -.7em; }
+    .ode-th .ode-title-heart.ode-icon-question { right: -.42em; }
+  </style>
+  </Fragment>
+
+  <Fragment slot="body-start">
+  <!-- preloader (design N1), on every load of the homepage: O-D-E rise, "Lille · 2027" slides in, the chrome icons blend
+       into one another on the E and end on the heart while a thin burgundy line runs, then the panel lifts like a curtain.
+       Pure CSS, ~2.4 s; the hero's own intro waits for it (html.has-pl). Skipped with reduced motion. -->
+  <div class="pl" aria-hidden="true">
+    <div class="pl-wrap">
+      <span class="pl-word"><span style="--i:0">O</span><span style="--i:1">D</span><span style="--i:2">E</span></span>
+      <span class="pl-slot"><img src="/images/ode-icon-sparkle-s.webp" alt="" style="--k:0" /><img src="/images/ode-icon-book-s.webp" alt="" style="--k:1" /><img src="/images/Glanzende-chromen-envelop-met-hartzegel-p-300.webp" alt="" style="--k:2" /><img class="last" src="/images/ode-heart-s.webp" alt="" /></span>
+    </div>
+    <span class="pl-cnt" aria-hidden="true"><b>00</b>%</span>
+  </div>
+  <script is:inline>
+    // loading counter 00 → 100 (0.2 s → 1.7 s)
+    (() => { const el = document.querySelector(".pl-cnt b"); if (!el || !document.documentElement.classList.contains("has-pl")) return; const t0 = performance.now() + 200, d = 1500;
+      const ease = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const tick = (now) => { const x = Math.min(1, Math.max(0, (now - t0) / d)); el.textContent = String(Math.round(ease(x) * 100)).padStart(2, "0"); if (x < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick); })();
+  </script>
+  </Fragment>
+
+  <main id="main" class="page_main">
+    <section slide-down="" data-wf--section--variant="100svh" data-w-id="9cd849af-5c85-da69-3983-2e49dba72900" class="u-section w-variant-f69fa043-d68c-1f67-d426-c93e24510eb4 u-padding-bottom-0 u-theme-dark">
+      <div class="u-background-slot">
+        <div tlg-fluted-glass-canvas="" tlg-fluted-glass-mode="scroll" tlg-fluted-glass-segments="80" class="keypoints_visual_wrap"><picture class="fl-pic"><source media="(max-width: 767px)" srcset="/images/hero-arabesque-fluted-m.webp" /><img class="keypoints_visual_img" src="/images/hero-arabesque.webp" alt={t("Danseuse en arabesque sur pointes, une main haute sur la barre, au studio de pole dance Ode proche de Lille", "Dancer in an arabesque on tiptoe, one hand high on the pole, at Ode pole dance studio near Lille")} sizes="(max-width: 939px) 100vw, 939px" loading="eager" srcset="/images/hero-arabesque-p-300.webp 300w, /images/hero-arabesque-p-500.webp 500w, /images/hero-arabesque-p-800.webp 800w, /images/hero-arabesque.webp 1288w" tlg-fluted-glass-image=""></picture></div>
+        <div data-wf--media-overlay--variant="gradient" data-number="20" class="u-overlay w-variant-9653c0cc-21fc-fb82-1373-c98b1644e5a8"></div>
+      </div>
+      <div class="u-container w-variant-f69fa043-d68c-1f67-d426-c93e24510eb4">
+        <div data-wf--layout--variant="breakout-reversed" class="u-layout-wrapper w-variant-6bb5e515-55a9-1fc8-d29b-ff898d8b40f7">
+          <div class="u-layout w-variant-6bb5e515-55a9-1fc8-d29b-ff898d8b40f7">
+            <div class="u-layout-column-1 w-variant-6bb5e515-55a9-1fc8-d29b-ff898d8b40f7 u-padding-bottom-0">
+              <div data-wf--content-wrapper--variant="right" style="" class="u-content-wrapper w-variant-405b6754-709a-81de-bf32-f0102c0c7aa2">
+                <div class="u-display-contents">
+                  <div fade-in="" style="--i:0" data-number="40" data-wf--typography-paragraph--variant="text-main" class="u-text w-variant-61d538b2-709c-eb7a-4258-8c0890dc07fc u-rich-text w-richtext">
+                    <h1 class="ode-hero-h1">{t("Ode, le nouveau studio de pole dance proche de Lille. Réserve ta place parmi les 50 fondatrices, gratuitement et sans engagement.", "Ode, the new pole dance studio near Lille. Save your spot among the 50 founders, free and with no commitment.")}</h1>
+                  </div>
+                  <div fade-in="" style="--i:1" class="u-button-wrapper">
+                    <div class="u-display-contents">
+                      <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
+                        <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label={t("Réserve ta place", "Save your spot")} data-modal-trigger="waitlist" class="clickable_btn"></button></div>
+                        <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
+                          <div aria-hidden="true" class="button_main_text u-text-style-main">{t("Réserve ta place", "Save your spot")}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="u-layout-column-2 w-variant-6bb5e515-55a9-1fc8-d29b-ff898d8b40f7  ">
+              <div data-wf--content-wrapper--variant="left" style="" class="u-content-wrapper w-variant-e85a4315-14bc-e5ef-0d3e-2c8c9ed7d2f1">
+                <div class="u-display-contents">
+                  <p class="heading ode-hero-word"><span class="u-sr-only">ODE</span><span class="gsap_split_word" aria-hidden="true"><span class="gsap_split_letter" style="--i:0">O</span><span class="gsap_split_letter" style="--i:1">D</span><span class="gsap_split_letter" style="--i:2">E</span></span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-wf--section--variant="inherit" data-w-id="9cd849af-5c85-da69-3983-2e49dba72900" class="u-section u-padding-top-large u-padding-bottom-large">
+      <div class="u-container  ">
+        <div data-wf--layout--variant="columns" class="u-layout-wrapper u-margin-bottom-4">
+          <div class="u-layout w-variant-558793eb-2b07-490b-9842-2d7e6f6bf325">
+            <div class="u-layout-column-1 w-variant-558793eb-2b07-490b-9842-2d7e6f6bf325 u-alignment-center">
+              <div data-number="23" data-wf--typography-heading--variant="h1" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="792802b6-ccdb-f982-5023-5fa970cf03d0" class="u-heading w-variant-792802b6-ccdb-f982-5023-5fa970cf03d0 w-richtext  ">
+                <h2 class="ode-h2"><span class="ode-th"><span class="vt-concept">Concept</span><img loading="lazy" class="ode-title-heart ode-icon-sparkle" src="/images/ode-icon-sparkle-s.webp" alt="" aria-hidden="true" /></span></h2>
+              </div>
+              <div data-number="45" data-wf--typography-paragraph--variant="text-main" class="u-text w-variant-61d538b2-709c-eb7a-4258-8c0890dc07fc u-rich-text w-richtext u-color-faded">
+                <p>{t("Bien plus qu’un studio de pole dance, un espace où la force rencontre l’expression de soi. Développez votre prestance, votre musicalité et votre identité à travers le mouvement.", "Much more than a pole dance studio: a space where strength meets self-expression. Build your presence, your musicality and your own style through movement.")}</p>
+              </div>
+              <div data-wf--button-main--variant="link" data-trigger="hover focus" class="button_main_wrap w-variant-625d5df4-ad91-f7dc-9e2f-2e69f3fd7400">
+                <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><a href="/concept" aria-label={t("Découvrir le concept", "Discover the concept")} class="clickable_btn"></a></div>
+                <div data-button="" class="button_main_element w-variant-625d5df4-ad91-f7dc-9e2f-2e69f3fd7400">
+                  <div aria-hidden="true" class="button_main_text u-text-style-main">{t("Découvrir", "Discover")}</div>
+                  <div class="button_main_line w-variant-625d5df4-ad91-f7dc-9e2f-2e69f3fd7400"></div>
+                </div>
+              </div>
+            </div>
+            <div class="u-layout-column-2 w-variant-558793eb-2b07-490b-9842-2d7e6f6bf325  ">
+              <div tlg-fluted-glass-canvas="" tlg-fluted-glass-mode="scroll" tlg-fluted-glass-segments="80" class="keypoints_visual_wrap"><picture class="fl-pic"><source media="(max-width: 767px)" srcset="/images/fluted-m1.webp" /><img class="keypoints_visual_img" src="/images/please-keep-the-background--the-233555-iP0.webp" alt={t("Élève en anastasia, tenue à la barre par les mains, jambes tendues, au studio Ode", "Student in an anastasia, holding the pole with her hands, legs straight, at Ode studio")} sizes="(max-width: 939px) 100vw, 939px" loading="lazy" srcset="/images/please-keep-the-background--the-233555-iP0-p-500.webp 500w, /images/please-keep-the-background--the-233555-iP0-p-800.webp 800w, /images/please-keep-the-background--the-233555-iP0.webp 1140w" tlg-fluted-glass-image=""></picture></div>
+            </div>
+          </div>
+        </div>
+        <div data-wf--layout--variant="columns-reversed" class="u-layout-wrapper u-margin-bottom-4">
+          <div class="u-layout w-variant-1261a7e4-2c05-3b0b-2126-d399890906b8">
+            <div class="u-layout-column-1 w-variant-1261a7e4-2c05-3b0b-2126-d399890906b8 u-alignment-center">
+              <div data-number="23" data-wf--typography-heading--variant="h1" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="792802b6-ccdb-f982-5023-5fa970cf03d0" class="u-heading w-variant-792802b6-ccdb-f982-5023-5fa970cf03d0 w-richtext">
+                <h2 class="ode-h2"><span class="ode-th"><span class="vt-communaute">{t("Communauté", "Community")}</span><img loading="lazy" class="ode-title-heart" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></span></h2>
+              </div>
+              <div data-number="45" data-wf--typography-paragraph--variant="inherit" class="u-text u-rich-text w-richtext u-color-faded">
+                <p>{t("Plus qu’un cours de sport, une communauté. En petit groupe, on s’encourage et on célèbre chaque progrès, de la première rotation à la première inversion.", "More than a workout, a community. In small groups, we cheer each other on and celebrate every step forward, from your first spin to your first inversion.")}</p>
+              </div>
+              <div data-wf--button-main--variant="link" data-trigger="hover focus" class="button_main_wrap w-variant-625d5df4-ad91-f7dc-9e2f-2e69f3fd7400">
+                <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><a href="/communaute" aria-label={t("Découvrir la communauté", "Discover the community")} class="clickable_btn"></a></div>
+                <div data-button="" class="button_main_element w-variant-625d5df4-ad91-f7dc-9e2f-2e69f3fd7400">
+                  <div aria-hidden="true" class="button_main_text u-text-style-main">{t("Découvrir", "Discover")}</div>
+                  <div class="button_main_line w-variant-625d5df4-ad91-f7dc-9e2f-2e69f3fd7400"></div>
+                </div>
+              </div>
+            </div>
+            <div class="u-layout-column-2 w-variant-1261a7e4-2c05-3b0b-2126-d399890906b8  ">
+              <div tlg-fluted-glass-segments="80" tlg-fluted-glass-canvas="" tlg-fluted-glass-mode="scroll" class="keypoints_visual_wrap"><picture class="fl-pic"><source media="(max-width: 767px)" srcset="/images/communaute-allegra-fluted-m.webp" /><img class="keypoints_visual_img" src="/images/communaute-allegra.webp" alt={t("Danseuse en allegra, à l’horizontale tête en bas, les jambes croisées autour de la barre, au studio de pole dance Ode proche de Lille", "Dancer in an allegra, horizontal and upside down, legs crossed around the pole, at Ode pole dance studio near Lille")} sizes="(max-width: 767px) 100vw, 50vw" loading="lazy" srcset="/images/communaute-allegra-p-500.webp 500w, /images/communaute-allegra-p-800.webp 800w, /images/communaute-allegra.webp 1531w" tlg-fluted-glass-image=""></picture></div>
+            </div>
+          </div>
+        </div>
+        <div data-wf--layout--variant="columns" class="u-layout-wrapper">
+          <div class="u-layout w-variant-558793eb-2b07-490b-9842-2d7e6f6bf325">
+            <div class="u-layout-column-1 w-variant-558793eb-2b07-490b-9842-2d7e6f6bf325 u-alignment-center">
+              <div data-number="23" data-wf--typography-heading--variant="h1" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="792802b6-ccdb-f982-5023-5fa970cf03d0" class="u-heading w-variant-792802b6-ccdb-f982-5023-5fa970cf03d0 w-richtext">
+                <h2 class="ode-h2"><span class="ode-th"><span class="vt-figures">{t("Figures", "Moves")}</span><img loading="lazy" class="ode-title-heart ode-icon-book" src="/images/ode-icon-book-s.webp" alt="" aria-hidden="true" /></span></h2>
+              </div>
+              <div data-number="45" data-wf--typography-paragraph--variant="inherit" class="u-text u-rich-text w-richtext u-color-faded">
+                <p>{t("Chair spin, superman, ayesha… Découvre toutes les figures de pole dance enseignées au studio, classées par niveau, avec les étapes pour les réussir.", "Chair spin, superman, ayesha… Explore every pole move taught at the studio, sorted by level, with the steps to nail each one (in French).")}</p>
+              </div>
+              <div data-wf--button-main--variant="link" data-trigger="hover focus" class="button_main_wrap w-variant-625d5df4-ad91-f7dc-9e2f-2e69f3fd7400">
+                <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><a href="/figures" aria-label={t("Voir les figures", "See the moves")} class="clickable_btn"></a></div>
+                <div data-button="" class="button_main_element w-variant-625d5df4-ad91-f7dc-9e2f-2e69f3fd7400">
+                  <div aria-hidden="true" class="button_main_text u-text-style-main">{t("Découvrir", "Discover")}</div>
+                  <div class="button_main_line w-variant-625d5df4-ad91-f7dc-9e2f-2e69f3fd7400"></div>
+                </div>
+              </div>
+            </div>
+            <div class="u-layout-column-2 w-variant-558793eb-2b07-490b-9842-2d7e6f6bf325  ">
+              <div tlg-fluted-glass-canvas="" tlg-fluted-glass-mode="scroll" tlg-fluted-glass-segments="80" class="keypoints_visual_wrap"><picture class="fl-pic"><source media="(max-width: 767px)" srcset="/images/figures-stargazer-fluted-m.webp" /><img class="keypoints_visual_img" src="/images/figures-stargazer.webp" alt={t("Stargazer, figure de pole dance : danseuse penchée en arrière, accrochée à la barre par la jambe", "Stargazer pole move: dancer leaning back, hooked to the pole by one leg")} sizes="(max-width: 1125px) 100vw, 1125px" loading="lazy" srcset="/images/figures-stargazer-p-500.webp 500w, /images/figures-stargazer-p-800.webp 800w, /images/figures-stargazer.webp 1125w" tlg-fluted-glass-image=""></picture></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-wf--section--variant="inherit" data-w-id="9cd849af-5c85-da69-3983-2e49dba72900" class="u-section u-min-height-screen u-theme-dark u-clippath-inset">
+      <div class="u-background-slot">
+        <div data-wf--visual-image--variant="wide-16-9" class="u-image-wrapper w-variant-27d05669-180c-3169-9b64-0eda31f8d4d3 parallax"><img src="/images/Hello-please-take-the-style-of-t-391374-HCn-blur.webp" loading="lazy" draggable="false" alt={t("Danseuse en aerial shoulder mount, repliée tête en bas sur la barre", "Dancer in an aerial shoulder mount, tucked upside down on the pole")} class="u-image"></div>
+        <div data-wf--media-overlay--variant="blur" data-number="30" class="u-overlay w-variant-496db4ff-9886-22f6-4f25-34f44d73a98e"></div>
+      </div>
+      <div class="u-container  ">
+        <div data-wf--layout--variant="stack-centered" class="u-layout-wrapper u-margin-bottom-8">
+          <div class="u-layout">
+            <div class="u-layout-column-1 w-variant-d69d5003-e9bc-b347-4e02-eb46976beb1c  ">
+              <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
+                <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label={t("Réserve ta place", "Save your spot")} data-modal-trigger="waitlist" class="clickable_btn"></button></div>
+                <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
+                  <div aria-hidden="true" class="button_main_text u-text-style-main">{t("Réserve ta place", "Save your spot")}</div>
+                </div>
+              </div>
+            </div>
+            <div class="u-layout-column-2 w-variant-d69d5003-e9bc-b347-4e02-eb46976beb1c  ">
+              <div data-wf--content-wrapper--variant="right" style="" class="u-content-wrapper w-variant-405b6754-709a-81de-bf32-f0102c0c7aa2">
+                <div class="u-display-contents">
+                  <div data-number="15" data-wf--typography-paragraph--variant="h5" class="u-text w-variant-5c484503-e2a0-ac99-680d-56013d859efa u-rich-text w-richtext ode-intro2">
+                    <p>{t("À l’été 2027, Ode ouvre un nouveau studio de pole dance proche de Lille.", "In summer 2027, Ode opens a new pole dance studio near Lille.")}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-wf--content-wrapper--variant="center" style="" class="u-content-wrapper w-variant-4f54624e-ceb1-0769-a238-365d5e220b70 u-margin-bottom-8 u-margin-top-8">
+          <div class="u-display-contents">
+            <div random-stagger-in="" data-number="20" data-wf--typography-heading--variant="display" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="41c609dc-9c80-9eef-75df-03bf0eea00b4" class="u-heading w-variant-41c609dc-9c80-9eef-75df-03bf0eea00b4 w-richtext  ">
+              <p>{t("STUDIO DE POLE DANCE", "POLE DANCE STUDIO")}</p>
+            </div>
+          </div>
+        </div>
+        <div data-wf--layout--variant="stack-centered" class="u-layout-wrapper u-margin-top-8">
+          <div class="u-layout">
+            <div class="u-layout-column-1 w-variant-d69d5003-e9bc-b347-4e02-eb46976beb1c  ">
+              <div data-wf--content-wrapper--variant="left" style="" class="u-content-wrapper w-variant-e85a4315-14bc-e5ef-0d3e-2c8c9ed7d2f1">
+                <div class="u-display-contents">
+                  <div data-number="15" data-wf--typography-paragraph--variant="h5" class="u-text w-variant-5c484503-e2a0-ac99-680d-56013d859efa u-rich-text w-richtext ode-2l">
+                    <p>{t("Inscription gratuite, sans paiement ni engagement. Les 50 premières deviennent fondatrices.", "Free sign-up, no payment and no commitment. The first 50 become founders.")}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="u-layout-column-2 w-variant-d69d5003-e9bc-b347-4e02-eb46976beb1c  ">
+              <div data-wf--content-wrapper--variant="center" style="" class="u-content-wrapper w-variant-4f54624e-ceb1-0769-a238-365d5e220b70">
+                <div class="u-display-contents">
+                  <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
+                    <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label={t("Réserve ta place", "Save your spot")} data-modal-trigger="waitlist" class="clickable_btn"></button></div>
+                    <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
+                      <div aria-hidden="true" class="button_main_text u-text-style-main">{t("Réserve ta place", "Save your spot")}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="studio" data-wf--section--variant="inherit" data-w-id="9cd849af-5c85-da69-3983-2e49dba72900" class="u-section u-padding-top-large u-theme-light">
+      <div class="u-container  ">
+        <div data-wf--layout--variant="stack" class="u-layout-wrapper">
+          <div class="u-layout">
+            <div class="u-layout-column-1  ">
+              <div data-wf--content-wrapper--variant="left" style="" class="u-content-wrapper w-variant-e85a4315-14bc-e5ef-0d3e-2c8c9ed7d2f1 u-margin-bottom-6">
+                <div class="u-display-contents">
+                  <div data-number="15" data-wf--typography-heading--variant="h1" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="792802b6-ccdb-f982-5023-5fa970cf03d0" class="u-heading w-variant-792802b6-ccdb-f982-5023-5fa970cf03d0 w-richtext u-margin-bottom-0">
+                    <h2 class="ode-h2">{t("La danse au centre de la pole dance", "Dance at the heart of pole dance")}</h2>
+                  </div>
+                </div>
+              </div>
+              <div data-wf--content-wrapper--variant="right" style="" class="u-content-wrapper w-variant-405b6754-709a-81de-bf32-f0102c0c7aa2">
+                <div class="u-display-contents">
+                  <div data-reveal-after="La pole danc" data-number="60" data-wf--typography-paragraph--variant="h6" class="u-text w-variant-b8555f10-fa7d-e9ba-e262-f9aa44c27c1c u-rich-text w-richtext u-color-faded">
+                    <p>{t("Chez Ode, tu pourras apprendre à danser tout en apprenant la pôle dance! Échauffement, conditionnement, flexibilité, figures, attitude et flow seront la base d’un cours. On renforce ton corps tout en te donnant confiance en toi, quelque soit ton niveau, ton âge ou ta morphologie.", "At Ode, you’ll learn to dance while you learn pole! Warm-up, conditioning, flexibility, moves, attitude and flow are the base of every class. We build your strength and your confidence, whatever your level, age or body type.")}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="u-layout-column-2 u-padding-top-7">
+              <div class="div-block-4">
+                <div class="div-block-5"><img class="test-image-2" src="/images/37165de30ebb4909ab52aaa06a86c422.avif" alt={t("Danseuse en figurehead, un bras tendu et une jambe pliée contre la barre, au studio Ode proche de Lille", "Dancer in a figurehead, one arm stretched out and one leg bent against the pole, at Ode studio near Lille")} sizes="(max-width: 1080px) 100vw, 1080px" loading="lazy" srcset="/images/37165de30ebb4909ab52aaa06a86c422-p-500.avif 500w, /images/37165de30ebb4909ab52aaa06a86c422-p-800.avif 800w, /images/37165de30ebb4909ab52aaa06a86c422.avif 1080w"><img class="test-image-2-copy" src="/images/37165de30ebb4909ab52aaa06a86c422.avif" alt="" sizes="(max-width: 1080px) 100vw, 1080px" loading="lazy" srcset="/images/37165de30ebb4909ab52aaa06a86c422-p-500.avif 500w, /images/37165de30ebb4909ab52aaa06a86c422-p-800.avif 800w, /images/37165de30ebb4909ab52aaa06a86c422.avif 1080w"></div>
+              </div>
+              <div class="section_media_layout u-grid-custom">
+                <div tlg-fluted-glass-mode="scroll" tlg-fluted-glass-canvas="" data-w-id="63b7eb76-e579-78ec-09bb-36ed4b1c98f9" data-stack class="section_media_visual_wrap">
+                  <picture class="fl-pic"><source media="(max-width: 767px)" srcset="/images/communaute-fluted-m4.webp" /><img class="test-image-2" src="/images/communaute.webp" alt={t("Élève en body bordeaux, une main haute sur la barre de pole dance, au studio Ode proche de Lille", "Student in a burgundy bodysuit, one hand high on the pole, at Ode studio near Lille")} sizes="(max-width: 1140px) 100vw, 1140px" loading="lazy" srcset="/images/communaute-p-500.webp 500w, /images/communaute-p-800.webp 800w, /images/communaute.webp 1140w" tlg-fluted-glass-image=""></picture><img class="test-image-2-copy" src="/images/communaute.webp" alt="" sizes="(max-width: 1140px) 100vw, 1140px" loading="lazy" srcset="/images/communaute-p-500.webp 500w, /images/communaute-p-800.webp 800w, /images/communaute.webp 1140w" tlg-fluted-glass-image="">
+                </div>
+                <div class="section_media_contents">
+                  <div class="section_media_text_wrap">
+                    <div class="section_media_text_inner">
+                      <div data-number="60" data-wf--typography-paragraph--variant="h5" class="u-text w-variant-5c484503-e2a0-ac99-680d-56013d859efa u-rich-text w-richtext">
+                        <p>{t("Flow, expression & personnalité", "Flow, expression & personality")}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="section_media_text_wrap is-1">
+                    <div class="section_media_text_inner">
+                      <div data-number="60" data-wf--typography-paragraph--variant="h5" class="u-text w-variant-5c484503-e2a0-ac99-680d-56013d859efa u-rich-text w-richtext">
+                        <p>{t("Dès le premier cours", "From your very first class")}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="cours" data-wf--section--variant="inherit" data-w-id="9cd849af-5c85-da69-3983-2e49dba72900" class="u-section">
+      <div class="u-container  ">
+        <div data-wf--content-wrapper--variant="center" style="" class="u-content-wrapper w-variant-4f54624e-ceb1-0769-a238-365d5e220b70">
+          <div class="u-display-contents">
+            <div data-number="20" data-wf--typography-heading--variant="h1" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="792802b6-ccdb-f982-5023-5fa970cf03d0" class="u-heading w-variant-792802b6-ccdb-f982-5023-5fa970cf03d0 w-richtext">
+              <h2 class="ode-h2">{t("Choisis ton cours", "Choose your class")}</h2>
+            </div>
+            <div class="u-button-wrapper ode-course-filters">
+              <div class="u-display-contents">
+                <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
+                  <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label={t("Tous", "All")} data-filter="" aria-pressed="true" class="clickable_btn"></button></div>
+                  <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
+                    <div aria-hidden="true" class="button_main_text u-text-style-main">{t("Tous", "All")}</div>
+                  </div>
+                </div>
+                <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
+                  <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label="Pole dance" data-filter="pole" aria-pressed="false" class="clickable_btn"></button></div>
+                  <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
+                    <div aria-hidden="true" class="button_main_text u-text-style-main">Pole dance</div>
+                  </div>
+                </div>
+                <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
+                  <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label={t("Souplesse", "Flexibility")} data-filter="flexibility" aria-pressed="false" class="clickable_btn"></button></div>
+                  <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
+                    <div aria-hidden="true" class="button_main_text u-text-style-main">{t("Souplesse", "Flexibility")}</div>
+                  </div>
+                </div>
+                <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
+                  <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label="Flow" data-filter="flow" aria-pressed="false" class="clickable_btn"></button></div>
+                  <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
+                    <div aria-hidden="true" class="button_main_text u-text-style-main">Flow</div>
+                  </div>
+                </div>
+                <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
+                  <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label={t("Force", "Strength")} data-filter="strength" aria-pressed="false" class="clickable_btn"></button></div>
+                  <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
+                    <div aria-hidden="true" class="button_main_text u-text-style-main">{t("Force", "Strength")}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-wf--slider--variant="overflow-hidden" class="slider_wrap">
+          <div class="u-embed-css w-embed">
+            <style is:inline>
+  html .slider_list > :not(.u-display-contents, .w-dyn-list),
+  .slider_list > .w-dyn-list > * > * > *,
+  .slider_list > .u-display-contents > *,
+  .slider_list > .u-display-contents > .u-display-contents > *,
+  .slider_list > .u-display-contents > .w-dyn-list > * > * > *,
+  .slider_list > .u-display-contents > .u-display-contents > .w-dyn-list > * > * > * {
+  padding-inline: calc(var(--_gap---size) / 2);
+  height: auto !important;
+  flex: 0 0 auto;
+  width: calc(100% / var(--slide-count));
+  }
+  .wf-design-mode .slider_wrap[data-preview="true"] .slider_element {
+  overflow: auto;
+  }
+  .slider_button_layout:not(:has(button:not(:disabled))) {
+  display: none;
+  }
+  [data-slider-large="4"] {
+  --lg: 4;
+  }
+  [data-slider-medium="3"] {
+  --md: 3;
+  }
+  [data-slider-small="2.1"] {
+  --sm: 2.1;
+  }
+  [data-slider-xsmall="1.3"] {
+  --xs: 1.3;
+  }
+  </style>
+          </div>
+          <div data-slider-large="4" data-slider-medium="3" data-slider-small="2.1" data-slider-xsmall="1.3" class="slider_offset">
+            <div class="slider_element swiper w-variant-bfb8c45c-dbfa-13cc-2dfc-0c02a34504e4">
+              <div data-slot="" class="slider_list swiper-wrapper">
+                <div data-category="strength" data-w-id="a913a4e1-db68-c177-cc6e-fbd64a491921" class="card_classes_wrap">
+                  <div class="card_classes_group">
+                    <div class="card_classes_element">
+                      <div class="card_classes_content">
+                        <div class="card_classes_btn u-text-style-small">{t("Complémentaire", "Complementary")}</div>
+                        <div data-number="15" data-wf--typography-heading--variant="text-large" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="74a3180a-e505-b452-032f-599c8e557249" class="u-heading w-variant-74a3180a-e505-b452-032f-599c8e557249 w-richtext u-margin-bottom-0">
+                          <p>{t("Renforcement & mobilité", "Strength & mobility")}</p>
+                        </div>
+                        <p class="card_classes_desc"><span>{t("Gainage, force et mobilité : la base solide pour progresser à la barre.", "Core, strength and mobility: a solid base to progress on the pole.")}</span></p>
+                      </div>
+                      <div class="card_classes_visual"><img loading="lazy" src="/images/renforcement.webp" alt={t("Cours de renforcement et mobilité : danseuse en iron X, le corps tenu par les bras à la barre", "Strength and mobility class: dancer in an iron X, body held up by her arms on the pole")} sizes="25vw" srcset="/images/renforcement-p-500.webp 500w, /images/renforcement-p-800.webp 800w, /images/renforcement.webp 1094w" class="card_classes_img u-cover-absolute _1"><img loading="lazy" src="/images/renforcement.webp" alt="" sizes="25vw" srcset="/images/renforcement-p-500.webp 500w, /images/renforcement-p-800.webp 800w, /images/renforcement.webp 1094w" class="card_classes_img u-cover-absolute _2"><img loading="lazy" src="/images/renforcement.webp" alt="" sizes="25vw" srcset="/images/renforcement-p-500.webp 500w, /images/renforcement-p-800.webp 800w, /images/renforcement.webp 1094w" class="card_classes_img u-cover-absolute _3"><img loading="lazy" src="/images/renforcement.webp" alt="" sizes="25vw" srcset="/images/renforcement-p-500.webp 500w, /images/renforcement-p-800.webp 800w, /images/renforcement.webp 1094w" class="card_classes_img u-cover-absolute _4">
+                        <div data-wf--media-overlay--variant="base" data-number="20" class="u-overlay"></div>
+                      </div>
+                    </div>
+                    <div class="card_classes_blur"></div>
+                  </div>
+                  <div class="card_classes_teacher">
+                    <div class="card_classes_info">
+                      <div class="card_classes_teacher_name u-text-style-main">{t("Bientôt", "Coming soon")}</div>
+                      <div class="card_classes_level u-text-style-small u-color-faded">{t("Tous niveaux", "All levels")}</div>
+                    </div><img hidden loading="lazy" src="/images/teacher-justine-96.webp" alt={t("Justine, professeure de pole dance au studio Ode", "Justine, pole dance teacher at Ode studio")} class="card_classes_teacher_img">
+                  </div>
+                  
+                </div>
+                <div data-category="pole" data-w-id="a913a4e1-db68-c177-cc6e-fbd64a491921" class="card_classes_wrap">
+                  <div class="card_classes_group">
+                    <div class="card_classes_element">
+                      <div class="card_classes_content">
+                        <div class="card_classes_btn u-text-style-small">Pole dance</div>
+                        <div data-number="15" data-wf--typography-heading--variant="text-large" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="74a3180a-e505-b452-032f-599c8e557249" class="u-heading w-variant-74a3180a-e505-b452-032f-599c8e557249 w-richtext u-margin-bottom-0">
+                          <p>{t("Technique de pole dance", "Pole dance technique")}</p>
+                        </div>
+                        <p class="card_classes_desc"><span>{t("Spins, montées, figures et transitions : la technique pas à pas, à ton niveau.", "Spins, climbs, moves and transitions: technique step by step, at your level.")}</span></p>
+                      </div>
+                      <div class="card_classes_visual"><img loading="lazy" src="/images/please-look-at-the-first-pose----265877-w4L.webp" alt={t("Cours de technique de pole dance : danseuse en chair spin, assise dans le vide autour de la barre", "Pole dance technique class: dancer in a chair spin, sitting in the air around the pole")} sizes="25vw" srcset="/images/please-look-at-the-first-pose----265877-w4L-p-500.webp 500w, /images/please-look-at-the-first-pose----265877-w4L-p-800.webp 800w, /images/please-look-at-the-first-pose----265877-w4L.webp 1086w" class="card_classes_img u-cover-absolute _1"><img loading="lazy" src="/images/please-look-at-the-first-pose----265877-w4L.webp" alt="" sizes="25vw" srcset="/images/please-look-at-the-first-pose----265877-w4L-p-500.webp 500w, /images/please-look-at-the-first-pose----265877-w4L-p-800.webp 800w, /images/please-look-at-the-first-pose----265877-w4L.webp 1086w" class="card_classes_img u-cover-absolute _2"><img loading="lazy" src="/images/please-look-at-the-first-pose----265877-w4L.webp" alt="" sizes="25vw" srcset="/images/please-look-at-the-first-pose----265877-w4L-p-500.webp 500w, /images/please-look-at-the-first-pose----265877-w4L-p-800.webp 800w, /images/please-look-at-the-first-pose----265877-w4L.webp 1086w" class="card_classes_img u-cover-absolute _3"><img loading="lazy" src="/images/please-look-at-the-first-pose----265877-w4L.webp" alt="" sizes="25vw" srcset="/images/please-look-at-the-first-pose----265877-w4L-p-500.webp 500w, /images/please-look-at-the-first-pose----265877-w4L-p-800.webp 800w, /images/please-look-at-the-first-pose----265877-w4L.webp 1086w" class="card_classes_img u-cover-absolute _4">
+                        <div data-wf--media-overlay--variant="base" data-number="20" class="u-overlay"></div>
+                      </div>
+                    </div>
+                    <div class="card_classes_blur"></div>
+                  </div>
+                  <div class="card_classes_teacher">
+                    <div class="card_classes_info">
+                      <div class="card_classes_teacher_name u-text-style-main">{t("Bientôt", "Coming soon")}</div>
+                      <div class="card_classes_level u-text-style-small u-color-faded">{t("Tous niveaux", "All levels")}</div>
+                    </div><img hidden loading="lazy" src="/images/teacher-justine-96.webp" alt={t("Justine, professeure de pole dance au studio Ode", "Justine, pole dance teacher at Ode studio")} class="card_classes_teacher_img">
+                  </div>
+                  
+                </div>
+                <div data-category="flexibility" data-w-id="a913a4e1-db68-c177-cc6e-fbd64a491921" class="card_classes_wrap">
+                  <div class="card_classes_group">
+                    <div class="card_classes_element">
+                      <div class="card_classes_content">
+                        <div class="card_classes_btn u-text-style-small">{t("Complémentaire", "Complementary")}</div>
+                        <div data-number="15" data-wf--typography-heading--variant="text-large" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="74a3180a-e505-b452-032f-599c8e557249" class="u-heading w-variant-74a3180a-e505-b452-032f-599c8e557249 w-richtext u-margin-bottom-0">
+                          <p>{t("Souplesse & alignement", "Flexibility & alignment")}</p>
+                        </div>
+                        <p class="card_classes_desc"><span>{t("Étirements, ouverture des hanches et du dos : des lignes plus longues, en douceur.", "Stretching, hip and back opening: longer lines, gently.")}</span></p>
+                      </div>
+                      <div class="card_classes_visual"><img loading="lazy" src="/images/souplesse.webp" alt={t("Cours de souplesse et alignement : danseuse en grand écart tête en bas à la barre", "Flexibility and alignment class: dancer in an upside-down split on the pole")} sizes="25vw" srcset="/images/souplesse-p-500.webp 500w, /images/souplesse-p-800.webp 800w, /images/souplesse.webp 1023w" class="card_classes_img u-cover-absolute _1"><img loading="lazy" src="/images/souplesse.webp" alt="" sizes="25vw" srcset="/images/souplesse-p-500.webp 500w, /images/souplesse-p-800.webp 800w, /images/souplesse.webp 1023w" class="card_classes_img u-cover-absolute _2"><img loading="lazy" src="/images/souplesse.webp" alt="" sizes="25vw" srcset="/images/souplesse-p-500.webp 500w, /images/souplesse-p-800.webp 800w, /images/souplesse.webp 1023w" class="card_classes_img u-cover-absolute _3"><img loading="lazy" src="/images/souplesse.webp" alt="" sizes="25vw" srcset="/images/souplesse-p-500.webp 500w, /images/souplesse-p-800.webp 800w, /images/souplesse.webp 1023w" class="card_classes_img u-cover-absolute _4">
+                        <div data-wf--media-overlay--variant="base" data-number="20" class="u-overlay"></div>
+                      </div>
+                    </div>
+                    <div class="card_classes_blur"></div>
+                  </div>
+                  <div class="card_classes_teacher">
+                    <div class="card_classes_info">
+                      <div class="card_classes_teacher_name u-text-style-main">{t("Bientôt", "Coming soon")}</div>
+                      <div class="card_classes_level u-text-style-small u-color-faded">{t("Tous niveaux", "All levels")}</div>
+                    </div><img hidden loading="lazy" src="/images/teacher-justine-96.webp" alt={t("Justine, professeure de pole dance au studio Ode", "Justine, pole dance teacher at Ode studio")} class="card_classes_teacher_img">
+                  </div>
+                  
+                </div>
+                <div data-category="flow" data-w-id="a913a4e1-db68-c177-cc6e-fbd64a491921" class="card_classes_wrap">
+                  <div class="card_classes_group">
+                    <div class="card_classes_element">
+                      <div class="card_classes_content">
+                        <div class="card_classes_btn u-text-style-small">Pole dance</div>
+                        <div data-number="15" data-wf--typography-heading--variant="text-large" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="74a3180a-e505-b452-032f-599c8e557249" class="u-heading w-variant-74a3180a-e505-b452-032f-599c8e557249 w-richtext u-margin-bottom-0">
+                          <p>{t("Pole chorégraphie", "Pole choreography")}</p>
+                        </div>
+                        <p class="card_classes_desc"><span>{t("Une chorégraphie sur plusieurs séances : musicalité, enchaînements et présence.", "One routine over several sessions: musicality, combinations and stage presence.")}</span></p>
+                      </div>
+                      <div class="card_classes_visual"><img loading="lazy" src="/images/class-choreographie.webp" alt={t("Cours de pole chorégraphie : danseuse en envol, une main à la barre, bras et jambes ouverts", "Pole choreography class: dancer in flight, one hand on the pole, arms and legs open")} sizes="25vw" srcset="/images/class-choreographie-p-500.webp 500w, /images/class-choreographie-p-800.webp 800w, /images/class-choreographie.webp 1200w" class="card_classes_img u-cover-absolute _1"><img loading="lazy" src="/images/class-choreographie.webp" alt="" sizes="25vw" srcset="/images/class-choreographie-p-500.webp 500w, /images/class-choreographie-p-800.webp 800w, /images/class-choreographie.webp 1200w" class="card_classes_img u-cover-absolute _2"><img loading="lazy" src="/images/class-choreographie.webp" alt="" sizes="25vw" srcset="/images/class-choreographie-p-500.webp 500w, /images/class-choreographie-p-800.webp 800w, /images/class-choreographie.webp 1200w" class="card_classes_img u-cover-absolute _3"><img loading="lazy" src="/images/class-choreographie.webp" alt="" sizes="25vw" srcset="/images/class-choreographie-p-500.webp 500w, /images/class-choreographie-p-800.webp 800w, /images/class-choreographie.webp 1200w" class="card_classes_img u-cover-absolute _4">
+                        <div data-wf--media-overlay--variant="base" data-number="20" class="u-overlay"></div>
+                      </div>
+                    </div>
+                    <div class="card_classes_blur"></div>
+                  </div>
+                  <div class="card_classes_teacher">
+                    <div class="card_classes_info">
+                      <div class="card_classes_teacher_name u-text-style-main">{t("Bientôt", "Coming soon")}</div>
+                      <div class="card_classes_level u-text-style-small u-color-faded">{t("Tous niveaux", "All levels")}</div>
+                    </div><img hidden loading="lazy" src="/images/teacher-justine-96.webp" alt={t("Justine, professeure de pole dance au studio Ode", "Justine, pole dance teacher at Ode studio")} class="card_classes_teacher_img">
+                  </div>
+                  
+                </div>
+                <div data-category="flow" data-w-id="a913a4e1-db68-c177-cc6e-fbd64a491921" class="card_classes_wrap">
+                  <div class="card_classes_group">
+                    <div class="card_classes_element">
+                      <div class="card_classes_content">
+                        <div class="card_classes_btn u-text-style-small">Pole dance</div>
+                        <div data-number="15" data-wf--typography-heading--variant="text-large" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="74a3180a-e505-b452-032f-599c8e557249" class="u-heading w-variant-74a3180a-e505-b452-032f-599c8e557249 w-richtext u-margin-bottom-0">
+                          <p>Pole flow</p>
+                        </div>
+                        <p class="card_classes_desc"><span>{t("Des mouvements fluides au sol et à la barre : tu laisses la musique guider ton corps.", "Fluid movement on the floor and on the pole: let the music guide your body.")}</span></p>
+                      </div>
+                      <div class="card_classes_visual"><img loading="lazy" src="/images/class-flow.webp" alt={t("Cours de pole flow au studio Ode : danseuse assise contre la barre, cambrée en arrière", "Pole flow class at Ode: dancer seated against the pole, arching back")} sizes="25vw" srcset="/images/class-flow-p-500.webp 500w, /images/class-flow-p-800.webp 800w, /images/class-flow.webp 1200w" class="card_classes_img u-cover-absolute _1"><img loading="lazy" src="/images/class-flow.webp" alt="" sizes="25vw" srcset="/images/class-flow-p-500.webp 500w, /images/class-flow-p-800.webp 800w, /images/class-flow.webp 1200w" class="card_classes_img u-cover-absolute _2"><img loading="lazy" src="/images/class-flow.webp" alt="" sizes="25vw" srcset="/images/class-flow-p-500.webp 500w, /images/class-flow-p-800.webp 800w, /images/class-flow.webp 1200w" class="card_classes_img u-cover-absolute _3"><img loading="lazy" src="/images/class-flow.webp" alt="" sizes="25vw" srcset="/images/class-flow-p-500.webp 500w, /images/class-flow-p-800.webp 800w, /images/class-flow.webp 1200w" class="card_classes_img u-cover-absolute _4">
+                        <div data-wf--media-overlay--variant="base" data-number="20" class="u-overlay"></div>
+                      </div>
+                    </div>
+                    <div class="card_classes_blur"></div>
+                  </div>
+                  <div class="card_classes_teacher">
+                    <div class="card_classes_info">
+                      <div class="card_classes_teacher_name u-text-style-main">{t("Bientôt", "Coming soon")}</div>
+                      <div class="card_classes_level u-text-style-small u-color-faded">{t("Tous niveaux", "All levels")}</div>
+                    </div><img hidden loading="lazy" src="/images/teacher-justine-96.webp" alt={t("Justine, professeure de pole dance au studio Ode", "Justine, pole dance teacher at Ode studio")} class="card_classes_teacher_img">
+                  </div>
+                  
+                </div>
+                <!-- last slide: more classes on the way (shown under every filter) -->
+                <div data-category-all class="card_classes_wrap card_classes_soon">
+                  <div class="card_classes_group">
+                    <div class="card_classes_element">
+                      <div class="soon_inner">
+                        <img class="soon_icon" src="/images/ode-icon-sparkle-s.webp" alt="" aria-hidden="true" loading="lazy" width="180" height="195">
+                        <p class="soon_tag u-text-style-small">{t("Bientôt", "Coming soon")}</p>
+                        <p class="soon_title">{t("D’autres cours arrivent", "More classes are coming")}</p>
+                        <p class="soon_text">{t("De nouveaux cours rejoignent le planning avant l’ouverture. Les fondatrices les découvrent en premier.", "New classes join the schedule before opening. Founders see them first.")}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card_classes_teacher">
+                    <button type="button" class="soon_btn" data-modal-trigger="waitlist">{t("Sois prévenue en premier", "Be the first to know")}<img src="/images/ode-heart-s.webp" alt="" aria-hidden="true" loading="lazy" width="200" height="130"></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slider_controls">
+            <div class="slider_bullet_list">
+              <div class="slider_bullet_item is-active"></div>
+              <div class="slider_bullet_item"></div>
+            </div>
+            <div class="slider_button_layout">
+              <div data-wf--button-arrow--variant="secondary-medium" data-trigger="hover focus" data-button="" class="button_arrow_wrap">
+                <div class="button_arrow_element w-variant-bb0688d1-65b6-14b6-81e5-21e2cd39bbda">
+                  <div aria-hidden="true" class="button_arrow_icon">
+                    <div data-wf--icon-arrow-full--variant="left" class="u-svg w-variant-1c3f028b-116e-d4eb-db7f-8484491bbf2e">
+                      <div aria-hidden="true" data-wf--icon--variant="full" class="u-icon w-embed"><svg width="240" height="188" viewbox="0 0 240 188" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M135 184.805L234 93.8053L135 2.80469" stroke="black" stroke-width="7.61538"></path>
+                          <path d="M234 93.8047H0" stroke="black" stroke-width="7.66941"></path>
+                        </svg></div>
+                    </div>
+                  </div>
+                </div>
+                <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label={t("Précédent", "Previous")} data-slider="previous" class="clickable_btn"></button></div>
+              </div>
+              <div data-wf--button-arrow--variant="secondary-medium" data-trigger="hover focus" data-button="" class="button_arrow_wrap">
+                <div class="button_arrow_element w-variant-bb0688d1-65b6-14b6-81e5-21e2cd39bbda">
+                  <div aria-hidden="true" class="button_arrow_icon">
+                    <div data-wf--icon-arrow-full--variant="right" class="u-svg">
+                      <div aria-hidden="true" data-wf--icon--variant="full" class="u-icon w-embed"><svg width="240" height="188" viewbox="0 0 240 188" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M135 184.805L234 93.8053L135 2.80469" stroke="black" stroke-width="7.61538"></path>
+                          <path d="M234 93.8047H0" stroke="black" stroke-width="7.66941"></path>
+                        </svg></div>
+                    </div>
+                  </div>
+                </div>
+                <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label={t("Suivant", "Next")} data-slider="next" class="clickable_btn"></button></div>
+              </div>
+            </div>
+          </div>
+          <div class="u-embed-js w-embed w-script">
+            <link rel="stylesheet" href="/vendor/swiper-bundle.min.css">
+            <script is:inline>
+  (function() {
+  const scriptParent = document.currentScript.parentElement.parentElement;
+  const component = scriptParent.closest("[data-slider='component']") || scriptParent;
+  document.addEventListener("DOMContentLoaded", () => {
+  const swiperElement = component.querySelector(".slider_element");
+  const swiperWrapper = component.querySelector(".slider_list");
+  if (!swiperElement || !swiperWrapper) return;
+  function flattenDisplayContents(slot) {
+    if (!slot) return;
+    let child = slot.firstElementChild;
+    while (child && child.classList.contains("u-display-contents")) {
+      while (child.firstChild) {
+        slot.insertBefore(child.firstChild, child);
+      }
+      slot.removeChild(child);
+      child = slot.firstElementChild;
+    }
+  }
+  flattenDisplayContents(swiperWrapper);
+  function removeCMSList(slot) {
+    const dynList = Array.from(slot.children).find((child) => child.classList.contains("w-dyn-list"));
+    if (!dynList) return;
+    const nestedItems = dynList?.querySelector(".w-dyn-items")?.children;
+    if (!nestedItems) return;
+    const staticWrapper = [...slot.children];
+    [...nestedItems].forEach(el => { const c = [...el.children].find(c => !c.classList.contains('w-condition-invisible')); c && slot.appendChild(c); });
+    staticWrapper.forEach((el) => el.remove());
+  }
+  removeCMSList(swiperWrapper);
+  [...swiperWrapper.children].forEach((el) => el.classList.add("swiper-slide"));
+  // Swiper (40 KB) is only downloaded when the class slider comes near the screen
+  const init = () => new Swiper(swiperElement, {
+    slidesPerView: "auto",
+    followFinger: true,
+    loopAdditionalSlides: 10,
+    freeMode: false,
+    slideToClickedSlide: false,
+    centeredSlides: false,
+    autoHeight: false,
+    speed: 600,
+    mousewheel: {
+      enabled: true,
+      forceToAxis: true,
+    },
+    keyboard: {
+      enabled: true,
+      onlyInViewport: true,
+    },
+    navigation: {
+      nextEl: component.querySelector("[data-slider='next']"),
+      prevEl: component.querySelector("[data-slider='previous']"),
+    },
+    pagination: {
+      el: component.querySelector(".slider_bullet_list"),
+      bulletActiveClass: "is-active",
+      bulletClass: "slider_bullet_item",
+      bulletElement: "button",
+      clickable: true,
+    },
+    slideActiveClass: "is-active",
+    slideDuplicateActiveClass: "is-active",
+    // tells the class cards which one the slider just moved to (phones play the card effect on it)
+    on: { slideChange: (sw) => dispatchEvent(new CustomEvent("ode-class-slide", { detail: sw.slides[sw.activeIndex] })) },
+  });
+  const load = () => {
+    if (window.Swiper) return init();
+    const sc = document.createElement("script");
+    sc.src = "/vendor/swiper-bundle.min.js";
+    sc.onload = init;
+    document.head.appendChild(sc);
+  };
+  if (!("IntersectionObserver" in window)) return load();
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: "800px 0px" });
+  io.observe(component);
+  });
+  })();
+  </script>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="formules" data-wf--section--variant="inherit" data-w-id="9cd849af-5c85-da69-3983-2e49dba72900" class="u-section u-theme-dark u-clippath-inset">
+      <div class="u-background-slot">
+        <div data-wf--visual-image--variant="wide-16-9" class="u-image-wrapper w-variant-27d05669-180c-3169-9b64-0eda31f8d4d3 parallax"><img src="/images/formules-ballerina-blur.webp" loading="lazy" draggable="false" alt="" class="u-image"></div>
+        <div data-wf--media-overlay--variant="blur" data-number="30" class="u-overlay w-variant-496db4ff-9886-22f6-4f25-34f44d73a98e"></div>
+      </div>
+      <div class="u-container  ">
+        <div data-wf--layout--variant="stack-centered" class="u-layout-wrapper">
+          <div class="u-layout">
+            <div class="u-layout-column-1 w-variant-d69d5003-e9bc-b347-4e02-eb46976beb1c  ">
+              <div data-number="20" data-wf--typography-heading--variant="display" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="41c609dc-9c80-9eef-75df-03bf0eea00b4" class="u-heading w-variant-41c609dc-9c80-9eef-75df-03bf0eea00b4 w-richtext">
+                <h2 class="ode-h2">{t("Prête à évoluer?", "Ready to grow?")}<span class="u-sr-only">{t(" Formules et tarifs du studio", " Studio plans and prices")}</span></h2>
+              </div>
+              <div data-number="60" data-wf--typography-paragraph--variant="inherit" class="u-text u-rich-text w-richtext">
+                <p>{t("Les formules prévues à l’ouverture. Les 50 fondatrices choisiront en premier, avec -15 % sur leur première année.", "The plans we’ll offer at opening. The 50 founders choose first, with 15% off their first year.")}</p>
+              </div>
+            </div>
+            <div class="u-layout-column-2 w-variant-d69d5003-e9bc-b347-4e02-eb46976beb1c  ">
+              <div class="compare_toggle_wrapper">
+                <div class="compare_toggle_pill ode-toggle" role="radiogroup" aria-label={t("Durée de la formule", "Plan length")} data-active="2">
+                  <button type="button" role="radio" aria-checked="false" class="compare_toggle_option" data-key="Monthly">{t("Mensuel", "Monthly")}</button>
+                  <button type="button" role="radio" aria-checked="false" class="compare_toggle_option" data-key="6-Monthly">{t("6 mois", "6 months")}</button>
+                  <button type="button" role="radio" aria-checked="true" class="compare_toggle_option is-active" data-key="Yearly">{t("Annuel", "Yearly")}</button>
+                  <span class="ode-toggle-thumb" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="w-embed w-script">
+                <script is:inline>
+  document.addEventListener('DOMContentLoaded', function () {
+  var options = document.querySelectorAll('.compare_toggle_option');
+  // Each key now holds ALL matching elements (one per card)
+  var titles = {
+    'Yearly': document.querySelectorAll('.card_primary_title.is-yearly'),
+    '6-Monthly': document.querySelectorAll('.card_primary_title.is-6monthly'),
+    'Monthly': document.querySelectorAll('.card_primary_title.is-monthly')
+  };
+  options.forEach(function (opt) {
+    opt.addEventListener('click', function (e) {
+      e.preventDefault();
+      options.forEach(function (x) { x.classList.remove('is-active'); x.setAttribute('aria-checked', 'false'); });
+      opt.classList.add('is-active');
+      opt.setAttribute('aria-checked', 'true');
+      opt.parentElement.setAttribute('data-active', Array.prototype.indexOf.call(options, opt));
+      var selected = opt.getAttribute('data-key') || opt.textContent.trim();
+      Object.keys(titles).forEach(function (key) {
+        titles[key].forEach(function (el) {
+          el.style.display = (key === selected) ? 'flex' : 'none';
+        });
+      });
+      // founder prices follow the same switch
+      var fp = { 'Yearly': '.ode-fp.is-yearly', '6-Monthly': '.ode-fp.is-6monthly', 'Monthly': '.ode-fp.is-monthly' };
+      Object.keys(fp).forEach(function (key) {
+        document.querySelectorAll(fp[key]).forEach(function (el) { el.style.display = (key === selected) ? 'inline' : 'none'; });
+      });
+    });
+  });
+  });
+  </script>
+              </div>
+              <div data-wf--grid--variant="default" data-number="12" class="u-grid-wrapper">
+                <div data-large-columns="3" data-medium-columns="3" data-small-columns="1" data-xsmall-columns="1" class="u-grid">
+                  <div data-wf--card-primary--card-type="default" class="card_primary_wrap">
+                    <div data-trigger="hover-if-clickable focus" class="card_primary_group">
+                      <div class="card_primary_element">
+                        <div class="card_primary_content">
+                          <div class="card_primary_visual"></div>
+                          <div class="card_primary_header">
+                            <h3 class="card_primary_plan u-text-style-main u-color-faded">Essentiel</h3>
+                            <p class="card_primary_title u-text-style-h4 is-monthly">{t("115 €", "€115")}<span class="card_primary_per">{t("/ mois", "/ month")}</span></p>
+                            <p class="card_primary_title u-text-style-h4 is-6monthly">{t("109 €", "€109")}<span class="card_primary_per">{t("/ mois", "/ month")}</span></p>
+                            <p class="card_primary_title u-text-style-h4 is-yearly">{t("99 €", "€99")}<span class="card_primary_per">{t("/ mois", "/ month")}</span></p>
+                            <p class="ode-founder">{t("Tarif fondatrice : ", "Founder price: ")}<b class="ode-fp is-monthly">{t("98 €", "€98")}</b><b class="ode-fp is-6monthly">{t("93 €", "€93")}</b><b class="ode-fp is-yearly">{t("84 €", "€84")}</b><span class="ode-fp-per">{t(" / mois", " / month")}</span> <span class="ode-fp-off">{t("(-15 %)", "(15% off)")}</span></p>
+                            <p class="ode-hourly"><span class="ode-fp is-monthly">{t("≈ 14,40 €/h", "≈ €14.40/h")}</span><span class="ode-fp is-6monthly">{t("≈ 13,60 €/h", "≈ €13.60/h")}</span><span class="ode-fp is-yearly">{t("≈ 12,40 €/h", "≈ €12.40/h")}</span><br /><span class="ode-hourly-f">{t("Fondatrice : ", "Founder: ")}<span class="ode-fp is-monthly">{t("≈ 12,30 €/h", "≈ €12.30/h")}</span><span class="ode-fp is-6monthly">{t("≈ 11,60 €/h", "≈ €11.60/h")}</span><span class="ode-fp is-yearly">{t("≈ 10,50 €/h", "≈ €10.50/h")}</span></span></p>
+                            <div class="card_primary_text w-richtext">
+                              <p>{t("Ce qui est inclus :", "What’s included:")}</p>
+                            </div>
+                            <ul role="list" class="card_primary_list">
+                              <li>
+                                <div class="u-eyebrow-wrapper u-margin-bottom-0">
+                                  <div class="u-eyebrow-layout">
+                                    <div class="u-eyebrow-marker"></div>
+                                    <div class="u-eyebrow-text w-richtext">
+                                      <p>{t("Accès au studio en libre pratique", "Open studio access for free practice")}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </li>
+                              <li>
+                                <div class="u-eyebrow-wrapper u-margin-bottom-0">
+                                  <div class="u-eyebrow-layout">
+                                    <div class="u-eyebrow-marker"></div>
+                                    <div class="u-eyebrow-text w-richtext">
+                                      <p>{t("4 cours de pole dance (1h30) par mois", "4 pole dance classes (1h30) per month")}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </li>
+                              <li>
+                                <div class="u-eyebrow-wrapper u-margin-bottom-0">
+                                  <div class="u-eyebrow-layout">
+                                    <div class="u-eyebrow-marker"></div>
+                                    <div class="u-eyebrow-text w-richtext">
+                                      <p>{t("2 cours complémentaires (1h) par mois", "2 complementary classes (1h) per month")}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </li>
+                              <li></li>
+                            </ul>
+                          </div>
+                          <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
+                            <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
+                              <div aria-hidden="true" class="button_main_text u-text-style-main">{t("Réserve ta place", "Save your spot")}</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label={t("Réserve ta place (formule Essentiel)", "Save your spot (Essentiel plan)")} data-modal-trigger="waitlist" data-plan="Essentiel" class="clickable_btn"></button></div>
+                    </div>
+                  </div>
+                  <div data-wf--card-primary--card-type="default" class="card_primary_wrap">
+                    <div data-trigger="hover-if-clickable focus" class="card_primary_group">
+                      <div class="card_primary_element">
+                        <div class="card_primary_content">
+                          <div class="card_primary_visual"></div>
+                          <div class="card_primary_header">
+                            <h3 class="card_primary_plan u-text-style-main u-color-faded">Signature</h3>
+                            <p class="card_primary_title u-text-style-h4 is-monthly">{t("149 €", "€149")}<span class="card_primary_per">{t("/ mois", "/ month")}</span></p>
+                            <p class="card_primary_title u-text-style-h4 is-6monthly">{t("145 €", "€145")}<span class="card_primary_per">{t("/ mois", "/ month")}</span></p>
+                            <p class="card_primary_title u-text-style-h4 is-yearly">{t("135 €", "€135")}<span class="card_primary_per">{t("/ mois", "/ month")}</span></p>
+                            <p class="ode-founder">{t("Tarif fondatrice : ", "Founder price: ")}<b class="ode-fp is-monthly">{t("127 €", "€127")}</b><b class="ode-fp is-6monthly">{t("123 €", "€123")}</b><b class="ode-fp is-yearly">{t("115 €", "€115")}</b><span class="ode-fp-per">{t(" / mois", " / month")}</span> <span class="ode-fp-off">{t("(-15 %)", "(15% off)")}</span></p>
+                            <p class="ode-hourly"><span class="ode-fp is-monthly">{t("≈ 9,30 €/h", "≈ €9.30/h")}</span><span class="ode-fp is-6monthly">{t("≈ 9,10 €/h", "≈ €9.10/h")}</span><span class="ode-fp is-yearly">{t("≈ 8,40 €/h", "≈ €8.40/h")}</span><br /><span class="ode-hourly-f">{t("Fondatrice : ", "Founder: ")}<span class="ode-fp is-monthly">{t("≈ 7,90 €/h", "≈ €7.90/h")}</span><span class="ode-fp is-6monthly">{t("≈ 7,70 €/h", "≈ €7.70/h")}</span><span class="ode-fp is-yearly">{t("≈ 7,20 €/h", "≈ €7.20/h")}</span></span></p>
+                            <div class="card_primary_text w-richtext">
+                              <p>{t("Ce qui est inclus :", "What’s included:")}</p>
+                            </div>
+                            <ul role="list" class="card_primary_list">
+                              <li>
+                                <div class="u-eyebrow-wrapper u-margin-bottom-0">
+                                  <div class="u-eyebrow-layout">
+                                    <div class="u-eyebrow-marker"></div>
+                                    <div class="u-eyebrow-text w-richtext">
+                                      <p>{t("Accès au studio en libre pratique", "Open studio access for free practice")}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </li>
+                              <li>
+                                <div class="u-eyebrow-wrapper u-margin-bottom-0">
+                                  <div class="u-eyebrow-layout">
+                                    <div class="u-eyebrow-marker"></div>
+                                    <div class="u-eyebrow-text w-richtext">
+                                      <p>{t("8 cours de pole dance (1h30) par mois", "8 pole dance classes (1h30) per month")}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </li>
+                              <li>
+                                <div class="u-eyebrow-wrapper u-margin-bottom-0">
+                                  <div class="u-eyebrow-layout">
+                                    <div class="u-eyebrow-marker"></div>
+                                    <div class="u-eyebrow-text w-richtext">
+                                      <p>{t("4 cours complémentaires (1h) par mois", "4 complementary classes (1h) per month")}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </li>
+                              <li>
+                                <div class="u-eyebrow-wrapper u-margin-bottom-0">
+                                  <div class="u-eyebrow-layout">
+                                    <div class="u-eyebrow-marker"></div>
+                                    <div class="u-eyebrow-text w-richtext">
+                                      <p>{t("15% de réduction sur les workshops", "15% off workshops")}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </li>
+                            </ul>
+                          </div>
+                          <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
+                            <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
+                              <div aria-hidden="true" class="button_main_text u-text-style-main">{t("Réserve ta place", "Save your spot")}</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label={t("Réserve ta place (formule Signature)", "Save your spot (Signature plan)")} data-modal-trigger="waitlist" data-plan="Signature" class="clickable_btn"></button></div>
+                    </div>
+                  </div>
+                  <div data-wf--card-primary--card-type="default" class="card_primary_wrap">
+                    <div data-trigger="hover-if-clickable focus" class="card_primary_group">
+                      <div class="card_primary_element">
+                        <div class="card_primary_content">
+                          <div class="card_primary_visual"></div>
+                          <div class="card_primary_header">
+                            <h3 class="card_primary_plan u-text-style-main u-color-faded">Excellence</h3>
+                            <p class="card_primary_title u-text-style-h4 is-monthly">{t("225 €", "€225")}<span class="card_primary_per">{t("/ mois", "/ month")}</span></p>
+                            <p class="card_primary_title u-text-style-h4 is-6monthly">{t("215 €", "€215")}<span class="card_primary_per">{t("/ mois", "/ month")}</span></p>
+                            <p class="card_primary_title u-text-style-h4 is-yearly">{t("199 €", "€199")}<span class="card_primary_per">{t("/ mois", "/ month")}</span></p>
+                            <p class="ode-founder">{t("Tarif fondatrice : ", "Founder price: ")}<b class="ode-fp is-monthly">{t("191 €", "€191")}</b><b class="ode-fp is-6monthly">{t("183 €", "€183")}</b><b class="ode-fp is-yearly">{t("169 €", "€169")}</b><span class="ode-fp-per">{t(" / mois", " / month")}</span> <span class="ode-fp-off">{t("(-15 %)", "(15% off)")}</span></p>
+                            <p class="ode-hourly">{t("Cours illimités", "Unlimited classes")}</p>
+                            <div class="card_primary_text w-richtext">
+                              <p>{t("Ce qui est inclus :", "What’s included:")}</p>
+                            </div>
+                            <ul role="list" class="card_primary_list">
+                              <li>
+                                <div class="u-eyebrow-wrapper u-margin-bottom-0">
+                                  <div class="u-eyebrow-layout">
+                                    <div class="u-eyebrow-marker"></div>
+                                    <div class="u-eyebrow-text w-richtext">
+                                      <p>{t("Accès au studio en libre pratique", "Open studio access for free practice")}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </li>
+                              <li>
+                                <div class="u-eyebrow-wrapper u-margin-bottom-0">
+                                  <div class="u-eyebrow-layout">
+                                    <div class="u-eyebrow-marker"></div>
+                                    <div class="u-eyebrow-text w-richtext">
+                                      <p>{t("Tous les cours illimités", "Unlimited classes")}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </li>
+                              <li>
+                                <div class="u-eyebrow-wrapper u-margin-bottom-0">
+                                  <div class="u-eyebrow-layout">
+                                    <div class="u-eyebrow-marker"></div>
+                                    <div class="u-eyebrow-text w-richtext">
+                                      <p>{t("Coaching personnalisé", "Personal coaching")}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </li>
+                              <li>
+                                <div class="u-eyebrow-wrapper u-margin-bottom-0">
+                                  <div class="u-eyebrow-layout">
+                                    <div class="u-eyebrow-marker"></div>
+                                    <div class="u-eyebrow-text w-richtext">
+                                      <p>{t("Accès gratuit aux workshops Excellence", "Free access to Excellence workshops")}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </li>
+                            </ul>
+                          </div>
+                          <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
+                            <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
+                              <div aria-hidden="true" class="button_main_text u-text-style-main">{t("Réserve ta place", "Save your spot")}</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label={t("Réserve ta place (formule Excellence)", "Save your spot (Excellence plan)")} data-modal-trigger="waitlist" data-plan="Excellence" class="clickable_btn"></button></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="ode-formules-note">{t("Prix à l’heure de cours, hors libre pratique. Tarifs indicatifs. Aucun paiement aujourd’hui : les fondatrices choisiront leur formule en priorité, avant l’ouverture au public.", "Price per class hour, free practice not included. Prices are indicative. No payment today: founders choose their plan first, before the public opening.")}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="faq" data-wf--section--variant="inherit" data-w-id="9cd849af-5c85-da69-3983-2e49dba72900" class="u-section">
+      <div class="u-container  ">
+        <div data-wf--layout--variant="stack-centered" class="u-layout-wrapper">
+          <div class="u-layout">
+            <div class="u-layout-column-1 w-variant-d69d5003-e9bc-b347-4e02-eb46976beb1c  ">
+              <div data-number="20" data-wf--typography-heading--variant="display" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="41c609dc-9c80-9eef-75df-03bf0eea00b4" class="u-heading w-variant-41c609dc-9c80-9eef-75df-03bf0eea00b4 w-richtext">
+                <h2 class="ode-h2"><span class="ode-th">Questions<img loading="lazy" class="ode-title-heart ode-icon-question" src="/images/ode-icon-question-s.webp" alt="" aria-hidden="true" /></span></h2>
+              </div>
+              <div data-number="45" data-wf--typography-paragraph--variant="inherit" class="u-text u-rich-text w-richtext">
+                <p>{t("Tout ce qu’il faut savoir avant ton premier cours de pole dance proche de Lille. Une autre question ? Écris-nous.", "Everything you need to know before your first pole dance class near Lille. Another question? Write to us.")}</p>
+              </div>
+            </div>
+            <div class="u-layout-column-2 w-variant-d69d5003-e9bc-b347-4e02-eb46976beb1c  ">
+              <div data-preview="true" data-open-by-default="0" class="accordion_wrap">
+                <div class="u-embed-css w-embed">
+                  <style is:inline>
+  .wf-design-mode .accordion_wrap[data-preview="true"] .accordion_content_wrap {
+  display: block;
+  }
+  .accordion_wrap[data-open-by-default="0"] .accordion_item:nth-child(0) .accordion_content_wrap {
+  display: block;
+  }
+  </style>
+                </div>
+                <div data-slot="" role="list" class="accordion_list">
+                  <div role="listitem" data-state=" " class="accordion_item">
+                    <div class="accordion_component">
+                      <h3 class="accordion_toggle_heading"><button aria-expanded="false" class="accordion_toggle_button"><span class="accordion_toggle_text u-text-style-h5">{t("La pole dance, c’est pour moi si je débute ?", "Is pole dance for me if I’m a beginner?")}</span><span class="accordion_toggle_icon">
+                            <div data-wf--icon-arrow--direction="bottom" class="u-svg w-variant-caa8b8e9-e8ec-6eb3-4526-30f19f7326f5">
+                              <div aria-hidden="true" data-wf--icon--variant="full" class="u-icon w-embed"><svg width="66" height="70" viewbox="0 0 66 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M17 2L50 34.9999L17 68" stroke="white" stroke-width="2"></path>
+                                </svg></div>
+                            </div>
+                          </span></button></h3>
+                      <div class="accordion_content_wrap">
+                        <div class="accordion_content_padding">
+                          <div class="accordion_content_text u-rich-text w-richtext">
+                            <p>{t("Oui. Les cours de pole dance débutante partent de zéro : tu apprends les bases pas à pas, à ton rythme. Pas besoin d’être souple ni sportive, la force et la souplesse viennent avec la pratique.", "Yes. Beginner pole classes start from zero: you learn the basics step by step, at your own pace. No need to be flexible or sporty, strength and flexibility come with practice.")} <a href="/pole-dance-debutante">{t("Tout savoir pour débuter la pole dance", "Everything about getting started (in French)")}</a>.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div role="listitem" data-state=" " class="accordion_item">
+                    <div class="accordion_component">
+                      <h3 class="accordion_toggle_heading"><button aria-expanded="false" class="accordion_toggle_button"><span class="accordion_toggle_text u-text-style-h5">{t("Que porter pour un cours de pole dance ?", "What should I wear to a pole dance class?")}</span><span class="accordion_toggle_icon">
+                            <div data-wf--icon-arrow--direction="bottom" class="u-svg w-variant-caa8b8e9-e8ec-6eb3-4526-30f19f7326f5">
+                              <div aria-hidden="true" data-wf--icon--variant="full" class="u-icon w-embed"><svg width="66" height="70" viewbox="0 0 66 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M17 2L50 34.9999L17 68" stroke="white" stroke-width="2"></path>
+                                </svg></div>
+                            </div>
+                          </span></button></h3>
+                      <div class="accordion_content_wrap">
+                        <div class="accordion_content_padding">
+                          <div class="accordion_content_text u-rich-text w-richtext">
+                            <p>{t("Un short et une brassière ou un haut court : la peau doit toucher la barre pour bien tenir. Évite les crèmes et l’huile le jour du cours, et retire tes bijoux.", "Shorts and a sports bra or crop top: your skin needs to touch the pole to grip. Skip lotion and oil on class day, and take off your jewellery.")}</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div role="listitem" data-state=" " class="accordion_item">
+                    <div class="accordion_component">
+                      <h3 class="accordion_toggle_heading"><button aria-expanded="false" class="accordion_toggle_button"><span class="accordion_toggle_text u-text-style-h5">{t("Quand ouvre le studio de pole dance proche de Lille ?", "When does the pole dance studio near Lille open?")}</span><span class="accordion_toggle_icon">
+                            <div data-wf--icon-arrow--direction="bottom" class="u-svg w-variant-caa8b8e9-e8ec-6eb3-4526-30f19f7326f5">
+                              <div aria-hidden="true" data-wf--icon--variant="full" class="u-icon w-embed"><svg width="66" height="70" viewbox="0 0 66 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M17 2L50 34.9999L17 68" stroke="white" stroke-width="2"></path>
+                                </svg></div>
+                            </div>
+                          </span></button></h3>
+                      <div class="accordion_content_wrap">
+                        <div class="accordion_content_padding">
+                          <div class="accordion_content_text u-rich-text w-richtext">
+                            <p>{t("Ode ouvre ses portes proche de Lille à l’été 2027. Réserve ta place pour connaître l’adresse et la date d’ouverture en avant-première, et profiter des avantages fondatrice.", "Ode opens its doors near Lille in summer 2027. Save your spot to be the first to hear the address and opening date, and get the founder perks.")}</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div role="listitem" data-state=" " class="accordion_item">
+                    <div class="accordion_component">
+                      <h3 class="accordion_toggle_heading"><button aria-expanded="false" class="accordion_toggle_button"><span class="accordion_toggle_text u-text-style-h5">{t("Quels cours sont proposés au studio ?", "Which classes does the studio offer?")}</span><span class="accordion_toggle_icon">
+                            <div data-wf--icon-arrow--direction="bottom" class="u-svg w-variant-caa8b8e9-e8ec-6eb3-4526-30f19f7326f5">
+                              <div aria-hidden="true" data-wf--icon--variant="full" class="u-icon w-embed"><svg width="66" height="70" viewbox="0 0 66 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M17 2L50 34.9999L17 68" stroke="white" stroke-width="2"></path>
+                                </svg></div>
+                            </div>
+                          </span></button></h3>
+                      <div class="accordion_content_wrap">
+                        <div class="accordion_content_padding">
+                          <div class="accordion_content_text u-rich-text w-richtext">
+                            <p>{t("De la pole dance de débutante à avancée, du pole flow, de la souplesse et du renforcement musculaire. Les cours se font en petit groupe, pour que chaque élève soit suivie de près et progresse en toute sécurité.", "Pole dance from beginner to advanced, pole flow, flexibility and strength training. Classes are in small groups, so every student gets close attention and progresses safely.")}</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div role="listitem" data-state=" " class="accordion_item">
+                    <div class="accordion_component">
+                      <h3 class="accordion_toggle_heading"><button aria-expanded="false" class="accordion_toggle_button"><span class="accordion_toggle_text u-text-style-h5">{t("Puis-je faire un cours d’essai ?", "Can I take a trial class?")}</span><span class="accordion_toggle_icon">
+                            <div data-wf--icon-arrow--direction="bottom" class="u-svg w-variant-caa8b8e9-e8ec-6eb3-4526-30f19f7326f5">
+                              <div aria-hidden="true" data-wf--icon--variant="full" class="u-icon w-embed"><svg width="66" height="70" viewbox="0 0 66 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M17 2L50 34.9999L17 68" stroke="white" stroke-width="2"></path>
+                                </svg></div>
+                            </div>
+                          </span></button></h3>
+                      <div class="accordion_content_wrap">
+                        <div class="accordion_content_padding">
+                          <div class="accordion_content_text u-rich-text w-richtext">
+                            <p>{t("Oui, et sans engagement : les fondatrices reçoivent leur premier cours offert, pour découvrir la pole dance et le studio sans engagement.", "Yes, with no commitment: founders get their first class free, to discover pole dance and the studio.")}</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="u-embed-js w-embed w-script">
+                  <script is:inline>
+  (function() {
+  const component = document.currentScript.parentElement.parentElement;
+  const uid = window.__accordionUid = (window.__accordionUid || 0) + 1;
+  document.addEventListener("DOMContentLoaded", function () {
+  const list = component.querySelector(".accordion_list");
+  let previousIndex = null,
+    closeFunctions = [];
+  function flattenDisplayContents(slot) {
+    if (!slot) return;
+    let child = slot.firstElementChild;
+    while (child && child.classList.contains("u-display-contents")) {
+      while (child.firstChild) {
+        slot.insertBefore(child.firstChild, child);
+      }
+      slot.removeChild(child);
+      child = slot.firstElementChild;
+    }
+  }
+  flattenDisplayContents(list);
+  function removeCMSList(slot) {
+    const dynList = Array.from(slot.children).find((child) => child.classList.contains("w-dyn-list"));
+    if (!dynList) return;
+    const nestedItems = dynList?.querySelector(".w-dyn-items")?.children;
+    if (!nestedItems) return;
+    const staticWrapper = [...slot.children];
+    [...nestedItems].forEach(el => { const c = [...el.children].find(c => !c.classList.contains('w-condition-invisible')); c && slot.appendChild(c); });
+    staticWrapper.forEach((el) => el.remove());
+  }
+  removeCMSList(list);
+  component.querySelectorAll(".accordion_component").forEach((card, cardIndex) => {
+    const button = card.querySelector(".accordion_toggle_button");
+    const content = card.querySelector(".accordion_content_wrap");
+    if (!button || !content) return console.warn("Missing elements:", card);
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("id", "accordion_button_" + uid + "_" + cardIndex);
+    content.setAttribute("id", "accordion_content_" + uid + "_" + cardIndex);
+    button.setAttribute("aria-controls", content.id);
+    content.setAttribute("aria-labelledby", button.id);
+    content.style.display = "none";
+    const refresh = () => {
+      tl.invalidate();
+      if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
+    };
+    // once open, the answer takes its natural height (so it never gets cut if the font or line breaks change afterwards)
+    const tl = gsap.timeline({ paused: true, defaults: { duration: 0.3, ease: "power1.inOut" }, onComplete: () => { if (card.classList.contains("is-active")) content.style.height = "auto"; refresh(); }, onReverseComplete: refresh });
+    tl.set(content, { display: "block" });
+    tl.fromTo(content, { height: 0 }, { height: "auto" });
+    const closeAccordion = () => card.classList.contains("is-active") && (card.classList.remove("is-active"), tl.invalidate(), tl.progress(1), tl.reverse(), button.setAttribute("aria-expanded", "false"));
+    closeFunctions[cardIndex] = closeAccordion;
+    const openAccordion = (instant = false) => {
+      if (true && previousIndex !== null && previousIndex !== cardIndex) closeFunctions[previousIndex]?.();
+      previousIndex = cardIndex;
+      button.setAttribute("aria-expanded", "true");
+      card.classList.add("is-active");
+      instant ? tl.progress(1) : tl.play();
+    };
+    if (0 === cardIndex + 1) openAccordion(true);
+    button.addEventListener("click", () => (card.classList.contains("is-active") && true ? (closeAccordion(), (previousIndex = null)) : openAccordion()));
+    if (false) button.addEventListener("mouseenter", () => openAccordion());
+  });
+  });
+  })();
+  </script>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <WaitlistModal slot="after-footer" />
+  <style is:global>
+    /* phones: the three price cards become a row you swipe through (one card + the next peeking in), with dots */
+    @media (max-width: 767px) {
+      #formules .u-grid-wrapper { overflow: visible; }
+      #formules .u-grid { display: flex !important; flex-direction: row !important; gap: .75rem; width: calc(100% + 2 * var(--site--margin)); max-width: none; margin: 0 calc(-1 * var(--site--margin)); padding: 0 var(--site--margin) .25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--site--margin); overscroll-behavior-x: contain; scrollbar-width: none; }
+      #formules .u-grid::-webkit-scrollbar { display: none; }
+      #formules .u-grid > .card_primary_wrap { flex: 0 0 84%; scroll-snap-align: start; }
+      .ode-price-dots { display: flex; justify-content: center; gap: .25rem; margin-top: 1rem; }
+      .ode-price-dots button { width: 1.5rem; height: 1.5rem; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+      .ode-price-dots button::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: rgb(255 255 255 / 35%); transition: background-color .3s; }
+      .ode-price-dots button[aria-current="true"]::before { background: #fff; }
+    }
+    @media (min-width: 768px) { .ode-price-dots { display: none; } }
+    /* fluted glass: phones show sharp stills of the effect (no live WebGL there); desktop keeps the live effect */
+    .fl-pic { display: contents; }
+    /* the big ODE always stays on one line, so it doesn't jump when the Freight font arrives */
+    p.heading.ode-hero-word { white-space: nowrap !important; text-wrap: nowrap !important; }
+    /* Hero: the big ODE letters rise into place and the text + button fade in, as soon as the page shows (pure CSS, no waiting for scripts) */
+    .ode-hero-word .gsap_split_word { position: relative; display: inline-block; }
+    .ode-hero-word .gsap_split_letter { position: relative; display: inline-block; animation: ode-rise 1s cubic-bezier(.165, .84, .44, 1) calc(var(--i) * .05s) both; }
+    @keyframes ode-rise { from { transform: translateY(100%); } }
+    [fade-in] { animation: ode-fade 1s cubic-bezier(.215, .61, .355, 1) calc(1s + var(--i, 0) * .05s) both; }
+    @keyframes ode-fade { from { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .ode-hero-word .gsap_split_letter, [fade-in] { animation: none; } }
+    /* the chosen course filter stays burgundy, like the Figures filters */
+    /* class slider: no dots (the arrows stay on desktop; on phones, where the arrows are hidden, the whole row goes) */
+    #cours .slider_bullet_list, .slider_bullet_list { visibility: hidden; }
+    .ode-course-filters .button_main_wrap.is-on .button_main_element { background-color: #401f28 !important; border-color: #401f28 !important; color: #fff !important; }
+    /* the homepage "Concept" word glides into the concept page title */
+    /* the title glide to Concept / Communauté / Figures: only the title of the page you go to (or come back from) gets a
+       transition name, so the other two don't linger on screen during the transition (set in pageswap / pagereveal below) */
+    /* Formules: frosted pill with a white thumb that slides to the chosen option (design T1) */
+    .ode-toggle { position: relative; display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 0 !important; padding: 5px !important; border-radius: 9999px; background: rgb(255 255 255 / 14%) !important; border: 1px solid rgb(255 255 255 / 25%); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+    .ode-toggle .compare_toggle_option { position: relative; z-index: 1; margin: 0; padding: .75rem 1.625rem !important; border: 0; border-radius: 9999px; background: none !important; font: inherit; font-size: 1rem; color: #fff !important; text-align: center; cursor: pointer; transition: color .35s; }
+    .ode-toggle .compare_toggle_option.is-active { color: #fff !important; }
+    .ode-toggle .compare_toggle_option:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .ode-toggle-thumb { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 3); border-radius: 9999px; background: #401f28; transition: transform .45s cubic-bezier(.3, 1.3, .5, 1); }
+    .ode-toggle[data-active="1"] .ode-toggle-thumb { transform: translateX(100%); }
+    .ode-toggle[data-active="2"] .ode-toggle-thumb { transform: translateX(200%); }
+    @media (max-width: 479px) { .ode-toggle .compare_toggle_option { padding: .6875rem .875rem !important; font-size: .875rem; } }
+    @media (prefers-reduced-motion: reduce) { .ode-toggle-thumb { transition: none; } }
+    /* SEO: the sentence next to ODE is the page's H1 (looks like body text); the big ODE stays as design */
+    .u-rich-text .ode-hero-h1 { margin: 0 !important; font: inherit !important; letter-spacing: inherit !important; text-transform: inherit !important; color: inherit !important; }
+    .ode-hero-word { --_text-style---font-family: var(--_typography---font--secondary-family); --_text-style---font-size: var(--_typography---font-size--h1); --_text-style---line-height: var(--_typography---line-height--small); --_text-style---font-weight: var(--_typography---font--primary-medium); --_text-style---letter-spacing: var(--_typography---letter-spacing--tight); --_text-style---text-wrap: balance; font-family: var(--_text-style---font-family); font-weight: var(--_text-style---font-weight); letter-spacing: var(--_text-style---letter-spacing); text-wrap: balance; margin: 0; display: flow-root; }
+    /* price packages: white bullet points */
+    .card_primary_list .u-eyebrow-marker { background-color: #fff !important; }
+  </style>
+
+
+
+  <Fragment slot="scripts">
+  <script is:inline>
+  // phones: dots under the swipeable price cards (tap to jump, follow the swipe)
+  document.addEventListener("DOMContentLoaded", () => {
+    const rail = document.querySelector("#formules .u-grid");
+    if (!rail) return;
+    const cards = [...rail.querySelectorAll(":scope > .card_primary_wrap")];
+    const dots = document.createElement("div");
+    dots.className = "ode-price-dots";
+    cards.forEach((c, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.setAttribute("aria-label", `Formule ${i + 1}`);
+      b.addEventListener("click", () => rail.scrollTo({ left: c.offsetLeft - rail.offsetLeft - parseFloat(getComputedStyle(rail).paddingLeft), behavior: "smooth" }));
+      dots.append(b);
+    });
+    (rail.closest(".u-grid-wrapper") || rail).after(dots);
+    const mark = () => {
+      const x = rail.scrollLeft, w = rail.scrollWidth - rail.clientWidth;
+      const i = w <= 0 ? 0 : Math.round((x / w) * (cards.length - 1));
+      [...dots.children].forEach((b, k) => b.setAttribute("aria-current", String(k === i)));
+    };
+    rail.addEventListener("scroll", () => requestAnimationFrame(mark), { passive: true }); mark();
+  });
+  </script>
+  <script is:inline>
+  // course filters (All / Poledance / Flexibility / Flow / Strength): the chosen pill stays burgundy, the other classes fade and
+  // shrink away, the slider goes back to the start, and every class that stays is revealed again,
+  // one after the other: the photo opens from the bottom up while it settles from a slight zoom, and the text rises in after it.
+  addEventListener("load", () => {
+    const btns = [...document.querySelectorAll(".ode-course-filters [data-filter]")];
+    const el = document.querySelector("#cours .slider_element");
+    if (!btns.length || !el) return;
+    const slides = [...el.querySelectorAll(".card_classes_wrap")];
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let cur = "", tl, rv;
+    const R = "round 1rem";
+    const reveal = (cards, delay) => {
+      if (rv) rv.progress(1).kill();
+      rv = gsap.timeline({ delay, onComplete: () => gsap.set([...cards, ...cards.flatMap(parts).flat()], { clearProps: "opacity,clipPath,transform" }) });
+      cards.forEach((c, i) => {
+        const [group, imgs, text] = parts(c), t = i * .09;
+        rv.fromTo(c, { opacity: 0 }, { opacity: 1, duration: .3, ease: "power1.out" }, t)
+          .fromTo(group, { clipPath: `inset(100% 0% 0% 0% ${R})` }, { clipPath: `inset(0% 0% 0% 0% ${R})`, duration: .9, ease: "power3.inOut" }, t)
+          .fromTo(imgs, { scale: 1.14 }, { scale: 1, duration: 1.3, ease: "expo.out" }, t)
+          .fromTo(text, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .6, ease: "expo.out", stagger: .05 }, t + .38);
+      });
+    };
+    const parts = (c) => [c.querySelector(".card_classes_group"), [...c.querySelectorAll(".card_classes_img")], [...c.querySelectorAll(".card_classes_content, .card_classes_teacher")]];
+    const apply = (v) => {
+      slides.forEach((s) => { s.style.display = !v || s.dataset.category === v || "categoryAll" in s.dataset ? "" : "none"; });
+      const sw = el.swiper; // may not exist yet if the slider hasn't been reached
+      if (sw) { sw.update(); sw.slideTo(0, 0); }
+    };
+    btns.forEach((b) => b.addEventListener("click", () => {
+      const v = b.dataset.filter;
+      if (v === cur) return;
+      cur = v;
+      btns.forEach((x) => { x.setAttribute("aria-pressed", String(x === b)); x.closest(".button_main_wrap").classList.toggle("is-on", x === b); });
+      if (reduce || !window.gsap) { apply(v); return; }
+      if (tl) tl.progress(1).kill();
+      // 1) the classes that don't match fade and shrink away, 2) the row updates in place, 3) what stays is revealed again
+      const out = slides.filter((s) => s.style.display !== "none" && !(!v || s.dataset.category === v || "categoryAll" in s.dataset));
+      tl = gsap.timeline({ onComplete: () => gsap.set(out, { clearProps: "opacity,transform" }) });
+      if (out.length) tl.to(out, { opacity: 0, scale: .94, duration: .3, ease: "power2.in" });
+      tl.add(() => { apply(v); reveal(slides.filter((s) => s.style.display !== "none"), 0); });
+    }));
+    btns[0].closest(".button_main_wrap").classList.add("is-on");
+  });
+  </script>
+  <script is:inline>
+  // class cards on touch screens: tap a card to open its description, tap again (or another card) to close it.
+  // A swipe through the slider doesn't count as a tap (Swiper swallows the click after a drag).
+  if (matchMedia("(hover: none)").matches) {
+    const cards = [...document.querySelectorAll("#cours .card_classes_wrap")];
+    cards.forEach((c) => c.addEventListener("click", () => {
+      const open = !c.classList.contains("is-open");
+      cards.forEach((x) => x.classList.toggle("is-open", x === c && open));
+    }));
+  }
+  </script>
+  <script is:inline>
+gsap.registerPlugin(ScrollTrigger);
+const splitTypes = document.querySelectorAll('.reveal-type');
+splitTypes.forEach((char,i) => {
+  const text = new SplitText(char, { type: 'words,chars', aria: 'none' });
+  gsap.from(text.chars, {
+    scrollTrigger: {
+      trigger: char,
+      start: 'top 80%',
+      end: 'top 20%',
+      scrub: true,
+      markers: false
+    },
+    opacity: 0.2,
+    stagger: 0.1,
+  })
+});
+</script>
+  </Fragment>
+</BaseLayout>

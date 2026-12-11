@@ -25,7 +25,7 @@ export const WEBSITE = {
   "@id": `${SITE}/#website`,
   name: "Studio Ode",
   url: `${SITE}/`,
-  inLanguage: "fr-FR",
+  inLanguage: ["fr-FR", "en"],
   publisher: { "@id": `${SITE}/#organization` },
 };
 
@@ -41,4 +41,20 @@ export const FAQ_PAGE = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+};
+
+// English homepage (/en): same questions, in the same words as its "Questions" section
+export const FAQ_EN: [string, string][] = [
+  ["Is pole dance for me if I’m a beginner?", "Yes. Beginner pole classes start from zero: you learn the basics step by step, at your own pace. No need to be flexible or sporty, strength and flexibility come with practice."],
+  ["What should I wear to a pole dance class?", "Shorts and a sports bra or crop top: your skin needs to touch the pole to grip. Skip lotion and oil on class day, and take off your jewellery."],
+  ["When does the pole dance studio near Lille open?", "Ode opens its doors near Lille in summer 2027. Save your spot to be the first to hear the address and opening date, and get the founder perks."],
+  ["Which classes does the studio offer?", "Pole dance from beginner to advanced, pole flow, flexibility and strength training. Classes are in small groups, so every student gets close attention and progresses safely."],
+  ["Can I take a trial class?", "Yes, with no commitment: founders get their first class free, to discover pole dance and the studio."],
+];
+
+export const FAQ_PAGE_EN = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "en",
+  mainEntity: FAQ_EN.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
 };
