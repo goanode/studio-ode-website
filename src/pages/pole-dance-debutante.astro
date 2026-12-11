@@ -44,12 +44,12 @@ const ALT: Record<string, string> = {
 };
 const pct = (x: number, total: number) => `${((x / total) * 100).toFixed(3)}%`;
 const PILLARS = [
-  ["Échauffer", "Ton premier cours commence en douceur : on réveille les poignets, les épaules et le dos pour aborder la barre sans se blesser."],
+  ["Échauffer", "Ton premier cours de pole dance commence en douceur : on réveille les poignets, les épaules et le dos pour aborder la barre sans se blesser."],
   ["Tourner", "Les prises de mains, la marche autour de la barre, puis tes premières rotations comme l’air walk ou le chair spin, avec ta professeure à côté de toi."],
   ["Renforcer", "Quelques exercices de gainage et d’épaules, adaptés à ton niveau du jour. La force vient cours après cours, sans te comparer."],
   ["Étirer", "On termine en musique : étirements et un petit enchaînement de flow, pour repartir détendue et fière de toi."],
 ];
-const FAQ: [string, string][] = [["Je n’ai aucune force dans les bras, est-ce que je peux commencer ?", "Oui. Les premières figures utilisent surtout l’élan et les jambes. La force des bras, des épaules et du dos se construit cours après cours, c’est justement le but."], ["Faut-il être souple ?", "Non. La souplesse se travaille en douceur pendant les cours, et beaucoup de figures débutante n’en demandent presque pas."], ["Est-ce que ça fait mal ?", "Les premières semaines, la peau peut chauffer et tu peux avoir quelques bleus ou des courbatures. C’est normal et ça passe vite : la peau s’habitue et la technique devient plus légère."], ["Comment se passe un premier cours ?", "Échauffement, découverte de la barre et des prises de mains, une ou deux rotations simples, un peu de renforcement, puis des étirements en musique. Le tout en 1h30, en petit groupe."], ["Quand pourrai-je faire ma première figure tête en bas ?", "Cela dépend de chacune. Avec une pratique régulière, les premières inversions arrivent souvent après quelques mois. Ta professeure te dira quand tu es prête."], ["Je suis gênée à l’idée d’être en short devant les autres.", "C’est une crainte très courante. Les cours se font en petit groupe, entre élèves qui débutent aussi, dans une ambiance bienveillante : personne n’est là pour juger."]];
+const FAQ: [string, string][] = [["Je n’ai aucune force dans les bras, est-ce que je peux commencer ?", "Oui. Les premières figures utilisent surtout l’élan et les jambes. La force des bras, des épaules et du dos se construit cours après cours, c’est justement le but."], ["Faut-il être souple ?", "Non. La souplesse se travaille en douceur pendant les cours, et beaucoup de figures débutante n’en demandent presque pas."], ["Est-ce que ça fait mal ?", "Les premières semaines, la peau peut chauffer et tu peux avoir quelques bleus ou des courbatures. C’est normal et ça passe vite : la peau s’habitue et la technique devient plus légère."], ["Comment se passe un premier cours de pole dance débutant ?", "Échauffement, découverte de la barre et des prises de mains, une ou deux rotations simples, un peu de renforcement, puis des étirements en musique. Le tout en 1h30, en petit groupe."], ["Quand pourrai-je faire ma première figure tête en bas ?", "Cela dépend de chacune. Avec une pratique régulière, les premières inversions arrivent souvent après quelques mois. Ta professeure te dira quand tu es prête."], ["Je suis gênée à l’idée d’être en short devant les autres.", "C’est une crainte très courante. Les cours se font en petit groupe, entre élèves qui débutent aussi, dans une ambiance bienveillante : personne n’est là pour juger."]];
 // the breadcrumb (Accueil › Pole dance débutante) is added by the layout
 const ld = [
   { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: "fr", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
@@ -66,7 +66,7 @@ const cset = (src: string) => {
 const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((c) => !c[2]).sort((a, b) => b[0] - a[0]).slice(0, 2).map((c) => c[1]));
 ---
 
-<BaseLayout flutedGlass title="Pole dance débutante proche de Lille | Studio ODE" description="Débuter la pole dance proche de Lille : déroulé du premier cours, premières figures, tenue et réponses à tes questions. Aucun prérequis, premier cours offert." ld={ld} ogImage="/og/figures/backbend.jpg" ogAlt="Danseuse en backbend à la barre, au studio de pole dance Ode proche de Lille" crumb="Pole dance débutante" wfPage="6adb80ddd07ffba4e0c0cb69">
+<BaseLayout flutedGlass title="Cours de pole dance débutant proche de Lille | Studio ODE" description="Cours de pole dance débutant proche de Lille : déroulé du premier cours, premières figures, tenue et réponses à tes questions. Aucun prérequis." ld={ld} ogImage="/og/figures/backbend.jpg" ogAlt="Danseuse en backbend à la barre, au studio de pole dance Ode proche de Lille" crumb="Cours de pole dance débutant" wfPage="6adb80ddd07ffba4e0c0cb69">
   <main id="main" class="page_main cv">
     <section class="intro u-theme-light" aria-label="Débutante">
       <div class="stage">
@@ -81,7 +81,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
         <span class="slot" aria-hidden="true" style={`--x:${pct(960, 1440)};--y:${pct(60, 900)};--w:${pct(260, 1440)};--h:${pct(400, 900)}`}></span>
         <div class="center">
           <p class="ttl"><span class="ode-th"><span>Débutante</span><img class="ode-title-heart" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></span></p>
-          <h1 class="sub">Débuter la pole dance proche de Lille, sans aucun prérequis.</h1>
+          <h1 class="sub">Cours de pole dance débutant proche de Lille, sans aucun prérequis.</h1>
         </div>
         <figure class="grow">
           <img src={I.big} alt="Danseuse en backbend, cambrée en arrière, une main sur la barre de pole dance" />
@@ -111,10 +111,10 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
           <div class="u-layout w-variant-558793eb-2b07-490b-9842-2d7e6f6bf325">
             <div class="u-layout-column-1 w-variant-558793eb-2b07-490b-9842-2d7e6f6bf325 u-alignment-center">
               <div data-number="23" data-wf--typography-heading--variant="h1" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="792802b6-ccdb-f982-5023-5fa970cf03d0" class="u-heading w-variant-792802b6-ccdb-f982-5023-5fa970cf03d0 w-richtext  ">
-                <h2 class="ode-h2"><span class="ode-th">Pour toi<img loading="lazy" class="ode-title-heart" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></span><span class="u-sr-only"> : la pole dance débutante, sans prérequis</span></h2>
+                <h2 class="ode-h2"><span class="ode-th">Pour toi<img loading="lazy" class="ode-title-heart" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></span><span class="u-sr-only"> : des cours de pole dance débutant, sans prérequis</span></h2>
               </div>
               <div data-number="45" data-wf--typography-paragraph--variant="text-main" class="u-text w-variant-61d538b2-709c-eb7a-4258-8c0890dc07fc u-rich-text w-richtext u-color-faded">
-                <p>Tu n’as jamais touché une barre, tu ne te trouves ni souple ni musclée&nbsp;? Parfait&nbsp;: les cours de pole dance pour débutant(e)s partent de zéro, en petit groupe, avec ta professeure à tes côtés.</p>
+                <p>Tu n’as jamais touché une barre, tu ne te trouves ni souple ni musclée&nbsp;? Parfait&nbsp;: nos cours de pole dance débutant partent de zéro, en petit groupe, avec ta professeure à tes côtés.</p>
               </div>
               <div data-wf--button-main--variant="link" data-trigger="hover focus" class="button_main_wrap w-variant-625d5df4-ad91-f7dc-9e2f-2e69f3fd7400">
                 <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><a href="/concept" aria-label="Découvrir le concept" class="clickable_btn"></a></div>
@@ -158,7 +158,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                 <h2 class="ode-h2"><span class="ode-th">Progresser<img loading="lazy" class="ode-title-heart ode-icon-book" src="/images/ode-icon-book-s.webp" alt="" aria-hidden="true" /></span><span class="u-sr-only"> : en pole dance quand on débute</span></h2>
               </div>
               <div data-number="45" data-wf--typography-paragraph--variant="inherit" class="u-text u-rich-text w-richtext u-color-faded">
-                <p>Un à deux cours par semaine suffisent pour avancer. Les rotations viennent d’abord, puis les assises, et les premières figures tête en bas arrivent souvent après quelques mois de pratique régulière.</p>
+                <p>Un à deux cours par semaine au studio, proche de Lille, suffisent pour avancer. Les rotations viennent d’abord, puis les assises, et les premières figures tête en bas arrivent souvent après quelques mois de pratique régulière.</p>
               </div>
               <div data-wf--button-main--variant="link" data-trigger="hover focus" class="button_main_wrap w-variant-625d5df4-ad91-f7dc-9e2f-2e69f3fd7400">
                 <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><a href="/figures" aria-label="Voir les figures" class="clickable_btn"></a></div>
@@ -659,7 +659,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                   </div>
                   <div role="listitem" data-state=" " class="accordion_item">
                     <div class="accordion_component">
-                      <h3 class="accordion_toggle_heading"><button aria-expanded="false" class="accordion_toggle_button"><span class="accordion_toggle_text u-text-style-h5">Comment se passe un premier cours ?</span><span class="accordion_toggle_icon">
+                      <h3 class="accordion_toggle_heading"><button aria-expanded="false" class="accordion_toggle_button"><span class="accordion_toggle_text u-text-style-h5">Comment se passe un premier cours de pole dance débutant ?</span><span class="accordion_toggle_icon">
                             <div data-wf--icon-arrow--direction="bottom" class="u-svg w-variant-caa8b8e9-e8ec-6eb3-4526-30f19f7326f5">
                               <div aria-hidden="true" data-wf--icon--variant="full" class="u-icon w-embed"><svg width="66" height="70" viewbox="0 0 66 70" fill="none" xmlns="http://www.w3.org/2000/svg">
                                   <path d="M17 2L50 34.9999L17 68" stroke="white" stroke-width="2"></path>
