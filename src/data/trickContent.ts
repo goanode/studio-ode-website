@@ -5,6 +5,8 @@
 
 export interface TrickContent {
   intro: string;
+  /** optional short meta description, for when the intro is too long for Google */
+  desc?: string;
   /** optional short tip shown next to the photo */
   tip?: string;
   steps: { title: string; text: string }[];
@@ -228,6 +230,7 @@ export const content: Record<string, TrickContent> = {
     ],
   },
   "ballerina": {
+    desc: "Ballerina, une pose inspirée de l'arabesque : buste ouvert et jambe arrière allongée comme en danse classique. Niveau intermédiaire : étapes et conseil clé.",
     intro: "Une pose inspirée de l'arabesque, souvent sur barre spinning ou depuis une montée, une assise ou une prise twistée : buste ouvert, jambe arrière allongée comme en danse classique.",
     tip: "Grandis-toi : poitrine levée, dos long et pieds pointés, c'est ce qui donne la ligne de ballerine.",
     steps: [
@@ -262,6 +265,7 @@ export const content: Record<string, TrickContent> = {
     pre: ["scorpio"],
   },
   "aerial-shoulder-mount": {
+    desc: "Aerial shoulder mount, une montée en force sans toucher le sol : l'épaule contre la barre, les hanches passent au-dessus de la tête. Étapes et conseil clé.",
     intro: "Une montée en force sans toucher le sol : l'épaule calée contre la barre, tu passes sous toi pour monter les hanches au-dessus de la tête.",
     tip: "Commence tout près du sol pour pouvoir sortir en sécurité, et vérifie la hauteur du plafond avant de monter.",
     steps: [
@@ -285,6 +289,7 @@ export const content: Record<string, TrickContent> = {
     pre: ["scorpio"],
   },
   "dragontail-drop": {
+    desc: "Dragontail drop, une descente spectaculaire depuis le dragon tail : tu glisses à la verticale le long de la barre, freinée par les bras. Étapes et conseil.",
     intro: "Une descente spectaculaire depuis le dragon tail : la main derrière le dos, tu lâches les jambes et tu glisses à la verticale le long de la barre, en freinant avec les bras.",
     tip: "Le drop se contrôle avec les bras et le buste : garde la tension du tiré et du poussé jusqu'en bas.",
     steps: [
@@ -399,6 +404,7 @@ export const content: Record<string, TrickContent> = {
     pre: ["cupid"],
   },
   "one-hand-flying": {
+    desc: "One hand flying, une rotation où tu voles autour de la barre avec une seule main en haut, tenue par l'épaule et le gainage. Étapes et conseil clé.",
     intro: "Une rotation où tu t'élances autour de la barre avec une seule main en haut : les hanches et les jambes volent, l'épaule et le gainage te tiennent.",
     tip: "Garde l'omoplate basse et l'épaule active pendant tout le vol : c'est elle qui protège ton épaule.",
     steps: [
