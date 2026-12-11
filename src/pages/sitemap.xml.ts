@@ -2,7 +2,7 @@
 import type { APIRoute } from "astro";
 import { tricks } from "../data/tricks";
 
-const PAGES = ["/", "/concept", "/communaute", "/studio", "/figures", "/confidentialite"];
+const PAGES = ["/", "/concept", "/communaute", "/studio", "/figures", "/pole-dance-debutante", "/confidentialite"];
 
 export const GET: APIRoute = ({ site }) => {
   const base = site ?? new URL("https://studio-ode.fr");
