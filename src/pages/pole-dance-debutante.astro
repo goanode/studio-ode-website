@@ -578,7 +578,271 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
         </div>
       </div>
     </section>
-    <section id="questions" data-wf--section--variant="inherit" data-w-id="9cd849af-5c85-da69-3983-2e49dba72900" class="u-section">
+    <!-- the plans, as on the homepage -->
+<section id="formules" data-wf--section--variant="inherit" data-w-id="9cd849af-5c85-da69-3983-2e49dba72900" class="u-section u-theme-dark u-clippath-inset">
+      <div class="u-background-slot">
+        <div data-wf--visual-image--variant="wide-16-9" class="u-image-wrapper w-variant-27d05669-180c-3169-9b64-0eda31f8d4d3 parallax"><img src="/images/formules-ballerina-blur.webp" loading="lazy" draggable="false" alt="" class="u-image"></div>
+        <div data-wf--media-overlay--variant="blur" data-number="30" class="u-overlay w-variant-496db4ff-9886-22f6-4f25-34f44d73a98e"></div>
+      </div>
+      <div class="u-container  ">
+        <div data-wf--layout--variant="stack-centered" class="u-layout-wrapper">
+          <div class="u-layout">
+            <div class="u-layout-column-1 w-variant-d69d5003-e9bc-b347-4e02-eb46976beb1c  ">
+              <div data-number="20" data-wf--typography-heading--variant="display" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="41c609dc-9c80-9eef-75df-03bf0eea00b4" class="u-heading w-variant-41c609dc-9c80-9eef-75df-03bf0eea00b4 w-richtext">
+                <h2 class="ode-h2">Prête à évoluer?<span class="u-sr-only"> Formules et tarifs du studio</span></h2>
+              </div>
+              <div data-number="60" data-wf--typography-paragraph--variant="inherit" class="u-text u-rich-text w-richtext">
+                <p>Les formules prévues à l’ouverture. Les 50 fondatrices choisiront en premier, avec -15&nbsp;% sur leur première année.</p>
+              </div>
+            </div>
+            <div class="u-layout-column-2 w-variant-d69d5003-e9bc-b347-4e02-eb46976beb1c  ">
+              <div class="compare_toggle_wrapper">
+                <div class="compare_toggle_pill ode-toggle" role="radiogroup" aria-label="Durée de la formule" data-active="2">
+                  <button type="button" role="radio" aria-checked="false" class="compare_toggle_option" data-key="Monthly">Mensuel</button>
+                  <button type="button" role="radio" aria-checked="false" class="compare_toggle_option" data-key="6-Monthly">6 mois</button>
+                  <button type="button" role="radio" aria-checked="true" class="compare_toggle_option is-active" data-key="Yearly">Annuel</button>
+                  <span class="ode-toggle-thumb" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="w-embed w-script">
+                <script is:inline>
+  document.addEventListener('DOMContentLoaded', function () {
+  var options = document.querySelectorAll('.compare_toggle_option');
+  // Each key now holds ALL matching elements (one per card)
+  var titles = {
+    'Yearly': document.querySelectorAll('.card_primary_title.is-yearly'),
+    '6-Monthly': document.querySelectorAll('.card_primary_title.is-6monthly'),
+    'Monthly': document.querySelectorAll('.card_primary_title.is-monthly')
+  };
+  options.forEach(function (opt) {
+    opt.addEventListener('click', function (e) {
+      e.preventDefault();
+      options.forEach(function (x) { x.classList.remove('is-active'); x.setAttribute('aria-checked', 'false'); });
+      opt.classList.add('is-active');
+      opt.setAttribute('aria-checked', 'true');
+      opt.parentElement.setAttribute('data-active', Array.prototype.indexOf.call(options, opt));
+      var selected = opt.getAttribute('data-key') || opt.textContent.trim();
+      Object.keys(titles).forEach(function (key) {
+        titles[key].forEach(function (el) {
+          el.style.display = (key === selected) ? 'flex' : 'none';
+        });
+      });
+      // founder prices follow the same switch
+      var fp = { 'Yearly': '.ode-fp.is-yearly', '6-Monthly': '.ode-fp.is-6monthly', 'Monthly': '.ode-fp.is-monthly' };
+      Object.keys(fp).forEach(function (key) {
+        document.querySelectorAll(fp[key]).forEach(function (el) { el.style.display = (key === selected) ? 'inline' : 'none'; });
+      });
+    });
+  });
+  });
+  </script>
+              </div>
+              <div data-wf--grid--variant="default" data-number="12" class="u-grid-wrapper">
+                <div data-large-columns="3" data-medium-columns="3" data-small-columns="1" data-xsmall-columns="1" class="u-grid">
+                  <div data-wf--card-primary--card-type="default" class="card_primary_wrap">
+                    <div data-trigger="hover-if-clickable focus" class="card_primary_group">
+                      <div class="card_primary_element">
+                        <div class="card_primary_content">
+                          <div class="card_primary_visual"></div>
+                          <div class="card_primary_header">
+                            <h3 class="card_primary_plan u-text-style-main u-color-faded">Essentiel</h3>
+                            <p class="card_primary_title u-text-style-h4 is-monthly">115 €<span class="card_primary_per">/ mois</span></p>
+                            <p class="card_primary_title u-text-style-h4 is-6monthly">109 €<span class="card_primary_per">/ mois</span></p>
+                            <p class="card_primary_title u-text-style-h4 is-yearly">99 €<span class="card_primary_per">/ mois</span></p>
+                            <p class="ode-founder">Tarif fondatrice&nbsp;: <b class="ode-fp is-monthly">98&nbsp;€</b><b class="ode-fp is-6monthly">93&nbsp;€</b><b class="ode-fp is-yearly">84&nbsp;€</b><span class="ode-fp-per"> / mois</span> <span class="ode-fp-off">(-15&nbsp;%)</span></p>
+                            <p class="ode-hourly"><span class="ode-fp is-monthly">≈&nbsp;14,40&nbsp;€/h</span><span class="ode-fp is-6monthly">≈&nbsp;13,60&nbsp;€/h</span><span class="ode-fp is-yearly">≈&nbsp;12,40&nbsp;€/h</span><br /><span class="ode-hourly-f">Fondatrice&nbsp;: <span class="ode-fp is-monthly">≈&nbsp;12,30&nbsp;€/h</span><span class="ode-fp is-6monthly">≈&nbsp;11,60&nbsp;€/h</span><span class="ode-fp is-yearly">≈&nbsp;10,50&nbsp;€/h</span></span></p>
+                            <div class="card_primary_text w-richtext">
+                              <p>Ce qui est inclus :</p>
+                            </div>
+                            <ul role="list" class="card_primary_list">
+                              <li>
+                                <div class="u-eyebrow-wrapper u-margin-bottom-0">
+                                  <div class="u-eyebrow-layout">
+                                    <div class="u-eyebrow-marker"></div>
+                                    <div class="u-eyebrow-text w-richtext">
+                                      <p>Accès au studio en libre pratique</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </li>
+                              <li>
+                                <div class="u-eyebrow-wrapper u-margin-bottom-0">
+                                  <div class="u-eyebrow-layout">
+                                    <div class="u-eyebrow-marker"></div>
+                                    <div class="u-eyebrow-text w-richtext">
+                                      <p>4 cours de pole dance (1h30) par mois</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </li>
+                              <li>
+                                <div class="u-eyebrow-wrapper u-margin-bottom-0">
+                                  <div class="u-eyebrow-layout">
+                                    <div class="u-eyebrow-marker"></div>
+                                    <div class="u-eyebrow-text w-richtext">
+                                      <p>2 cours complémentaires (1h) par mois</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </li>
+                              <li></li>
+                            </ul>
+                          </div>
+                          <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
+                            <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
+                              <div aria-hidden="true" class="button_main_text u-text-style-main">Réserve ta place</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label="Réserve ta place (formule Essentiel)" data-modal-trigger="waitlist" data-plan="Essentiel" class="clickable_btn"></button></div>
+                    </div>
+                  </div>
+                  <div data-wf--card-primary--card-type="default" class="card_primary_wrap">
+                    <div data-trigger="hover-if-clickable focus" class="card_primary_group">
+                      <div class="card_primary_element">
+                        <div class="card_primary_content">
+                          <div class="card_primary_visual"></div>
+                          <div class="card_primary_header">
+                            <h3 class="card_primary_plan u-text-style-main u-color-faded">Signature</h3>
+                            <p class="card_primary_title u-text-style-h4 is-monthly">149 €<span class="card_primary_per">/ mois</span></p>
+                            <p class="card_primary_title u-text-style-h4 is-6monthly">145 €<span class="card_primary_per">/ mois</span></p>
+                            <p class="card_primary_title u-text-style-h4 is-yearly">135 €<span class="card_primary_per">/ mois</span></p>
+                            <p class="ode-founder">Tarif fondatrice&nbsp;: <b class="ode-fp is-monthly">127&nbsp;€</b><b class="ode-fp is-6monthly">123&nbsp;€</b><b class="ode-fp is-yearly">115&nbsp;€</b><span class="ode-fp-per"> / mois</span> <span class="ode-fp-off">(-15&nbsp;%)</span></p>
+                            <p class="ode-hourly"><span class="ode-fp is-monthly">≈&nbsp;9,30&nbsp;€/h</span><span class="ode-fp is-6monthly">≈&nbsp;9,10&nbsp;€/h</span><span class="ode-fp is-yearly">≈&nbsp;8,40&nbsp;€/h</span><br /><span class="ode-hourly-f">Fondatrice&nbsp;: <span class="ode-fp is-monthly">≈&nbsp;7,90&nbsp;€/h</span><span class="ode-fp is-6monthly">≈&nbsp;7,70&nbsp;€/h</span><span class="ode-fp is-yearly">≈&nbsp;7,20&nbsp;€/h</span></span></p>
+                            <div class="card_primary_text w-richtext">
+                              <p>Ce qui est inclus :</p>
+                            </div>
+                            <ul role="list" class="card_primary_list">
+                              <li>
+                                <div class="u-eyebrow-wrapper u-margin-bottom-0">
+                                  <div class="u-eyebrow-layout">
+                                    <div class="u-eyebrow-marker"></div>
+                                    <div class="u-eyebrow-text w-richtext">
+                                      <p>Accès au studio en libre pratique</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </li>
+                              <li>
+                                <div class="u-eyebrow-wrapper u-margin-bottom-0">
+                                  <div class="u-eyebrow-layout">
+                                    <div class="u-eyebrow-marker"></div>
+                                    <div class="u-eyebrow-text w-richtext">
+                                      <p>8 cours de pole dance (1h30) par mois</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </li>
+                              <li>
+                                <div class="u-eyebrow-wrapper u-margin-bottom-0">
+                                  <div class="u-eyebrow-layout">
+                                    <div class="u-eyebrow-marker"></div>
+                                    <div class="u-eyebrow-text w-richtext">
+                                      <p>4 cours complémentaires (1h) par mois</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </li>
+                              <li>
+                                <div class="u-eyebrow-wrapper u-margin-bottom-0">
+                                  <div class="u-eyebrow-layout">
+                                    <div class="u-eyebrow-marker"></div>
+                                    <div class="u-eyebrow-text w-richtext">
+                                      <p>15% de réduction sur les workshops</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </li>
+                            </ul>
+                          </div>
+                          <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
+                            <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
+                              <div aria-hidden="true" class="button_main_text u-text-style-main">Réserve ta place</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label="Réserve ta place (formule Signature)" data-modal-trigger="waitlist" data-plan="Signature" class="clickable_btn"></button></div>
+                    </div>
+                  </div>
+                  <div data-wf--card-primary--card-type="default" class="card_primary_wrap">
+                    <div data-trigger="hover-if-clickable focus" class="card_primary_group">
+                      <div class="card_primary_element">
+                        <div class="card_primary_content">
+                          <div class="card_primary_visual"></div>
+                          <div class="card_primary_header">
+                            <h3 class="card_primary_plan u-text-style-main u-color-faded">Excellence</h3>
+                            <p class="card_primary_title u-text-style-h4 is-monthly">225 €<span class="card_primary_per">/ mois</span></p>
+                            <p class="card_primary_title u-text-style-h4 is-6monthly">215 €<span class="card_primary_per">/ mois</span></p>
+                            <p class="card_primary_title u-text-style-h4 is-yearly">199 €<span class="card_primary_per">/ mois</span></p>
+                            <p class="ode-founder">Tarif fondatrice&nbsp;: <b class="ode-fp is-monthly">191&nbsp;€</b><b class="ode-fp is-6monthly">183&nbsp;€</b><b class="ode-fp is-yearly">169&nbsp;€</b><span class="ode-fp-per"> / mois</span> <span class="ode-fp-off">(-15&nbsp;%)</span></p>
+                            <p class="ode-hourly">Cours illimités</p>
+                            <div class="card_primary_text w-richtext">
+                              <p>Ce qui est inclus :</p>
+                            </div>
+                            <ul role="list" class="card_primary_list">
+                              <li>
+                                <div class="u-eyebrow-wrapper u-margin-bottom-0">
+                                  <div class="u-eyebrow-layout">
+                                    <div class="u-eyebrow-marker"></div>
+                                    <div class="u-eyebrow-text w-richtext">
+                                      <p>Accès au studio en libre pratique</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </li>
+                              <li>
+                                <div class="u-eyebrow-wrapper u-margin-bottom-0">
+                                  <div class="u-eyebrow-layout">
+                                    <div class="u-eyebrow-marker"></div>
+                                    <div class="u-eyebrow-text w-richtext">
+                                      <p>Tous les cours illimités</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </li>
+                              <li>
+                                <div class="u-eyebrow-wrapper u-margin-bottom-0">
+                                  <div class="u-eyebrow-layout">
+                                    <div class="u-eyebrow-marker"></div>
+                                    <div class="u-eyebrow-text w-richtext">
+                                      <p>Coaching personnalisé</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </li>
+                              <li>
+                                <div class="u-eyebrow-wrapper u-margin-bottom-0">
+                                  <div class="u-eyebrow-layout">
+                                    <div class="u-eyebrow-marker"></div>
+                                    <div class="u-eyebrow-text w-richtext">
+                                      <p>Accès gratuit aux workshops Excellence</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </li>
+                            </ul>
+                          </div>
+                          <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
+                            <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
+                              <div aria-hidden="true" class="button_main_text u-text-style-main">Réserve ta place</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label="Réserve ta place (formule Excellence)" data-modal-trigger="waitlist" data-plan="Excellence" class="clickable_btn"></button></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="ode-formules-note">Prix à l’heure de cours, hors libre pratique. Tarifs indicatifs. Aucun paiement aujourd’hui&nbsp;: les fondatrices choisiront leur formule en priorité, avant l’ouverture au public.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+<section id="questions" data-wf--section--variant="inherit" data-w-id="9cd849af-5c85-da69-3983-2e49dba72900" class="u-section">
       <div class="u-container  ">
         <div data-wf--layout--variant="stack-centered" class="u-layout-wrapper">
           <div class="u-layout">
@@ -854,7 +1118,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
     .ode-card-link { position: absolute; inset: 0; z-index: 5; border-radius: 1rem; }
     .ode-card-link:focus-visible { outline: 2px solid #401f28; outline-offset: 3px; }
     /* white sections that follow each other share one gap (as on the homepage), instead of two paddings stacked */
-    main > section.u-section + section.u-section { padding-top: 0; }
+    main > section.u-section:not(#formules) + section.u-section:not(#formules) { padding-top: 0; }
   </style>
     <script is:inline>
       // arriving with the page transition: the heart pops in after the title has landed
@@ -863,6 +1127,29 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
   </Fragment>
 
   <Fragment slot="scripts">
+  <script is:inline>
+  // phones: dots under the swipeable price cards (tap to jump, follow the swipe)
+  document.addEventListener("DOMContentLoaded", () => {
+    const rail = document.querySelector("#formules .u-grid");
+    if (!rail) return;
+    const cards = [...rail.querySelectorAll(":scope > .card_primary_wrap")];
+    const dots = document.createElement("div");
+    dots.className = "ode-price-dots";
+    cards.forEach((c, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.setAttribute("aria-label", `Formule ${i + 1}`);
+      b.addEventListener("click", () => rail.scrollTo({ left: c.offsetLeft - rail.offsetLeft - parseFloat(getComputedStyle(rail).paddingLeft), behavior: "smooth" }));
+      dots.append(b);
+    });
+    (rail.closest(".u-grid-wrapper") || rail).after(dots);
+    const mark = () => {
+      const x = rail.scrollLeft, w = rail.scrollWidth - rail.clientWidth;
+      const i = w <= 0 ? 0 : Math.round((x / w) * (cards.length - 1));
+      [...dots.children].forEach((b, k) => b.setAttribute("aria-current", String(k === i)));
+    };
+    rail.addEventListener("scroll", () => requestAnimationFrame(mark), { passive: true }); mark();
+  });
+  </script>
   <script is:inline>
   // course filters (All / Poledance / Flexibility / Flow / Strength): the chosen pill stays burgundy, the other classes fade and
   // shrink away, the slider goes back to the start, and every class that stays is revealed again,
