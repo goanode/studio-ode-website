@@ -66,7 +66,7 @@ const cset = (src: string) => {
 const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((c) => !c[2]).sort((a, b) => b[0] - a[0]).slice(0, 2).map((c) => c[1]));
 ---
 
-<BaseLayout flutedGlass title="Cours de pole dance débutant proche de Lille | Studio ODE" description="Cours de pole dance débutant proche de Lille : déroulé du premier cours, premières figures, tenue et réponses à tes questions. Aucun prérequis." ld={ld} ogImage="/og/figures/backbend.jpg" ogAlt="Danseuse en backbend à la barre, au studio de pole dance Ode proche de Lille" crumb="Cours de pole dance débutant" wfPage="6adb80ddd07ffba4e0c0cb69">
+<BaseLayout viewTransition="main" flutedGlass title="Cours de pole dance débutant proche de Lille | Studio ODE" description="Cours de pole dance débutant proche de Lille : déroulé du premier cours, premières figures, tenue et réponses à tes questions. Aucun prérequis." ld={ld} ogImage="/og/figures/backbend.jpg" ogAlt="Danseuse en backbend à la barre, au studio de pole dance Ode proche de Lille" crumb="Cours de pole dance débutant" wfPage="6adb80ddd07ffba4e0c0cb69">
   <main id="main" class="page_main cv">
     <section class="intro u-theme-light" aria-label="Débutante">
       <div class="stage">
