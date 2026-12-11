@@ -66,7 +66,7 @@ const cset = (src: string) => {
 const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((c) => !c[2]).sort((a, b) => b[0] - a[0]).slice(0, 2).map((c) => c[1]));
 ---
 
-<BaseLayout title="Pole dance débutante proche de Lille | Studio ODE" description="Débuter la pole dance proche de Lille : déroulé du premier cours, premières figures, tenue et réponses à tes questions. Aucun prérequis, premier cours offert." ld={ld} ogImage="/og/figures/backbend.jpg" ogAlt="Danseuse en backbend à la barre, au studio de pole dance Ode proche de Lille" crumb="Pole dance débutante" wfPage="6adb80ddd07ffba4e0c0cb69">
+<BaseLayout flutedGlass title="Pole dance débutante proche de Lille | Studio ODE" description="Débuter la pole dance proche de Lille : déroulé du premier cours, premières figures, tenue et réponses à tes questions. Aucun prérequis, premier cours offert." ld={ld} ogImage="/og/figures/backbend.jpg" ogAlt="Danseuse en backbend à la barre, au studio de pole dance Ode proche de Lille" crumb="Pole dance débutante" wfPage="6adb80ddd07ffba4e0c0cb69">
   <main id="main" class="page_main cv">
     <section class="intro u-theme-light" aria-label="Débutante">
       <div class="stage">
@@ -125,7 +125,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
               </div>
             </div>
             <div class="u-layout-column-2 w-variant-558793eb-2b07-490b-9842-2d7e6f6bf325  ">
-              <div class="keypoints_visual_wrap"><img src="/images/figures/mermaid-sit-p-800.webp" srcset="/images/figures/mermaid-sit-p-500.webp 500w, /images/figures/mermaid-sit-p-800.webp 800w, /images/figures/mermaid-sit.webp 1125w" sizes="(max-width: 767px) 100vw, 40vw" loading="lazy" alt="Danseuse en mermaid sit, assise sur la barre, jambes repliées sur le côté" style="width:100%;height:100%;object-fit:cover" /></div>
+              <div tlg-fluted-glass-canvas="" tlg-fluted-glass-mode="scroll" tlg-fluted-glass-segments="80" class="keypoints_visual_wrap"><picture class="fl-pic"><source media="(max-width: 767px)" srcset="/images/debutante-fluted-m1.webp" /><img class="keypoints_visual_img" src="/images/figures/mermaid-sit.webp" alt="Danseuse en mermaid sit, assise sur la barre, jambes repliées sur le côté" sizes="(max-width: 939px) 100vw, 939px" loading="lazy" srcset="/images/figures/mermaid-sit-p-500.webp 500w, /images/figures/mermaid-sit-p-800.webp 800w, /images/figures/mermaid-sit.webp 1125w" tlg-fluted-glass-image=""></picture></div>
             </div>
           </div>
         </div>
@@ -147,7 +147,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
               </div>
             </div>
             <div class="u-layout-column-2 w-variant-1261a7e4-2c05-3b0b-2126-d399890906b8  ">
-              <div class="keypoints_visual_wrap"><img src="/images/figures/chair-spin-p-800.webp" srcset="/images/figures/chair-spin-p-500.webp 500w, /images/figures/chair-spin-p-800.webp 800w, /images/figures/chair-spin.webp 1125w" sizes="(max-width: 767px) 100vw, 40vw" loading="lazy" alt="Danseuse en chair spin, en short et body, assise dans le vide autour de la barre" style="width:100%;height:100%;object-fit:cover" /></div>
+              <div tlg-fluted-glass-canvas="" tlg-fluted-glass-mode="scroll" tlg-fluted-glass-segments="80" class="keypoints_visual_wrap"><picture class="fl-pic"><source media="(max-width: 767px)" srcset="/images/debutante-fluted-m2.webp" /><img class="keypoints_visual_img" src="/images/figures/chair-spin.webp" alt="Danseuse en chair spin, en short et body, assise dans le vide autour de la barre" sizes="(max-width: 939px) 100vw, 939px" loading="lazy" srcset="/images/figures/chair-spin-p-500.webp 500w, /images/figures/chair-spin-p-800.webp 800w, /images/figures/chair-spin.webp 1125w" tlg-fluted-glass-image=""></picture></div>
             </div>
           </div>
         </div>
@@ -169,7 +169,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
               </div>
             </div>
             <div class="u-layout-column-2 w-variant-558793eb-2b07-490b-9842-2d7e6f6bf325  ">
-              <div class="keypoints_visual_wrap"><img src="/images/figures/baby-angel-p-800.webp" srcset="/images/figures/baby-angel-p-500.webp 500w, /images/figures/baby-angel-p-800.webp 800w, /images/figures/baby-angel.webp 1125w" sizes="(max-width: 767px) 100vw, 40vw" loading="lazy" alt="Danseuse en baby angel, une rotation de pole dance débutante" style="width:100%;height:100%;object-fit:cover" /></div>
+              <div tlg-fluted-glass-canvas="" tlg-fluted-glass-mode="scroll" tlg-fluted-glass-segments="80" class="keypoints_visual_wrap"><picture class="fl-pic"><source media="(max-width: 767px)" srcset="/images/debutante-fluted-m3.webp" /><img class="keypoints_visual_img" src="/images/figures/baby-angel.webp" alt="Danseuse en baby angel, une rotation de pole dance débutante" sizes="(max-width: 939px) 100vw, 939px" loading="lazy" srcset="/images/figures/baby-angel-p-500.webp 500w, /images/figures/baby-angel-p-800.webp 800w, /images/figures/baby-angel.webp 1125w" tlg-fluted-glass-image=""></picture></div>
             </div>
           </div>
         </div>
@@ -853,7 +853,6 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
     #cours .card_classes_wrap { position: relative; }
     .ode-card-link { position: absolute; inset: 0; z-index: 5; border-radius: 1rem; }
     .ode-card-link:focus-visible { outline: 2px solid #401f28; outline-offset: 3px; }
-    .keypoints_visual_wrap img { display: block; }
     /* white sections that follow each other share one gap (as on the homepage), instead of two paddings stacked */
     main > section.u-section + section.u-section { padding-top: 0; }
   </style>
