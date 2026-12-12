@@ -469,6 +469,17 @@ export const content: Record<string, TrickContent> = {
     ],
     pre: ["scorpio"],
   },
+  "butterfly": {
+    intro: "Tête en bas, les mains en split grip et une jambe accrochée : tu pousses d'un bras et tires de l'autre. Une étape vers l'ayesha.",
+    tip: "Garde le coude du bas légèrement fléchi pour pouvoir pousser, et travaille-la avec une professeure et un tapis.",
+    steps: [
+      { title: "Inverse-toi et accroche", text: "Pars d'une inversion solide, d'un crucifix ou d'un leg hang, les hanches bien alignées l'une au-dessus de l'autre." },
+      { title: "Place ton split grip", text: "Main du haut plus haute pour tirer, main du bas plus basse, doigts vers le sol, pour pousser." },
+      { title: "Engage et tourne", text: "Pousse avec le bras du bas et tire avec celui du haut, en gainant le ventre, les fessiers et les épaules." },
+      { title: "Libère la jambe arrière", text: "Une fois les hanches alignées et l'équilibre trouvé, éloigne la jambe arrière de la barre, tendue ou pliée. L'autre reste bien accrochée." },
+    ],
+    pre: ["aerial-invert"],
+  },
   "ayesha": {
     intro: "Tête en bas, seules tes mains tiennent la barre et ton corps s'éloigne en V. Une figure de force et d'équilibre.",
     tip: "Travaille-la avec une professeure et un tapis : la prise de mains doit être maîtrisée avant de lâcher les jambes.",
@@ -478,6 +489,7 @@ export const content: Record<string, TrickContent> = {
       { title: "Pousse et tire", text: "Le bras du bas pousse, celui du haut tire. Épaules basses." },
       { title: "Ouvre en V", text: "Décroise les jambes et ouvre-les en V, hanches loin de la barre." },
     ],
+    pre: ["butterfly"],
   },
   "iron-x": {
     intro: "Le drapeau : le corps à l'horizontale, perpendiculaire à la barre, tenu uniquement par les bras.",

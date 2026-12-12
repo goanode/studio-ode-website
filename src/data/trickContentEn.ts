@@ -456,6 +456,17 @@ export const contentEn: Record<string, TrickContent> = {
     ],
     pre: ["scorpio"],
   },
+  "butterfly": {
+    intro: "Upside down in a split grip with one leg hooked: you push with one arm and pull with the other. A stepping stone to the ayesha.",
+    tip: "Keep a slight bend in your bottom elbow so you can push, and work on it with a teacher and a crash mat.",
+    steps: [
+      { title: "Invert and hook", text: "Start from a solid invert, crucifix or leg hang, with your hips stacked." },
+      { title: "Set your split grip", text: "Top hand higher to pull, bottom hand lower, fingers pointing down, to push." },
+      { title: "Engage and turn", text: "Push through your bottom arm and pull through your top arm, engaging your core, glutes and shoulders." },
+      { title: "Release the back leg", text: "Once your hips are stacked and you feel balanced, take your back leg off the pole, bent or straight. Keep the other leg firmly hooked." },
+    ],
+    pre: ["aerial-invert"],
+  },
   "ayesha": {
     intro: "Upside down, only your hands hold the pole while your body moves away in a V. A move of strength and balance.",
     tip: "Work on it with a teacher and a crash mat: your hand grip must be mastered before releasing your legs.",
@@ -465,6 +476,7 @@ export const contentEn: Record<string, TrickContent> = {
       { title: "Push and pull", text: "Your bottom arm pushes, your top arm pulls. Shoulders down." },
       { title: "Open into a V", text: "Uncross your legs and open them into a V, hips away from the pole." },
     ],
+    pre: ["butterfly"],
   },
   "iron-x": {
     intro: "The flag: your body horizontal, perpendicular to the pole, held by your arms alone.",
