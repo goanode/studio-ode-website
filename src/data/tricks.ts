@@ -75,7 +75,7 @@ const RAW: [string, Level, Category, string?][] = [
   ["Flatline scorpio", "Avancée", "Inversion", "Gemini plank"],
   ["Inverted eagle", "Avancée", "Inversion", "Scorpio cocoon"],
   ["Iron X", "Avancée", "Figure tenue", "Flag"],
-  ["Jade split", "Avancée", "Figure tenue", "Jade"],
+  ["Jade", "Avancée", "Figure tenue", "Jade split"],
   ["Jallegra", "Avancée", "Inversion", "Doris"],
   ["Janeiro", "Avancée", "Figure tenue"],
   ["Machine gun", "Avancée", "Figure tenue"],
@@ -88,12 +88,15 @@ const RAW: [string, Level, Category, string?][] = [
 const slugify = (s: string) =>
   s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
+// pages whose name changed but whose address (and photo files) stay the same
+const SLUGS: Record<string, string> = { Jade: "jade-split" };
+
 // figures hidden for now (no new studio photo yet; the old photos are deleted): no card, no page, not in the sitemap. To show one again: add its photos + figureDims.json entry, run scripts/og-images.mjs, remove the slug here.
 export const HIDDEN = new Set(["boomerang", "crescent-moon", "cross-ankle-release", "crucifix", "inverted-crucifix", "extended-butterfly", "russian-split", "yogini", "spatchy", "janeiro"]);
 
 // one photo per figure, in public/images/figures/<slug>(-p-500|-p-800).webp, plus its share image public/og/figures/<slug>.jpg (scripts/og-images.mjs)
 export const allTricks: Trick[] = RAW.map(([name, level, category, alias]) => {
-  const slug = slugify(name);
+  const slug = SLUGS[name] ?? slugify(name);
   const d = (dims as Record<string, { w: number; h: number; w500: number; w800: number }>)[slug];
   return { slug, name, level, category, alias, image: `/images/figures/${slug}`, imagePosition: "50% 40%", mirrored: false, ...d };
 });

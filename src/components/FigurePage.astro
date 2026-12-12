@@ -52,10 +52,12 @@ const description = en
   : fit(`${trick.name}${aka} : ${kind} de pole dance, niveau ${lvlN}. Les étapes pas à pas, le conseil clé et les figures à maîtriser avant.`,
         `${trick.name}${aka} : ${kind} de pole dance, niveau ${lvlN}. Les étapes pas à pas et le conseil clé.`);
 // title: under ~60 characters so it isn't cut off in Google
+// "jade" is searched far more than "jade split": lead with it, keep both in the title
+const titleName = trick.slug === "jade-split" ? `${trick.name} (${alias?.toLowerCase()})` : trick.name;
 const titles = en
-  ? [`${trick.name} pole move: steps and tips | Studio ODE`, `${trick.name} pole move: steps | Studio ODE`, `${trick.name} pole move | Studio ODE`]
-  : [`${trick.name} en pole dance : étapes et conseils | Studio ODE`, `${trick.name} en pole dance : étapes | Studio ODE`, `${trick.name} en pole dance | Studio ODE`];
-const title = titles.find((x) => x.length <= 60) ?? `${trick.name} | Studio ODE`;
+  ? [`${titleName} pole move: steps and tips | Studio ODE`, `${titleName} pole move: steps | Studio ODE`, `${titleName} pole move | Studio ODE`]
+  : [`${titleName} en pole dance : étapes et conseils | Studio ODE`, `${titleName} en pole dance : étapes | Studio ODE`, `${titleName} en pole dance | Studio ODE`];
+const title = titles.find((x) => x.length <= 60) ?? `${titleName} | Studio ODE`;
 // internal links: figures to master first, then others of the same level (same type first)
 const bySlug = Object.fromEntries(tricks.map((t) => [t.slug, t]));
 const pre = (c?.pre ?? []).map((sl) => bySlug[sl]).filter(Boolean);
