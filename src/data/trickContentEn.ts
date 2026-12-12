@@ -89,6 +89,7 @@ export const contentEn: Record<string, TrickContent> = {
       { title: "Place the bottom hand", text: "Your outside hand grabs the pole towards the floor, in a handshake, cup or regular grip." },
       { title: "Press the ankle", text: "Loosen the knee hook slightly so your ankle presses firmly into the pole, with steady pressure through your arms." },
     ],
+    pre: ["gemini"],
   },
   "archer": {
     intro: "A sideways invert: one foot pushes against the pole, the other leg bends back and your chest opens.",
@@ -455,6 +456,18 @@ export const contentEn: Record<string, TrickContent> = {
       { title: "Keep the grip", text: "Keep pressing your inside leg the other way." },
     ],
     pre: ["scorpio"],
+  },
+  "gemini": {
+    intro: "The outside leg hang: upside down, hooked behind one knee. A foundation for many tricks, drops and transitions.",
+    tip: "Only let go with your hands once your leg hook and side contact feel solid. Work on it with a teacher and a crash mat.",
+    steps: [
+      { title: "Invert", text: "Lift your hips into an invert, or enter from a climb or a supported variation." },
+      { title: "Hook your outside leg", text: "Hook the back of your knee securely around the pole and bend that knee tightly." },
+      { title: "Position your body", text: "Keep the pole pressed against your side and hip, and open your chest." },
+      { title: "Extend your free leg", text: "Reach it out or lower it away so the shape feels balanced." },
+      { title: "Release your hands", text: "Start with both hands on the pole. Release one, then both, only once you feel solid and in control." },
+    ],
+    pre: ["aerial-invert"],
   },
   "butterfly": {
     intro: "Upside down in a split grip with one leg hooked: you push with one arm and pull with the other. A stepping stone to the ayesha.",

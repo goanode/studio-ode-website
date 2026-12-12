@@ -102,6 +102,7 @@ export const content: Record<string, TrickContent> = {
       { title: "Place la main du bas", text: "La main extérieure saisit la barre vers le sol, en prise poignée de main, cup grip ou classique." },
       { title: "Presse la cheville", text: "Relâche un peu le crochet du genou pour que la cheville appuie fermement sur la barre, pression constante dans les bras." },
     ],
+    pre: ["gemini"],
   },
   "archer": {
     intro: "Une inversion sur le côté : un pied pousse contre la barre, l'autre jambe se replie en arrière et le buste s'ouvre.",
@@ -468,6 +469,18 @@ export const content: Record<string, TrickContent> = {
       { title: "Garde le grip", text: "Continue à plaquer la jambe intérieure à l'opposé." },
     ],
     pre: ["scorpio"],
+  },
+  "gemini": {
+    intro: "L'outside leg hang : tête en bas, suspendue par le creux d'un genou. Une base pour beaucoup de figures, de drops et de transitions.",
+    tip: "Ne lâche les mains que quand le crochet de la jambe et le contact sur le côté sont solides. Travaille-la avec une professeure et un tapis.",
+    steps: [
+      { title: "Inverse-toi", text: "Monte les hanches en inversion, ou entre dans la figure depuis une montée ou une variante avec appui." },
+      { title: "Accroche la jambe extérieure", text: "Crochète solidement l'arrière du genou autour de la barre et plie bien la jambe." },
+      { title: "Place ton corps", text: "Garde la barre plaquée contre ton côté, au niveau de la hanche, et ouvre la poitrine." },
+      { title: "Allonge la jambe libre", text: "Tends-la ou descends-la, loin de la barre, pour équilibrer la forme." },
+      { title: "Libère les mains", text: "Commence avec les deux mains sur la barre. Lâche-en une, puis les deux, seulement quand tu te sens stable." },
+    ],
+    pre: ["aerial-invert"],
   },
   "butterfly": {
     intro: "Tête en bas, les mains en split grip et une jambe accrochée : tu pousses d'un bras et tires de l'autre. Une étape vers l'ayesha.",

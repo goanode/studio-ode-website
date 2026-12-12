@@ -53,6 +53,7 @@ const RAW: [string, Level, Category, string?][] = [
   ["Dove", "Intermédiaire", "Figure tenue", "Colombe"],
   ["Dragonfly", "Intermédiaire", "Figure tenue", "Dolphin, Thigh hold"],
   ["Flatline", "Intermédiaire", "Inversion"],
+  ["Gemini", "Intermédiaire", "Inversion", "Outside leg hang"],
   ["Genie", "Intermédiaire", "Figure tenue", "Wombat"],
   ["Iguana", "Intermédiaire", "Inversion", "Inverted pencil"],
   ["Inverted crucifix", "Intermédiaire", "Inversion", "Crucifix inversé, Fallen angel"],
