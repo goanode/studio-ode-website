@@ -14,7 +14,9 @@ const t = tr(lang);
   <script is:inline>
     (() => {
       const MAP = { "/concept": [".vt-concept", "concept-title"], "/communaute": [".vt-communaute", "communaute-title"], "/figures": [".vt-figures", "figures-title"] };
-      const key = (u) => { try { return new URL(u, location.href).pathname.replace(/\.html$/, "").replace(/\/$/, ""); } catch { return ""; } };
+      // English addresses count as their French twin (/en/community = /communaute), so the animations work in both languages
+  const EN = { "/en": "", "/en/concept": "/concept", "/en/community": "/communaute", "/en/moves": "/figures", "/en/studio": "/studio" };
+  const key = (u) => { try { const p = new URL(u, location.href).pathname.replace(/\.html$/, "").replace(/\/$/, ""); return p in EN ? EN[p] : p; } catch { return ""; } };
       const name = (u) => { const m = MAP[key(u)]; if (!m) return null; const el = document.querySelector(m[0]); if (el) el.style.viewTransitionName = m[1]; return el; };
       // leaving the homepage for one of the three pages
       addEventListener("pageswap", (e) => { if (!window.__odeNavVT && e.viewTransition && e.activation && e.activation.entry) name(e.activation.entry.url); });
