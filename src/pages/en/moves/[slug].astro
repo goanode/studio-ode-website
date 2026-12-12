@@ -1,0 +1,7 @@
+---
+// A figure page in English: /en/moves/<slug> (same page as /figures/<slug>, see src/components/FigurePage.astro)
+import FigurePage from "../../../components/FigurePage.astro";
+import { figurePaths } from "../../../data/tricks";
+export const getStaticPaths = figurePaths;
+---
+<FigurePage {...Astro.props} />

@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { langOf, tr } from "../i18n";
+const lang = langOf(Astro.url);
+const t = tr(lang);
 import WaitlistModal from "../components/WaitlistModal.astro";
 // Communauté page: same design as the Concept page ("ConceptValues"), with its own words:
 // 1. a collage of photos around "Concept"; scrolling makes one photo grow to fill the screen
@@ -32,23 +35,23 @@ const COL: [string, number, number, number, number, boolean, boolean, number][] 
 ];
 // descriptions for the main collage photos (the small faded ones stay decorative)
 const ALT: Record<string, string> = {
-  "/images/figures/pegasus-p-800.webp": "Danseuse en pegasus, renversée contre la barre de pole dance",
-  "/images/figures-stargazer-p-500.webp": "Danseuse en stargazer, accrochée par le genou à la barre de pole dance",
-  "/images/please-look-at-the-first-pose----265877-w4L-p-500.webp": "Danseuse en chair spin, assise dans le vide autour de la barre",
-  "/images/37165de30ebb4909ab52aaa06a86c422-p-500.avif": "Danseuse en figurehead, un bras tendu, une jambe pliée contre la barre de pole dance",
-  "/images/evoluer-p-500.webp": "Danseuse en ayesha, tête en bas, jambes ouvertes en V",
-  "/images/figures/air-walk-p-500.webp": "Danseuse en air walk, une main haute sur la barre",
-  "/images/a919359daba17134b7c9ce30dbfe9490-p-500.avif": "Danseuse en inverted eagle, tête en bas, une jambe repliée contre la barre",
-  "/images/aerial-invert-p-800.webp": "Danseuse en inversion à la barre, figure de pole dance au studio Ode proche de Lille",
-  "/images/communaute-p-800.webp": "Danseuse en body bordeaux droite contre la barre de pole dance, une main haute",
-  "/images/figures/spatchy-p-800.webp": "Danseuse en spatchy, tête en bas, jambes ouvertes autour de la barre de pole dance",
+  "/images/figures/pegasus-p-800.webp": t("Danseuse en pegasus, renversée contre la barre de pole dance", "Dancer in a pegasus, upside down against the pole"),
+  "/images/figures-stargazer-p-500.webp": t("Danseuse en stargazer, accrochée par le genou à la barre de pole dance", "Dancer in a stargazer, hooked to the pole by the knee"),
+  "/images/please-look-at-the-first-pose----265877-w4L-p-500.webp": t("Danseuse en chair spin, assise dans le vide autour de la barre", "Dancer in a chair spin, sitting in the air around the pole"),
+  "/images/37165de30ebb4909ab52aaa06a86c422-p-500.avif": t("Danseuse en figurehead, un bras tendu, une jambe pliée contre la barre de pole dance", "Dancer in a figurehead, one arm stretched out, one leg bent against the pole"),
+  "/images/evoluer-p-500.webp": t("Danseuse en ayesha, tête en bas, jambes ouvertes en V", "Dancer in an ayesha, upside down, legs open in a V"),
+  "/images/figures/air-walk-p-500.webp": t("Danseuse en air walk, une main haute sur la barre", "Dancer in an air walk, one hand high on the pole"),
+  "/images/a919359daba17134b7c9ce30dbfe9490-p-500.avif": t("Danseuse en inverted eagle, tête en bas, une jambe repliée contre la barre", "Dancer in an inverted eagle, upside down, one leg bent against the pole"),
+  "/images/aerial-invert-p-800.webp": t("Danseuse en inversion à la barre, figure de pole dance au studio Ode proche de Lille", "Dancer inverted on the pole, at Ode pole dance studio near Lille"),
+  "/images/communaute-p-800.webp": t("Danseuse en body bordeaux droite contre la barre de pole dance, une main haute", "Dancer in a burgundy bodysuit standing against the pole, one hand high"),
+  "/images/figures/spatchy-p-800.webp": t("Danseuse en spatchy, tête en bas, jambes ouvertes autour de la barre de pole dance", "Dancer in a spatchy, upside down, legs open around the pole"),
 };
 const pct = (x: number, total: number) => `${((x / total) * 100).toFixed(3)}%`;
 const PILLARS = [
-  ["Ensemble", "Des cours en petit groupe, où chaque élève a sa place. On arrive seule, on repart avec des amies : la barre crée des liens."],
-  ["Soutien", "On s'encourage à chaque essai. Ici, personne ne se compare : chaque progrès se célèbre, de la première rotation à la première inversion."],
-  ["Partage", "Des moments pour échanger, apprendre les unes des autres et danser pour le plaisir, en cours comme en dehors."],
-  ["Confiance", "Un lieu bienveillant et sans jugement, où chaque corps est le bienvenu. On ose, on rit, et on prend confiance, ensemble."],
+  [t("Ensemble", "Together"), t("Des cours en petit groupe, où chaque élève a sa place. On arrive seule, on repart avec des amies : la barre crée des liens.", "Small-group classes where every student has her place. You come alone and leave with friends: the pole brings people together.")],
+  [t("Soutien", "Support"), t("On s'encourage à chaque essai. Ici, personne ne se compare : chaque progrès se célèbre, de la première rotation à la première inversion.", "We cheer each other on at every try. Nobody compares here: every step forward is celebrated, from your first spin to your first inversion.")],
+  [t("Partage", "Sharing"), t("Des moments pour échanger, apprendre les unes des autres et danser pour le plaisir, en cours comme en dehors.", "Moments to talk, learn from each other and dance just for fun, in class and beyond.")],
+  [t("Confiance", "Confidence"), t("Un lieu bienveillant et sans jugement, où chaque corps est le bienvenu. On ose, on rit, et on prend confiance, ensemble.", "A kind, judgement-free place where every body is welcome. We dare, we laugh and we grow in confidence, together.")],
 ];
 // collage photos: offer 300/500/800px versions so each screen takes the smallest that is sharp enough
 import { existsSync } from "node:fs";
@@ -62,11 +65,11 @@ const cset = (src: string) => {
 const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((c) => !c[2]).sort((a, b) => b[0] - a[0]).slice(0, 2).map((c) => c[1]));
 ---
 
-<BaseLayout viewTransition="communaute-title" title="Communauté de pole dance proche de Lille | Studio ODE" description="La communauté du studio de pole dance Ode proche de Lille : des cours en petit groupe où l’on s’encourage, on partage et on prend confiance, ensemble." crumb="Communauté" wfPage="6adb80ddd07ffba4e0c0cb69">
+<BaseLayout viewTransition="communaute-title" title={t("Communauté de pole dance proche de Lille | Studio ODE", "Pole dance community near Lille | Studio ODE")} description={t("La communauté du studio de pole dance Ode proche de Lille : des cours en petit groupe où l’on s’encourage, on partage et on prend confiance, ensemble.", "The community at Ode pole dance studio near Lille: small-group classes where we cheer each other on, share and grow in confidence, together.")} crumb={t("Communauté", "Community")} wfPage="6adb80ddd07ffba4e0c0cb69">
   <main id="main" class="page_main cv">
-    <section class="intro u-theme-light" aria-label="Communauté">
+    <section class="intro u-theme-light" aria-label={t("Communauté", "Community")}>
       <div class="stage">
-        <p class="scroll-hint" aria-hidden="true">Fais défiler<i>↓</i></p>
+        <p class="scroll-hint" aria-hidden="true">{t("Fais défiler", "Scroll")}<i>↓</i></p>
         <div class="col">
           {COL.map(([src, x, y, w, h, faded, hm, depth], i) => (
             <figure class:list={["cf", { faded, hm }]} data-depth={depth} data-side={x + w / 2 < 720 ? -1 : 1} style={`--x:${pct(x, 1440)};--y:${pct(y, 900)};--w:${pct(w, 1440)};--h:${pct(h, 900)}`}>
@@ -76,15 +79,15 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
         </div>
         <span class="slot" aria-hidden="true" style={`--x:${pct(1000, 1440)};--y:${pct(60, 900)};--w:${pct(240, 1440)};--h:${pct(370, 900)}`}></span>
         <div class="center">
-          <p class="ttl"><span class="ode-th"><span id="communaute-title" class="vt-title">Communauté</span><img class="ode-title-heart" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></span></p>
-          <h1 class="sub">Un studio de pole dance proche de Lille où l’on progresse ensemble, sans jugement.</h1>
+          <p class="ttl"><span class="ode-th"><span id="communaute-title" class="vt-title">{t("Communauté", "Community")}</span><img class="ode-title-heart" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></span></p>
+          <h1 class="sub">{t("Un studio de pole dance proche de Lille où l’on progresse ensemble, sans jugement.", "A pole dance studio near Lille where we grow together, without judgement.")}</h1>
         </div>
         <figure class="grow">
-          <img src={I.big} srcset="/images/communaute-big-p-800.webp 800w, /images/communaute-big-p-1400.webp 1400w, /images/communaute-big.webp 2200w" sizes="100vw" alt="Danseuse en allegra, à l’horizontale tête en bas, les jambes croisées autour de la barre, au studio de pole dance Ode proche de Lille" />
+          <img src={I.big} srcset="/images/communaute-big-p-800.webp 800w, /images/communaute-big-p-1400.webp 1400w, /images/communaute-big.webp 2200w" sizes="100vw" alt={t("Danseuse en allegra, à l’horizontale tête en bas, les jambes croisées autour de la barre, au studio de pole dance Ode proche de Lille", "Dancer in an allegra, horizontal and upside down, legs crossed around the pole, at Ode pole dance studio near Lille")} />
           <img class="gb" src="/images/communaute-big-blur.webp" alt="" aria-hidden="true" />
           <span class="dim" aria-hidden="true"></span>
         </figure>
-        <div class="pil u-theme-dark" aria-label="Notre communauté">
+        <div class="pil u-theme-dark" aria-label={t("Notre communauté", "Our community")}>
           <div class="tick-wrap"><ul class="tick" role="list">
             {PILLARS.map(([name]) => <li class="w"><span class="ode-th">{name}<img class="ode-title-heart" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></span></li>)}
           </ul></div>
@@ -93,8 +96,8 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
           </div>
           <div class="b-pil">
             <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
-            <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label="Réserve ta place" data-modal-trigger="waitlist" class="clickable_btn"></button></div>
-            <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab"><div aria-hidden="true" class="button_main_text u-text-style-main">Réserve ta place</div></div>
+            <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label={t("Réserve ta place", "Save your spot")} data-modal-trigger="waitlist" class="clickable_btn"></button></div>
+            <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab"><div aria-hidden="true" class="button_main_text u-text-style-main">{t("Réserve ta place", "Save your spot")}</div></div>
           </div>
           </div>
         </div>
@@ -102,12 +105,12 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
     </section>
     <!-- under the animated hero: "Réserve ta place" — three silver invitations (Le Cercle des fondatrices) fanned like a hand of cards; the front one opens the waitlist -->
     <section class="join" aria-labelledby="join-title">
-      <h2 class="j-big" id="join-title">Réserve ta place.</h2>
-      <p class="j-perks">Ton premier cours offert, un tarif fondatrice et une place réservée à l’ouverture du studio, proche de Lille à l’été 2027.</p>
+      <h2 class="j-big" id="join-title">{t("Réserve ta place.", "Save your spot.")}</h2>
+      <p class="j-perks">{t("Ton premier cours offert, un tarif fondatrice et une place réservée à l’ouverture du studio, proche de Lille à l’été 2027.", "A free first class, a founder price and a guaranteed spot when the studio opens near Lille in summer 2027.")}</p>
       <div class="fan">
         <span class="fc c1" aria-hidden="true"><img src="/images/ode-invitation-cercle.webp" srcset="/images/ode-invitation-cercle.webp 620w, /images/ode-invitation-cercle-2x.webp 1086w" sizes="(max-width: 767px) 60vw, 22rem" alt="" width="620" height="827" loading="lazy" /></span>
         <span class="fc c3" aria-hidden="true"><img src="/images/ode-invitation-cercle.webp" srcset="/images/ode-invitation-cercle.webp 620w, /images/ode-invitation-cercle-2x.webp 1086w" sizes="(max-width: 767px) 60vw, 22rem" alt="" width="620" height="827" loading="lazy" /></span>
-        <button type="button" class="fc c2 inv" data-modal-trigger="waitlist" aria-label="Ouvrir l’invitation : deviens membre fondatrice"><img src="/images/ode-invitation-cercle.webp" srcset="/images/ode-invitation-cercle.webp 620w, /images/ode-invitation-cercle-2x.webp 1086w" sizes="(max-width: 767px) 60vw, 22rem" alt="" width="620" height="827" loading="lazy" /><span class="j-tab" aria-hidden="true">Ouvrir l’invitation <i>→</i></span></button>
+        <button type="button" class="fc c2 inv" data-modal-trigger="waitlist" aria-label={t("Ouvrir l’invitation : deviens membre fondatrice", "Open the invitation: become a founding member")}><img src="/images/ode-invitation-cercle.webp" srcset="/images/ode-invitation-cercle.webp 620w, /images/ode-invitation-cercle-2x.webp 1086w" sizes="(max-width: 767px) 60vw, 22rem" alt="" width="620" height="827" loading="lazy" /><span class="j-tab" aria-hidden="true">{t("Ouvrir l’invitation", "Open the invitation")} <i>→</i></span></button>
       </div>
     </section>
 

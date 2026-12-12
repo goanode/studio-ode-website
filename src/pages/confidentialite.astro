@@ -1,15 +1,19 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import WaitlistModal from "../components/WaitlistModal.astro";
+import { langOf, tr } from "../i18n";
+const lang = langOf(Astro.url);
+const t = tr(lang);
 // Confidentialité & mentions légales: who runs the site (prelaunch: Justine, for the Ode project), what is collected
 // (waitlist: first name + e-mail → Brevo; Google Analytics only after consent), cookies, rights, host.
 // Update EDITOR / the "Éditeur" block once the company exists (name, legal form, address, SIRET).
-const UPDATED = "27 novembre 2026";
+const UPDATED = t("27 novembre 2026", "27 November 2026");
 const CONTACT = "bonjour@studio-ode.fr";
 ---
 
-<BaseLayout viewTransition="main" title="Confidentialité & mentions légales | Studio ODE" description="Comment Ode utilise tes données : inscription à la liste des fondatrices, e-mails, cookies et mesure d’audience. Tes droits et comment nous contacter." crumb="Confidentialité et mentions légales" wfPage="6a96e3c256f4431a13f9f238">
+<BaseLayout viewTransition="main" title={t("Confidentialité & mentions légales | Studio ODE", "Privacy policy & legal notice | Studio ODE")} description={t("Comment Ode utilise tes données : inscription à la liste des fondatrices, e-mails, cookies et mesure d’audience. Tes droits et comment nous contacter.", "How Ode uses your data: the founders’ waitlist, emails, cookies and audience measurement. Your rights and how to contact us.")} crumb={t("Confidentialité et mentions légales", "Privacy policy and legal notice")} wfPage="6a96e3c256f4431a13f9f238">
   <main id="main" class="page_main">
+    {lang === "fr" ? (
     <article class="lg">
       <header class="lg-head">
         <p class="lg-eyebrow"><span class="lg-dot" aria-hidden="true"></span>Mis à jour le {UPDATED}</p>
@@ -80,6 +84,75 @@ const CONTACT = "bonjour@studio-ode.fr";
         <p>Les textes, photos et visuels du site sont la propriété d’Ode&nbsp;; merci de ne pas les réutiliser sans notre accord.</p>
       </section>
     </article>
+    ) : (
+    <article class="lg">
+      <header class="lg-head">
+        <p class="lg-eyebrow"><span class="lg-dot" aria-hidden="true"></span>Updated {UPDATED}</p>
+        <h1 class="lg-h"><span class="ode-th">Privacy<img class="ode-title-heart" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></span></h1>
+        <p class="lg-lead">Ode is a pole dance studio being created near Lille. We collect as little as possible, tell you why, and you stay in control of your data.</p>
+        <p class="lg-note">This English translation is provided for convenience. The <a href="/confidentialite" hreflang="fr" lang="fr">French version</a> is the reference.</p>
+        <nav class="lg-toc" aria-label="On this page">
+          <a href="#editeur">Publisher</a><a href="#donnees">Your data</a><a href="#cookies">Cookies</a><a href="#droits">Your rights</a><a href="#hebergement">Hosting</a>
+        </nav>
+      </header>
+      <section id="editeur" class="lg-s">
+        <h2>Who runs this site</h2>
+        <p>The website studio-ode.fr is published by <strong>Justine</strong>, founder of the Ode project (a pole dance studio being created in Lille). The company is not registered yet: its details (legal form, address, SIRET number) will be added here as soon as it is created.</p>
+        <p>Justine is the controller of your data and the publication director. Contact: <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
+      </section>
+      <section id="donnees" class="lg-s">
+        <h2>Your data, and what we do with it</h2>
+        <h3>When you save your spot</h3>
+        <p>The “Save your spot” form asks for your <strong>first name</strong> and your <strong>email address</strong> (and, if you click from a plan, the name of that plan). We use them to:</p>
+        <ul>
+          <li>send you the confirmation of your founder spot;</li>
+          <li>let you know about the studio’s opening, its address and your founder perks (first class free, 15% off your plan for the first year);</li>
+          <li>send you news from Ode from time to time.</li>
+        </ul>
+        <p>Our emails are written in French.</p>
+        <p>Legal basis: your <strong>consent</strong>, given when you sign up. You can withdraw it at any time with the “Unsubscribe” link at the bottom of every email, or by writing to us.</p>
+        <p>How long we keep it: as long as you stay subscribed, and at most <strong>3 years</strong> after our last contact with you. If you unsubscribe, we only keep your address on a suppression list, so we never write to you again.</p>
+        <h3>Who has access</h3>
+        <p>Only the Ode team, and the services that help us run the site:</p>
+        <ul>
+          <li><strong>Brevo</strong> (Sendinblue SAS, France): stores the list of sign-ups and sends our emails;</li>
+          <li><strong>Cloudflare</strong>: hosts the site, passes the form on to Brevo and counts visits anonymously (see “Cookies”);</li>
+          <li><strong>Google</strong> (Google Ireland Ltd): audience measurement and overall statistics about our audience, only if you accept cookies (see below).</li>
+        </ul>
+        <p>We never sell or rent your data. Some of these services may process data outside the European Union (in the United States); these transfers are covered by the EU–US Data Privacy Framework or by the European Commission’s standard contractual clauses.</p>
+      </section>
+      <section id="cookies" class="lg-s">
+        <h2>Cookies</h2>
+        <p><strong>Without your consent, we set no tracking cookies.</strong> The site only keeps small technical details it needs to work (for example for the navigation animation, or to remember your cookie choice).</p>
+        <p>To know the total number of visits, we use <strong>Cloudflare Web Analytics</strong>: a <strong>cookieless</strong> counter that stores nothing on your device, doesn’t follow you from one visit to the next and only produces overall statistics (page views, country, device type). It therefore doesn’t need your consent.</p>
+        <p>If you click “Accept”, we also turn on <strong>Google Analytics</strong> for <strong>audience measurement</strong> (how many people visit the site, which pages, from which type of device), to improve it.</p>
+        <p>“Google signals” are on: for people signed in to their Google account who have allowed it in their settings, Google gives us <strong>overall, anonymous</strong> statistics about the age, gender and interests of our audience. We never see who you are, and we don’t use this data for advertising. You can manage this sharing in your Google account settings (<a href="https://myadcenter.google.com" target="_blank" rel="noopener">My Ad Center</a>).</p>
+        <div class="lg-table" role="region" aria-label="Cookies used" tabindex="0">
+          <table>
+            <thead><tr><th>Cookie</th><th>Service</th><th>Purpose</th><th>Duration</th></tr></thead>
+            <tbody>
+              <tr><td><code>_ga</code></td><td>Google Analytics</td><td>Tells visitors apart (random ID)</td><td>13 months</td></tr>
+              <tr><td><code>_ga_L4RGBZPCJV</code></td><td>Google Analytics</td><td>Keeps the state of your visit</td><td>13 months</td></tr>
+              <tr><td><code>odeConsent2</code> (local storage)</td><td>Ode</td><td>Remembers your choice (accept or decline)</td><td>6 months</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Your choice is kept for <strong>6 months</strong>, then we ask again. You can change your mind at any time:</p>
+        <p><button type="button" class="lg-btn" data-cookie-settings>Manage my cookies</button></p>
+        <p>If you withdraw your consent, the Google Analytics cookies are deleted. Declining doesn’t change your access to the site.</p>
+      </section>
+      <section id="droits" class="lg-s">
+        <h2>Your rights</h2>
+        <p>At any time, you can ask to <strong>access</strong> your data, <strong>correct</strong> it, <strong>delete</strong> it, <strong>restrict</strong> its use, <strong>object</strong> to it or <strong>receive a copy</strong> of it. Write to us at <a href={`mailto:${CONTACT}`}>{CONTACT}</a>: we reply within one month.</p>
+        <p>If you feel your rights are not respected, you can lodge a complaint with the <a href="https://www.cnil.fr/en/home" target="_blank" rel="noopener">CNIL</a>, the French data protection authority.</p>
+      </section>
+      <section id="hebergement" class="lg-s">
+        <h2>Hosting</h2>
+        <p>The site is hosted by <strong>Cloudflare, Inc.</strong>, 101 Townsend St, San Francisco, CA 94107, United States — <a href="https://www.cloudflare.com" target="_blank" rel="noopener">cloudflare.com</a>.</p>
+        <p>The texts, photos and visuals on this site belong to Ode; please don’t reuse them without our permission.</p>
+      </section>
+    </article>
+    )}
   </main>
   <WaitlistModal slot="after-footer" />
 </BaseLayout>
@@ -90,6 +163,8 @@ const CONTACT = "bonjour@studio-ode.fr";
   .lg-eyebrow { display: inline-flex; align-items: center; gap: .5rem; margin: 0 0 1.25rem; font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: #401f28; }
   .lg-dot { width: .45rem; height: .45rem; border-radius: 50%; background: #401f28; }
   .lg-h { margin: 0; font-family: var(--_typography---font--secondary-family); font-weight: 500; font-size: clamp(3.25rem, 8vw, 6rem); line-height: .95; letter-spacing: -.03em; color: #1f1d1e; }
+  .lg-note { margin: 1rem 0 0; max-width: 34rem; font-size: .875rem; line-height: 1.5; color: #6b6667; }
+  .lg-note a { color: inherit; }
   .lg-lead { overflow-wrap: anywhere; margin: 1.5rem 0 0; max-width: 34rem; font-size: 1.125rem; line-height: 1.6; color: #4a4547; }
   .lg-toc { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; }
   .lg-toc a { padding: .5rem .9rem; border: 1px solid rgb(31 29 30 / 14%); border-radius: 9999px; font-size: .8125rem; color: #1f1d1e; text-decoration: none; transition: background-color .3s, color .3s, border-color .3s; }

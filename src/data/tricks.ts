@@ -114,3 +114,27 @@ export const FEATURED: { slug: string; tag: string }[] = [
 export const figSrcset = (t: Trick) => `${t.image}-p-500.webp ${t.w500}w, ${t.image}-p-800.webp ${t.w800}w, ${t.image}.webp ${t.w}w`;
 /** a photo cropped with object-fit: cover into a box of ratio boxW/boxH needs (photo ratio / box ratio) × the box width */
 export const coverFactor = (t: Trick, boxRatio: number) => Math.max(1, t.w / t.h / boxRatio);
+
+// ---- English names (the English site under /en) ----
+const LEVEL_EN: Record<Level, string> = { "Débutante": "Beginner", "Intermédiaire": "Intermediate", "Avancée": "Advanced" };
+const CATEGORY_EN: Record<Category, string> = { Rotation: "Spin", Montée: "Climb", Assise: "Sit", Inversion: "Invert", "Figure tenue": "Hold", Sol: "Floor" };
+/** level / type as shown on the page, in its language */
+export const levelName = (l: Level, lang: "fr" | "en") => (lang === "en" ? LEVEL_EN[l] : l);
+export const categoryName = (c: Category, lang: "fr" | "en") => (lang === "en" ? CATEGORY_EN[c] : c);
+// other names that are French: dropped (or replaced) on the English pages
+const ALIAS_EN: Record<string, string | undefined> = {
+  backbend: undefined,
+  "chair-spin": undefined,
+  "bow-and-arrow": "Archer",
+  dove: undefined,
+  "inverted-crucifix": "Fallen angel",
+  "reversed-superman": undefined,
+  "bird-of-paradise": undefined,
+};
+export const aliasFor = (t: Trick, lang: "fr" | "en") => (lang === "en" && t.slug in ALIAS_EN ? ALIAS_EN[t.slug] : t.alias);
+
+/** the figure pages, in catalogue order (by level, then A–Z), each with the next one; used by both languages' routes */
+export function figurePaths() {
+  const ordered = [...tricks].sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level) || a.name.localeCompare(b.name));
+  return ordered.map((trick, i) => ({ params: { slug: trick.slug }, props: { trick, index: i + 1, next: ordered[(i + 1) % ordered.length], total: ordered.length } }));
+}

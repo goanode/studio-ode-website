@@ -1,7 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import WaitlistModal from "../components/WaitlistModal.astro";
-import { tricks, LEVELS, CATEGORIES, figSrcset, coverFactor } from "../data/tricks";
+import { tricks, LEVELS, CATEGORIES, figSrcset, coverFactor, levelName, categoryName } from "../data/tricks";
+import { langOf, tr, link } from "../i18n";
+const lang = langOf(Astro.url);
+const t = tr(lang);
+const L = (href: string) => link(lang, href);
 // Figures catalogue (design "FiguresOther", after the Other° studio site):
 // in the homepage style: eyebrows, frosted pills with the burgundy + chrome heart hover, a compact search,
 // level + type filters, and a grid that switches between 4 and 8 columns with the photos gliding into place (GSAP Flip).
@@ -27,16 +31,16 @@ const COL: [string, number, number, number, number, boolean, boolean, number][] 
 ];
 // short descriptions for the collage photos (matched by file name, whatever the size)
 const COL_ALT: Record<string, string> = {
-  "figures-stargazer": "Danseuse en stargazer, accrochée par le genou à la barre de pole dance",
-  "aerial-invert": "Danseuse en aerial invert, tête en bas à la barre",
-  "please-look-at-the-first-pose----265877-w4L": "Danseuse en chair spin, assise dans le vide autour de la barre",
-  "37165de30ebb4909ab52aaa06a86c422": "Danseuse en figurehead, un bras tendu, une jambe pliée contre la barre de pole dance",
-  "Hello-please-take-the-style-of-t-329741-ZHu": "Danseuse en hood ornament, une main haute sur la barre, jambes croisées",
-  "f830ef2fd533f1f45b6d4d1beba1face": "Danseuse en dragonfly, tête en bas, une jambe tendue à l’horizontale",
-  "Hello-please-take-the-style-of-t-391374-HCn": "Danseuse en aerial shoulder mount, repliée tête en bas sur la barre",
-  "figures/spatchy": "Danseuse en spatchy, tête en bas, jambes ouvertes autour de la barre de pole dance",
-  "please-keep-the-background--the-233555-iP0": "Danseuse en anastasia, jambes tendues, une main haute sur la barre de pole dance",
-  "a919359daba17134b7c9ce30dbfe9490": "Danseuse en inverted eagle, tête en bas, une jambe repliée contre la barre",
+  "figures-stargazer": t("Danseuse en stargazer, accrochée par le genou à la barre de pole dance", "Dancer in a stargazer, hooked to the pole by the knee"),
+  "aerial-invert": t("Danseuse en aerial invert, tête en bas à la barre", "Dancer in an aerial invert, upside down on the pole"),
+  "please-look-at-the-first-pose----265877-w4L": t("Danseuse en chair spin, assise dans le vide autour de la barre", "Dancer in a chair spin, sitting in the air around the pole"),
+  "37165de30ebb4909ab52aaa06a86c422": t("Danseuse en figurehead, un bras tendu, une jambe pliée contre la barre de pole dance", "Dancer in a figurehead, one arm stretched out, one leg bent against the pole"),
+  "Hello-please-take-the-style-of-t-329741-ZHu": t("Danseuse en hood ornament, une main haute sur la barre, jambes croisées", "Dancer in a hood ornament, one hand high on the pole, legs crossed"),
+  "f830ef2fd533f1f45b6d4d1beba1face": t("Danseuse en dragonfly, tête en bas, une jambe tendue à l’horizontale", "Dancer in a dragonfly, upside down, one leg stretched out horizontally"),
+  "Hello-please-take-the-style-of-t-391374-HCn": t("Danseuse en aerial shoulder mount, repliée tête en bas sur la barre", "Dancer in an aerial shoulder mount, tucked upside down on the pole"),
+  "figures/spatchy": t("Danseuse en spatchy, tête en bas, jambes ouvertes autour de la barre de pole dance", "Dancer in a spatchy, upside down, legs open around the pole"),
+  "please-keep-the-background--the-233555-iP0": t("Danseuse en anastasia, jambes tendues, une main haute sur la barre de pole dance", "Dancer in an anastasia, legs straight, one hand high on the pole"),
+  "a919359daba17134b7c9ce30dbfe9490": t("Danseuse en inverted eagle, tête en bas, une jambe repliée contre la barre", "Dancer in an inverted eagle, upside down, one leg bent against the pole"),
 };
 const colAlt = (src: string) => COL_ALT[src.replace(IMG, "").replace(/(-p-\d+)?\.(webp|avif)$/, "")] ?? "";
 const pct = (x: number, total: number) => `${((x / total) * 100).toFixed(3)}%`;
@@ -54,9 +58,9 @@ const cset = (src: string) => {
 const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((c) => !c[2]).sort((a, b) => b[0] - a[0]).slice(0, 2).map((c) => c[1]));
 ---
 
-<BaseLayout title="Figures de pole dance : étapes et conseils | Studio ODE" viewTransition="fg-grid" description={`Le catalogue des figures de pole dance : ${tricks.length} figures de débutante à avancée (chair spin, superman, ayesha…), avec les étapes et conseils pour les réussir.`} crumb="Figures" ld={[{ "@context": "https://schema.org", "@type": "ItemList", name: "Figures de pole dance", numberOfItems: tricks.length, itemListElement: tricks.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, url: new URL(`/figures/${t.slug}`, Astro.site ?? "https://studio-ode.fr").href })) }]} wfPage="6a96e3c256f4431a13f9f238">
+<BaseLayout title={t("Figures de pole dance : étapes et conseils | Studio ODE", "Pole dance moves: steps and tips | Studio ODE")} viewTransition="fg-grid" description={lang === "en" ? `The pole dance moves catalogue: ${tricks.length} moves from beginner to advanced (chair spin, superman, ayesha…), with the steps and tips to nail them.` : `Le catalogue des figures de pole dance : ${tricks.length} figures de débutante à avancée (chair spin, superman, ayesha…), avec les étapes et conseils pour les réussir.`} crumb={t("Figures", "Moves")} ld={[{ "@context": "https://schema.org", "@type": "ItemList", name: t("Figures de pole dance", "Pole dance moves"), numberOfItems: tricks.length, itemListElement: tricks.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, url: new URL(L(`/figures/${x.slug}`), Astro.site ?? "https://studio-ode.fr").href })) }]} wfPage="6a96e3c256f4431a13f9f238">
   <main id="main" class="page_main fx u-theme-light">
-    <section class="hero" aria-label="Figures">
+    <section class="hero" aria-label={t("Figures", "Moves")}>
       <div class="col">
         {COL.map(([src, x, y, w, h, faded, hm, depth], i) => (
           <figure class:list={["cf", { faded, hm }]} data-depth={depth} data-side={x + w / 2 < 720 ? -1 : 1} style={`--x:${pct(x, 1440)};--y:${pct(y, 900)};--w:${pct(w, 1440)};--h:${pct(h, 900)}`}>
@@ -65,23 +69,23 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
         ))}
       </div>
       <div class="center">
-        <h1 class="ttl"><span class="ode-th"><span class="vt-title">Figures</span><img class="ode-title-heart ode-icon-book" src="/images/ode-icon-book-s.webp" alt="" aria-hidden="true" /></span><span class="u-sr-only"> de pole dance</span></h1>
-        <p class="intro">Un catalogue de figures de pole dance, de la première rotation aux inversions avancées. Mis à jour chaque semaine.</p>
+        <h1 class="ttl"><span class="ode-th"><span class="vt-title">{t("Figures", "Moves")}</span><img class="ode-title-heart ode-icon-book" src="/images/ode-icon-book-s.webp" alt="" aria-hidden="true" /></span><span class="u-sr-only">{t(" de pole dance", " in pole dance")}</span></h1>
+        <p class="intro">{t("Un catalogue de figures de pole dance, de la première rotation aux inversions avancées. Mis à jour chaque semaine.", "A catalogue of pole dance moves, from your first spin to advanced inverts. Updated every week.")}</p>
       </div>
     </section>
 
     <div class="bar" id="catalogue">
       <div>
-        <h2 class="h2"><span id="fg-title">Toutes les figures</span><sup id="fg-count">({tricks.length})</sup></h2>
+        <h2 class="h2"><span id="fg-title" data-all={t("Toutes les figures", "All moves")} data-results={t("Résultats", "Results")}>{t("Toutes les figures", "All moves")}</span><sup id="fg-count">({tricks.length})</sup></h2>
       </div>
       <div class="tools">
         <label class="search">
           <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.25" stroke="currentColor" stroke-width="1.3"></circle><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.3"></path></svg>
-          <span class="sr">Rechercher une figure</span>
-          <input type="search" id="fg-q" placeholder="Rechercher une figure" autocomplete="off" spellcheck="false" />
-          <button type="button" class="clear" id="fg-clear" aria-label="Effacer la recherche" hidden><svg width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 3l14 14M3 17L17 3" stroke="currentColor" stroke-width="1.6"></path></svg></button>
+          <span class="sr">{t("Rechercher une figure", "Search for a move")}</span>
+          <input type="search" id="fg-q" placeholder={t("Rechercher une figure", "Search for a move")} autocomplete="off" spellcheck="false" />
+          <button type="button" class="clear" id="fg-clear" aria-label={t("Effacer la recherche", "Clear search")} hidden><svg width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 3l14 14M3 17L17 3" stroke="currentColor" stroke-width="1.6"></path></svg></button>
         </label>
-        <div class="views" role="group" aria-label="Affichage">
+        <div class="views" role="group" aria-label={t("Affichage", "View")}>
           <span class="th" aria-hidden="true"></span>
           <button type="button" class="v" aria-pressed="true" data-cols="std">
             <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><g fill="currentColor"><rect width="8" height="8"/><rect x="10" width="8" height="8"/><rect y="10" width="8" height="8"/><rect x="10" y="10" width="8" height="8"/></g></svg>Standard
@@ -94,35 +98,36 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
     </div>
 
     <div class="frows">
-      <div class="filters" role="group" aria-label="Niveau" data-key="level">
-        <button type="button" class="f" aria-pressed="true" data-value="">Toutes<img class="hrt" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></button>
-        {LEVELS.map((l) => <button type="button" class="f" aria-pressed="false" data-value={l}>{l}<sup>{levelCount(l)}</sup><img class="hrt" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></button>)}
+      <div class="filters" role="group" aria-label={t("Niveau", "Level")} data-key="level">
+        <button type="button" class="f" aria-pressed="true" data-value="">{t("Toutes", "All")}<img class="hrt" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></button>
+        {LEVELS.map((l) => <button type="button" class="f" aria-pressed="false" data-value={l}>{levelName(l, lang)}<sup>{levelCount(l)}</sup><img class="hrt" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></button>)}
       </div>
-      <div class="filters" role="group" aria-label="Type de mouvement" data-key="cat">
-        <button type="button" class="f" aria-pressed="true" data-value="">Tous les types<img class="hrt" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></button>
-        {CATEGORIES.map((c) => <button type="button" class="f" aria-pressed="false" data-value={c}>{c}<sup>{catCount(c)}</sup><img class="hrt" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></button>)}
+      <div class="filters" role="group" aria-label={t("Type de mouvement", "Type of move")} data-key="cat">
+        <button type="button" class="f" aria-pressed="true" data-value="">{t("Tous les types", "All types")}<img class="hrt" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></button>
+        {CATEGORIES.map((c) => <button type="button" class="f" aria-pressed="false" data-value={c}>{categoryName(c, lang)}<sup>{catCount(c)}</sup><img class="hrt" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></button>)}
       </div>
     </div>
 
     <div class="grid" id="fg-grid">
-      {byName.map((t) => (
-        <a href={`/figures/${t.slug}`} class="card" data-name={t.name} data-alias={t.alias ?? ""} data-level={t.level} data-cat={t.category}>
-          <span class="ph"><img src={`${t.image}-p-500.webp`} srcset={figSrcset(t)} sizes={`(max-width: 767px) ${Math.round(50 * coverFactor(t, 1))}vw, ${Math.round(25 * coverFactor(t, 1))}vw`} alt={`${t.name}, figure de pole dance ${t.level.toLowerCase()}`} loading="lazy" style={`object-position: ${t.imagePosition}${t.mirrored ? "; transform: scaleX(-1)" : ""}`} /></span>
-          <span class="tags"><span class="tg">{t.level}</span><span class="tg">{t.category}</span></span>
-          <span class="nm">{t.name}</span>
+      {byName.map((x) => (
+        <a href={L(`/figures/${x.slug}`)} class="card" data-name={x.name} data-alias={x.alias ?? ""} data-level={x.level} data-cat={x.category}>
+          <span class="ph"><img src={`${x.image}-p-500.webp`} srcset={figSrcset(x)} sizes={`(max-width: 767px) ${Math.round(50 * coverFactor(x, 1))}vw, ${Math.round(25 * coverFactor(x, 1))}vw`} alt={lang === "en" ? `${x.name}, ${levelName(x.level, lang).toLowerCase()} pole move` : `${x.name}, figure de pole dance ${x.level.toLowerCase()}`} loading="lazy" style={`object-position: ${x.imagePosition}${x.mirrored ? "; transform: scaleX(-1)" : ""}`} /></span>
+          <span class="tags"><span class="tg">{levelName(x.level, lang)}</span><span class="tg">{categoryName(x.category, lang)}</span></span>
+          <span class="nm">{x.name}</span>
         </a>
       ))}
     </div>
 
-    <div class="more-wrap"><button type="button" class="pill" id="fg-more"><span class="pill-t">Voir plus</span><img class="hrt" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></button></div>
+    <div class="more-wrap"><button type="button" class="pill" id="fg-more"><span class="pill-t" data-label={t("Voir plus de figures", "See more moves")}>{t("Voir plus", "See more")}</span><img class="hrt" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></button></div>
     <div class="empty" id="fg-empty" hidden>
-      <p class="empty-t">Aucune figure ne correspond à ta recherche.</p>
-      <p>Essaie un autre nom, ou retire un filtre.</p>
-      <button type="button" class="pill" id="fg-reset">Voir toutes les figures<img class="hrt" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></button>
+      <p class="empty-t">{t("Aucune figure ne correspond à ta recherche.", "No move matches your search.")}</p>
+      <p>{t("Essaie un autre nom, ou retire un filtre.", "Try another name, or remove a filter.")}</p>
+      <button type="button" class="pill" id="fg-reset">{t("Voir toutes les figures", "See all moves")}<img class="hrt" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></button>
     </div>
     <!-- SEO guide: where to start, per level, with links into the catalogue -->
     <section class="guide" aria-labelledby="guide-title">
-      <h2 class="h2" id="guide-title">Par où commencer en pole dance&nbsp;?</h2>
+      <h2 class="h2" id="guide-title">{t("Par où commencer en pole dance\u00a0?", "Where to start in pole dance?")}</h2>
+{lang === "fr" ? (
       <div class="gcols">
         <div>
           <h3>Débutante</h3>
@@ -137,12 +142,28 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
           <p>Les figures avancées demandent force, souplesse et beaucoup de pratique&nbsp;: <a href="/figures/ayesha">ayesha</a>, <a href="/figures/jade-split">jade split</a>, <a href="/figures/iron-x">iron X</a> ou <a href="/figures/jallegra">jallegra</a>. Travaille-les toujours avec une professeure et un tapis, et prends le temps de maîtriser les figures qui y mènent.</p>
         </div>
       </div>
+) : (
+      <div class="gcols">
+        <div>
+          <h3>Beginner</h3>
+          <p>You start by spinning and sitting on the pole. First spins like the <a href="/figures/chair-spin">chair spin</a>, the <a href="/figures/baby-angel">baby angel</a> or the <a href="/figures/air-walk">air walk</a> teach you momentum and hand grip; sits like the <a href="/figures/martini-sit">martini sit</a> let you release your hands safely. For your very first class, read <a href="/pole-dance-debutante">our guide to starting pole dance</a>.</p>
+        </div>
+        <div>
+          <h3>Intermediate</h3>
+          <p>Once you’re comfortable up high, it’s time to go upside down: the <a href="/figures/aerial-invert">aerial invert</a> opens the door to inverted moves like the <a href="/figures/scorpio">scorpio</a>, the <a href="/figures/meathook">meathook</a> or the inverted crucifix, and to holds like the <a href="/figures/superman">superman</a>.</p>
+        </div>
+        <div>
+          <h3>Advanced</h3>
+          <p>Advanced moves take strength, flexibility and lots of practice: <a href="/figures/ayesha">ayesha</a>, <a href="/figures/jade-split">jade split</a>, <a href="/figures/iron-x">iron X</a> or <a href="/figures/jallegra">jallegra</a>. Always work on them with a teacher and a crash mat, and take the time to master the moves that lead up to them.</p>
+        </div>
+      </div>
+)}
     </section>
   </main>
   <WaitlistModal slot="after-footer" />
   <Fragment slot="head">
     <script is:inline>
-      addEventListener("pagereveal", (e) => { const from = window.navigation && navigation.activation && navigation.activation.from && navigation.activation.from.url; if (e.viewTransition && from && new URL(from).pathname === "/") document.documentElement.classList.add("vt-in"); });
+      addEventListener("pagereveal", (e) => { const from = window.navigation && navigation.activation && navigation.activation.from && navigation.activation.from.url; if (e.viewTransition && from && /^\/(en)?$/.test(new URL(from).pathname)) document.documentElement.classList.add("vt-in"); });
     </script>
   </Fragment>
 
@@ -212,11 +233,12 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
     cards.forEach((c) => (c.hidden = true));
     matches.forEach((c, i) => (c.hidden = i >= limit));
     const n = matches.length;
-    title.textContent = !nq && !sel.level && !sel.cat ? "Toutes les figures" : "Résultats";
+    title.textContent = (!nq && !sel.level && !sel.cat ? title.dataset.all : title.dataset.results) ?? "";
     count.textContent = `(${n})`;
     const left = n - Math.min(n, limit);
     more.hidden = left <= 0;
-    more.querySelector(".pill-t")!.textContent = `Voir plus de figures (${left})`;
+    const pt = more.querySelector<HTMLElement>(".pill-t")!;
+    pt.textContent = `${pt.dataset.label} (${left})`;
     empty.hidden = n > 0;
     clearBtn.hidden = !q.value;
     // live counts: what each option would show with the other filter and the search

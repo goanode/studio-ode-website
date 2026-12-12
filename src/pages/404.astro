@@ -16,11 +16,19 @@ const PICS = tricks.map((t) => ({ s: t.slug, n: t.name, u: `${t.image}-p-500.web
       <div class="ic-ui">
         <div class="ic-glow" aria-hidden="true"></div>
         <h1 id="ic-title" class="ic-h"><span class="ode-th">404<img class="ode-title-heart ode-icon-sparkle" src="/images/ode-icon-sparkle-s.webp" alt="" aria-hidden="true" /></span></h1>
-        <p class="ic-p">Cette page s’est perdue en chemin. Explore les figures autour de toi, ou reviens à l’accueil.</p>
-        <a class="ic-btn" href="/">Retour à l’accueil</a>
+        <p class="ic-p" data-en="This page got lost on the way. Explore the moves around you, or head back home.">Cette page s’est perdue en chemin. Explore les figures autour de toi, ou reviens à l’accueil.</p>
+        <a class="ic-btn" href="/" data-en="Back to home" data-en-href="/en">Retour à l’accueil</a>
       </div>
-      <p class="ic-hint" aria-hidden="true"><span class="ic-d">Fais glisser pour explorer · fais défiler pour avancer</span><span class="ic-m">Glisse pour explorer · pince pour avancer</span></p>
+      <p class="ic-hint" aria-hidden="true"><span class="ic-d" data-en="Drag to explore · scroll to move forward">Fais glisser pour explorer · fais défiler pour avancer</span><span class="ic-m" data-en="Swipe to explore · pinch to move forward">Glisse pour explorer · pince pour avancer</span></p>
     </section>
+    <!-- one 404 page serves every unknown address: under /en it switches its texts to English -->
+    <script is:inline>
+      if (/^\/en(\/|$)/.test(location.pathname)) {
+        document.documentElement.lang = "en";
+        document.title = "Page not found | Studio ODE";
+        document.querySelectorAll("[data-en]").forEach((el) => { el.textContent = el.dataset.en; if (el.dataset.enHref) el.setAttribute("href", el.dataset.enHref); });
+      }
+    </script>
   </main>
   <WaitlistModal slot="after-footer" />
 </BaseLayout>

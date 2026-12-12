@@ -26,19 +26,21 @@ interface Props {
   ogAlt?: string;
 }
 
-const { title, description, wfPage, flutedGlass = false, viewTransition, footer = true, crumb, ld = [], ogImage: ogPath = "/og/ode.jpg", ogAlt = "Danseuse en allegra à la barre, au studio de pole dance Ode proche de Lille" } = Astro.props;
+const { title, description, wfPage, flutedGlass = false, viewTransition, footer = true, crumb, ld = [], ogImage: ogPath = "/og/ode.jpg", ogAlt: ogAltIn } = Astro.props;
 // canonical = the clean address the site serves (/concept, not /concept.html), same as the sitemap
 const cleanPath = Astro.url.pathname.replace(/(index)?\.html$/, "").replace(/(.)\/$/, "$1");
 const is404 = cleanPath === "/404";
+// pages that exist in French and English point to each other, so Google shows each person the right one (x-default = French)
+const both = pair(cleanPath);
+const alt = both && Astro.site ? { fr: new URL(both.fr, Astro.site).href, en: new URL(both.en, Astro.site).href } : null;
 const canonical = Astro.site && !is404 ? new URL(cleanPath, Astro.site) : undefined;
 // share preview image (WhatsApp, Instagram, Messenger…): needs a full address; staging until `site` is set to the real domain
 const ogImage = new URL(ogPath, Astro.site ?? "https://studio-ode-website.goanrobert.workers.dev").href;
 import CookieBanner from "../components/CookieBanner.astro";
-import { langOf, ALTERNATES } from "../i18n";
+import { langOf, pair } from "../i18n";
 const lang = langOf(Astro.url);
-// pages that exist in French and English point to each other, so Google shows each person the right one (x-default = French)
-const frPath = lang === "en" ? Object.keys(ALTERNATES).find((k) => ALTERNATES[k] === cleanPath) : cleanPath;
-const alt = frPath && ALTERNATES[frPath] && Astro.site ? { fr: new URL(frPath, Astro.site).href, en: new URL(ALTERNATES[frPath], Astro.site).href } : null;
+// the share-image description, in the page's language unless the page gives its own
+const ogAlt = ogAltIn ?? (lang === "en" ? "Dancer in an allegra on the pole, at Ode pole dance studio near Lille" : "Danseuse en allegra à la barre, au studio de pole dance Ode proche de Lille");
 ---
 
 <!doctype html>
@@ -84,7 +86,7 @@ const alt = frPath && ALTERNATES[frPath] && Astro.site ? { fr: new URL(frPath, A
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Accueil", item: new URL("/", base).href },
+          { "@type": "ListItem", position: 1, name: lang === "en" ? "Home" : "Accueil", item: new URL(lang === "en" ? "/en" : "/", base).href },
           { "@type": "ListItem", position: 2, name: crumb, item: new URL(cleanPath, base).href },
         ],
       });

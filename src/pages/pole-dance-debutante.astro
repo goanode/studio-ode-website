@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { langOf, tr } from "../i18n";
+const lang = langOf(Astro.url);
+const t = tr(lang);
 import WaitlistModal from "../components/WaitlistModal.astro";
 // Beginner page (/pole-dance-debutante), for searches like "pole dance débutante Lille". Built from existing sections:
 // 1. the Concept page hero: a collage of beginner figures around "Débutante"; one photo grows to fill the screen and the
@@ -35,24 +38,24 @@ const COL: [string, number, number, number, number, boolean, boolean, number][] 
 ];
 // descriptions for the main collage photos (the small faded ones stay decorative)
 const ALT: Record<string, string> = {
-  [I.r2]: "Danseuse en chair spin, assise dans le vide autour de la barre",
-  [I.r6]: "Danseuse en air walk, une main haute sur la barre",
-  [I.r7]: "Danseuse en stag spin, une jambe repliée autour de la barre",
-  [I.r0]: "Danseuse en figurehead, un bras tendu contre la barre",
-  [I.r3]: "Danseuse en martini sit, assise sur la barre",
-  [I.r10]: "Danseuse en mermaid sit, jambes repliées sur le côté",
+  [I.r2]: t("Danseuse en chair spin, assise dans le vide autour de la barre", "Dancer in a chair spin, sitting in the air around the pole"),
+  [I.r6]: t("Danseuse en air walk, une main haute sur la barre", "Dancer in an air walk, one hand high on the pole"),
+  [I.r7]: t("Danseuse en stag spin, une jambe repliée autour de la barre", "Dancer in a stag spin, one leg bent around the pole"),
+  [I.r0]: t("Danseuse en figurehead, un bras tendu contre la barre", "Dancer in a figurehead, one arm stretched out against the pole"),
+  [I.r3]: t("Danseuse en martini sit, assise sur la barre", "Dancer in a martini sit, seated on the pole"),
+  [I.r10]: t("Danseuse en mermaid sit, jambes repliées sur le côté", "Dancer in a mermaid sit, legs folded to the side"),
 };
 const pct = (x: number, total: number) => `${((x / total) * 100).toFixed(3)}%`;
 const PILLARS = [
-  ["Échauffer", "Ton premier cours de pole dance commence en douceur : on réveille les poignets, les épaules et le dos pour aborder la barre sans se blesser."],
-  ["Tourner", "Les prises de mains, la marche autour de la barre, puis tes premières rotations comme l’air walk ou le chair spin, avec ta professeure à côté de toi."],
-  ["Renforcer", "Quelques exercices de gainage et d’épaules, adaptés à ton niveau du jour. La force vient cours après cours, sans te comparer."],
-  ["Étirer", "On termine en musique : étirements et un petit enchaînement de flow, pour repartir détendue et fière de toi."],
+  [t("Échauffer", "Warm up"), t("Ton premier cours de pole dance commence en douceur : on réveille les poignets, les épaules et le dos pour aborder la barre sans se blesser.", "Your first pole dance class starts gently: we wake up your wrists, shoulders and back so you can approach the pole without getting hurt.")],
+  [t("Tourner", "Spin"), t("Les prises de mains, la marche autour de la barre, puis tes premières rotations comme l’air walk ou le chair spin, avec ta professeure à côté de toi.", "Hand grips, walking around the pole, then your first spins like the air walk or the chair spin, with your teacher right beside you.")],
+  [t("Renforcer", "Strengthen"), t("Quelques exercices de gainage et d’épaules, adaptés à ton niveau du jour. La force vient cours après cours, sans te comparer.", "A few core and shoulder exercises, adapted to how you feel that day. Strength comes class after class, with no comparing.")],
+  [t("Étirer", "Stretch"), t("On termine en musique : étirements et un petit enchaînement de flow, pour repartir détendue et fière de toi.", "We finish with music: stretching and a short flow sequence, so you leave relaxed and proud of yourself.")],
 ];
-const FAQ: [string, string][] = [["Je n’ai aucune force dans les bras, est-ce que je peux commencer ?", "Oui. Les premières figures utilisent surtout l’élan et les jambes. La force des bras, des épaules et du dos se construit cours après cours, c’est justement le but."], ["Faut-il être souple ?", "Non. La souplesse se travaille en douceur pendant les cours, et beaucoup de figures débutante n’en demandent presque pas."], ["Est-ce que ça fait mal ?", "Les premières semaines, la peau peut chauffer et tu peux avoir quelques bleus ou des courbatures. C’est normal et ça passe vite : la peau s’habitue et la technique devient plus légère."], ["Comment se passe un premier cours de pole dance débutant ?", "Échauffement, découverte de la barre et des prises de mains, une ou deux rotations simples, un peu de renforcement, puis des étirements en musique. Le tout en 1h30, en petit groupe."], ["Quand pourrai-je faire ma première figure tête en bas ?", "Cela dépend de chacune. Avec une pratique régulière, les premières inversions arrivent souvent après quelques mois. Ta professeure te dira quand tu es prête."], ["Je suis gênée à l’idée d’être en short devant les autres.", "C’est une crainte très courante. Les cours se font en petit groupe, entre élèves qui débutent aussi, dans une ambiance bienveillante : personne n’est là pour juger."]];
+const FAQ: [string, string][] = lang === "en" ? [["I have no arm strength at all, can I start?", "Yes. Your first moves mostly use momentum and your legs. Arm, shoulder and back strength builds class after class: that’s exactly the point."], ["Do I need to be flexible?", "No. Flexibility is worked on gently during class, and many beginner moves need almost none."], ["Does it hurt?", "In the first weeks, your skin may burn a little and you may get a few bruises or sore muscles. That’s normal and it passes quickly: your skin gets used to it and your technique gets lighter."], ["How does a first beginner pole dance class go?", "Warm-up, getting to know the pole and hand grips, one or two simple spins, a bit of strengthening, then stretching to music. All in 1h30, in a small group."], ["When will I do my first upside-down move?", "It depends on each person. With regular practice, first inverts often come after a few months. Your teacher will tell you when you’re ready."], ["I feel self-conscious about wearing shorts in front of others.", "That’s a very common worry. Classes are in small groups, with other students who are beginners too, in a kind atmosphere: nobody is there to judge."]] : [["Je n’ai aucune force dans les bras, est-ce que je peux commencer ?", "Oui. Les premières figures utilisent surtout l’élan et les jambes. La force des bras, des épaules et du dos se construit cours après cours, c’est justement le but."], ["Faut-il être souple ?", "Non. La souplesse se travaille en douceur pendant les cours, et beaucoup de figures débutante n’en demandent presque pas."], ["Est-ce que ça fait mal ?", "Les premières semaines, la peau peut chauffer et tu peux avoir quelques bleus ou des courbatures. C’est normal et ça passe vite : la peau s’habitue et la technique devient plus légère."], ["Comment se passe un premier cours de pole dance débutant ?", "Échauffement, découverte de la barre et des prises de mains, une ou deux rotations simples, un peu de renforcement, puis des étirements en musique. Le tout en 1h30, en petit groupe."], ["Quand pourrai-je faire ma première figure tête en bas ?", "Cela dépend de chacune. Avec une pratique régulière, les premières inversions arrivent souvent après quelques mois. Ta professeure te dira quand tu es prête."], ["Je suis gênée à l’idée d’être en short devant les autres.", "C’est une crainte très courante. Les cours se font en petit groupe, entre élèves qui débutent aussi, dans une ambiance bienveillante : personne n’est là pour juger."]];
 // the breadcrumb (Accueil › Pole dance débutante) is added by the layout
 const ld = [
-  { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: "fr", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+  { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang, mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
 ];
 // collage photos: offer 300/500/800px versions so each screen takes the smallest that is sharp enough
 import { existsSync } from "node:fs";
@@ -66,11 +69,11 @@ const cset = (src: string) => {
 const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((c) => !c[2]).sort((a, b) => b[0] - a[0]).slice(0, 2).map((c) => c[1]));
 ---
 
-<BaseLayout viewTransition="main" flutedGlass title="Cours de pole dance débutant proche de Lille | Studio ODE" description="Cours de pole dance débutant proche de Lille : déroulé du premier cours, premières figures, tenue et réponses à tes questions. Aucun prérequis." ld={ld} ogImage="/og/figures/backbend.jpg" ogAlt="Danseuse en backbend à la barre, au studio de pole dance Ode proche de Lille" crumb="Cours de pole dance débutant" wfPage="6adb80ddd07ffba4e0c0cb69">
+<BaseLayout viewTransition="main" flutedGlass title={t("Cours de pole dance débutant proche de Lille | Studio ODE", "Beginner pole dance classes near Lille | Studio ODE")} description={t("Cours de pole dance débutant proche de Lille : déroulé du premier cours, premières figures, tenue et réponses à tes questions. Aucun prérequis.", "Beginner pole dance classes near Lille: how your first class goes, your first moves, what to wear and answers to your questions. No experience needed.")} ld={ld} ogImage="/og/figures/backbend.jpg" ogAlt={t("Danseuse en backbend à la barre, au studio de pole dance Ode proche de Lille", "Dancer in a backbend on the pole, at Ode pole dance studio near Lille")} crumb={t("Cours de pole dance débutant", "Beginner pole dance classes")} wfPage="6adb80ddd07ffba4e0c0cb69">
   <main id="main" class="page_main cv">
-    <section class="intro u-theme-light" aria-label="Débutante">
+    <section class="intro u-theme-light" aria-label={t("Débutante", "Beginner")}>
       <div class="stage">
-        <p class="scroll-hint" aria-hidden="true">Fais défiler<i>↓</i></p>
+        <p class="scroll-hint" aria-hidden="true">{t("Fais défiler", "Scroll")}<i>↓</i></p>
         <div class="col">
           {COL.map(([src, x, y, w, h, faded, hm, depth], i) => (
             <figure class:list={["cf", { faded, hm }]} data-depth={depth} data-side={x + w / 2 < 720 ? -1 : 1} style={`--x:${pct(x, 1440)};--y:${pct(y, 900)};--w:${pct(w, 1440)};--h:${pct(h, 900)}`}>
@@ -80,15 +83,15 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
         </div>
         <span class="slot" aria-hidden="true" style={`--x:${pct(960, 1440)};--y:${pct(60, 900)};--w:${pct(260, 1440)};--h:${pct(400, 900)}`}></span>
         <div class="center">
-          <p class="ttl"><span class="ode-th"><span>Débutante</span><img class="ode-title-heart" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></span></p>
-          <h1 class="sub">Cours de pole dance débutant proche de Lille, sans aucun prérequis.</h1>
+          <p class="ttl"><span class="ode-th"><span>{t("Débutante", "Beginner")}</span><img class="ode-title-heart" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></span></p>
+          <h1 class="sub">{t("Cours de pole dance débutant proche de Lille, sans aucun prérequis.", "Beginner pole dance classes near Lille, no experience needed.")}</h1>
         </div>
         <figure class="grow">
-          <img src={I.big} alt="Danseuse en backbend, cambrée en arrière, une main sur la barre de pole dance" />
+          <img src={I.big} alt={t("Danseuse en backbend, cambrée en arrière, une main sur la barre de pole dance", "Dancer in a backbend, arching back, one hand on the pole")} />
           <img class="gb" src="/images/debutante-hero-blur.webp" alt="" aria-hidden="true" />
           <span class="dim" aria-hidden="true"></span>
         </figure>
-        <div class="pil u-theme-dark" aria-label="Les quatre temps d’un premier cours">
+        <div class="pil u-theme-dark" aria-label={t("Les quatre temps d’un premier cours", "The four stages of a first class")}>
           <div class="tick-wrap"><ul class="tick" role="list">
             {PILLARS.map(([name]) => <li class="w"><span class="ode-th">{name}<img class="ode-title-heart ode-icon-sparkle" src="/images/ode-icon-sparkle-s.webp" alt="" aria-hidden="true" /></span></li>)}
           </ul></div>
@@ -97,8 +100,8 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
           </div>
           <div class="b-pil">
             <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
-            <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label="Réserve ta place" data-modal-trigger="waitlist" class="clickable_btn"></button></div>
-            <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab"><div aria-hidden="true" class="button_main_text u-text-style-main">Réserve ta place</div></div>
+            <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label={t("Réserve ta place", "Save your spot")} data-modal-trigger="waitlist" class="clickable_btn"></button></div>
+            <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab"><div aria-hidden="true" class="button_main_text u-text-style-main">{t("Réserve ta place", "Save your spot")}</div></div>
           </div>
           </div>
         </div>
@@ -111,21 +114,21 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
           <div class="u-layout w-variant-558793eb-2b07-490b-9842-2d7e6f6bf325">
             <div class="u-layout-column-1 w-variant-558793eb-2b07-490b-9842-2d7e6f6bf325 u-alignment-center">
               <div data-number="23" data-wf--typography-heading--variant="h1" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="792802b6-ccdb-f982-5023-5fa970cf03d0" class="u-heading w-variant-792802b6-ccdb-f982-5023-5fa970cf03d0 w-richtext  ">
-                <h2 class="ode-h2"><span class="ode-th">Pour toi<img loading="lazy" class="ode-title-heart" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></span><span class="u-sr-only"> : des cours de pole dance débutant, sans prérequis</span></h2>
+                <h2 class="ode-h2"><span class="ode-th">{t("Pour toi", "For you")}<img loading="lazy" class="ode-title-heart" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></span><span class="u-sr-only">{t(" : des cours de pole dance débutant, sans prérequis", ": beginner pole dance classes, no experience needed")}</span></h2>
               </div>
               <div data-number="45" data-wf--typography-paragraph--variant="text-main" class="u-text w-variant-61d538b2-709c-eb7a-4258-8c0890dc07fc u-rich-text w-richtext u-color-faded">
-                <p>Tu n’as jamais touché une barre, tu ne te trouves ni souple ni musclée&nbsp;? Parfait&nbsp;: nos cours de pole dance débutant partent de zéro, en petit groupe, avec ta professeure à tes côtés.</p>
+                <p>{t("Tu n’as jamais touché une barre, tu ne te trouves ni souple ni musclée ? Parfait : nos cours de pole dance débutant partent de zéro, en petit groupe, avec ta professeure à tes côtés.", "Never touched a pole, and don’t think you’re flexible or strong? Perfect: our beginner pole dance classes start from zero, in small groups, with your teacher by your side.")}</p>
               </div>
               <div data-wf--button-main--variant="link" data-trigger="hover focus" class="button_main_wrap w-variant-625d5df4-ad91-f7dc-9e2f-2e69f3fd7400">
-                <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><a href="/concept" aria-label="Découvrir le concept" class="clickable_btn"></a></div>
+                <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><a href="/concept" aria-label={t("Découvrir le concept", "Discover the concept")} class="clickable_btn"></a></div>
                 <div data-button="" class="button_main_element w-variant-625d5df4-ad91-f7dc-9e2f-2e69f3fd7400">
-                  <div aria-hidden="true" class="button_main_text u-text-style-main">Découvrir</div>
+                  <div aria-hidden="true" class="button_main_text u-text-style-main">{t("Découvrir", "Discover")}</div>
                   <div class="button_main_line w-variant-625d5df4-ad91-f7dc-9e2f-2e69f3fd7400"></div>
                 </div>
               </div>
             </div>
             <div class="u-layout-column-2 w-variant-558793eb-2b07-490b-9842-2d7e6f6bf325  ">
-              <div tlg-fluted-glass-canvas="" tlg-fluted-glass-mode="scroll" tlg-fluted-glass-segments="80" class="keypoints_visual_wrap"><picture class="fl-pic"><source media="(max-width: 767px)" srcset="/images/debutante-fluted-m1.webp" /><img class="keypoints_visual_img" src="/images/figures/mermaid-sit.webp" alt="Danseuse en mermaid sit, assise sur la barre, jambes repliées sur le côté" sizes="(max-width: 939px) 100vw, 939px" loading="lazy" srcset="/images/figures/mermaid-sit-p-500.webp 500w, /images/figures/mermaid-sit-p-800.webp 800w, /images/figures/mermaid-sit.webp 1125w" tlg-fluted-glass-image=""></picture></div>
+              <div tlg-fluted-glass-canvas="" tlg-fluted-glass-mode="scroll" tlg-fluted-glass-segments="80" class="keypoints_visual_wrap"><picture class="fl-pic"><source media="(max-width: 767px)" srcset="/images/debutante-fluted-m1.webp" /><img class="keypoints_visual_img" src="/images/figures/mermaid-sit.webp" alt={t("Danseuse en mermaid sit, assise sur la barre, jambes repliées sur le côté", "Dancer in a mermaid sit, seated on the pole, legs folded to the side")} sizes="(max-width: 939px) 100vw, 939px" loading="lazy" srcset="/images/figures/mermaid-sit-p-500.webp 500w, /images/figures/mermaid-sit-p-800.webp 800w, /images/figures/mermaid-sit.webp 1125w" tlg-fluted-glass-image=""></picture></div>
             </div>
           </div>
         </div>
@@ -133,21 +136,21 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
           <div class="u-layout w-variant-1261a7e4-2c05-3b0b-2126-d399890906b8">
             <div class="u-layout-column-1 w-variant-1261a7e4-2c05-3b0b-2126-d399890906b8 u-alignment-center">
               <div data-number="23" data-wf--typography-heading--variant="h1" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="792802b6-ccdb-f982-5023-5fa970cf03d0" class="u-heading w-variant-792802b6-ccdb-f982-5023-5fa970cf03d0 w-richtext">
-                <h2 class="ode-h2"><span class="ode-th">Ta tenue<img loading="lazy" class="ode-title-heart ode-icon-sparkle" src="/images/ode-icon-sparkle-s.webp" alt="" aria-hidden="true" /></span><span class="u-sr-only"> : pour ton premier cours de pole dance</span></h2>
+                <h2 class="ode-h2"><span class="ode-th">{t("Ta tenue", "What to wear")}<img loading="lazy" class="ode-title-heart ode-icon-sparkle" src="/images/ode-icon-sparkle-s.webp" alt="" aria-hidden="true" /></span><span class="u-sr-only">{t(" : pour ton premier cours de pole dance", " for your first pole dance class")}</span></h2>
               </div>
               <div data-number="45" data-wf--typography-paragraph--variant="inherit" class="u-text u-rich-text w-richtext u-color-faded">
-                <p>Un short, une brassière ou un haut court, et pieds nus&nbsp;: la peau doit toucher la barre pour bien tenir. Évite crème et huile le jour du cours, retire tes bijoux et prends une bouteille d’eau.</p>
+                <p>{t("Un short, une brassière ou un haut court, et pieds nus : la peau doit toucher la barre pour bien tenir. Évite crème et huile le jour du cours, retire tes bijoux et prends une bouteille d’eau.", "Shorts, a sports bra or crop top, and bare feet: your skin needs to touch the pole to grip. Skip lotion and oil on class day, take off your jewellery and bring a water bottle.")}</p>
               </div>
               <div data-wf--button-main--variant="link" data-trigger="hover focus" class="button_main_wrap w-variant-625d5df4-ad91-f7dc-9e2f-2e69f3fd7400">
-                <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><a href="/studio" aria-label="Découvrir le studio" class="clickable_btn"></a></div>
+                <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><a href="/studio" aria-label={t("Découvrir le studio", "Discover the studio")} class="clickable_btn"></a></div>
                 <div data-button="" class="button_main_element w-variant-625d5df4-ad91-f7dc-9e2f-2e69f3fd7400">
-                  <div aria-hidden="true" class="button_main_text u-text-style-main">Découvrir</div>
+                  <div aria-hidden="true" class="button_main_text u-text-style-main">{t("Découvrir", "Discover")}</div>
                   <div class="button_main_line w-variant-625d5df4-ad91-f7dc-9e2f-2e69f3fd7400"></div>
                 </div>
               </div>
             </div>
             <div class="u-layout-column-2 w-variant-1261a7e4-2c05-3b0b-2126-d399890906b8  ">
-              <div tlg-fluted-glass-canvas="" tlg-fluted-glass-mode="scroll" tlg-fluted-glass-segments="80" class="keypoints_visual_wrap"><picture class="fl-pic"><source media="(max-width: 767px)" srcset="/images/debutante-fluted-m2.webp" /><img class="keypoints_visual_img" src="/images/figures/chair-spin.webp" alt="Danseuse en chair spin, en short et body, assise dans le vide autour de la barre" sizes="(max-width: 939px) 100vw, 939px" loading="lazy" srcset="/images/figures/chair-spin-p-500.webp 500w, /images/figures/chair-spin-p-800.webp 800w, /images/figures/chair-spin.webp 1125w" tlg-fluted-glass-image=""></picture></div>
+              <div tlg-fluted-glass-canvas="" tlg-fluted-glass-mode="scroll" tlg-fluted-glass-segments="80" class="keypoints_visual_wrap"><picture class="fl-pic"><source media="(max-width: 767px)" srcset="/images/debutante-fluted-m2.webp" /><img class="keypoints_visual_img" src="/images/figures/chair-spin.webp" alt={t("Danseuse en chair spin, en short et body, assise dans le vide autour de la barre", "Dancer in a chair spin, in shorts and a bodysuit, sitting in the air around the pole")} sizes="(max-width: 939px) 100vw, 939px" loading="lazy" srcset="/images/figures/chair-spin-p-500.webp 500w, /images/figures/chair-spin-p-800.webp 800w, /images/figures/chair-spin.webp 1125w" tlg-fluted-glass-image=""></picture></div>
             </div>
           </div>
         </div>
@@ -155,21 +158,21 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
           <div class="u-layout w-variant-558793eb-2b07-490b-9842-2d7e6f6bf325">
             <div class="u-layout-column-1 w-variant-558793eb-2b07-490b-9842-2d7e6f6bf325 u-alignment-center">
               <div data-number="23" data-wf--typography-heading--variant="h1" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="792802b6-ccdb-f982-5023-5fa970cf03d0" class="u-heading w-variant-792802b6-ccdb-f982-5023-5fa970cf03d0 w-richtext">
-                <h2 class="ode-h2"><span class="ode-th">Progresser<img loading="lazy" class="ode-title-heart ode-icon-book" src="/images/ode-icon-book-s.webp" alt="" aria-hidden="true" /></span><span class="u-sr-only"> : en pole dance quand on débute</span></h2>
+                <h2 class="ode-h2"><span class="ode-th">{t("Progresser", "Progress")}<img loading="lazy" class="ode-title-heart ode-icon-book" src="/images/ode-icon-book-s.webp" alt="" aria-hidden="true" /></span><span class="u-sr-only">{t(" : en pole dance quand on débute", " in pole dance as a beginner")}</span></h2>
               </div>
               <div data-number="45" data-wf--typography-paragraph--variant="inherit" class="u-text u-rich-text w-richtext u-color-faded">
-                <p>Un à deux cours par semaine au studio, proche de Lille, suffisent pour avancer. Les rotations viennent d’abord, puis les assises, et les premières figures tête en bas arrivent souvent après quelques mois de pratique régulière.</p>
+                <p>{t("Un à deux cours par semaine au studio, proche de Lille, suffisent pour avancer. Les rotations viennent d’abord, puis les assises, et les premières figures tête en bas arrivent souvent après quelques mois de pratique régulière.", "One or two classes a week at the studio near Lille are enough to progress. Spins come first, then sits, and your first upside-down moves often arrive after a few months of regular practice.")}</p>
               </div>
               <div data-wf--button-main--variant="link" data-trigger="hover focus" class="button_main_wrap w-variant-625d5df4-ad91-f7dc-9e2f-2e69f3fd7400">
-                <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><a href="/figures" aria-label="Voir les figures" class="clickable_btn"></a></div>
+                <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><a href="/figures" aria-label={t("Voir les figures", "See the moves")} class="clickable_btn"></a></div>
                 <div data-button="" class="button_main_element w-variant-625d5df4-ad91-f7dc-9e2f-2e69f3fd7400">
-                  <div aria-hidden="true" class="button_main_text u-text-style-main">Découvrir</div>
+                  <div aria-hidden="true" class="button_main_text u-text-style-main">{t("Découvrir", "Discover")}</div>
                   <div class="button_main_line w-variant-625d5df4-ad91-f7dc-9e2f-2e69f3fd7400"></div>
                 </div>
               </div>
             </div>
             <div class="u-layout-column-2 w-variant-558793eb-2b07-490b-9842-2d7e6f6bf325  ">
-              <div tlg-fluted-glass-canvas="" tlg-fluted-glass-mode="scroll" tlg-fluted-glass-segments="80" class="keypoints_visual_wrap"><picture class="fl-pic"><source media="(max-width: 767px)" srcset="/images/debutante-fluted-m3.webp" /><img class="keypoints_visual_img" src="/images/figures/baby-angel.webp" alt="Danseuse en baby angel, une rotation de pole dance débutante" sizes="(max-width: 939px) 100vw, 939px" loading="lazy" srcset="/images/figures/baby-angel-p-500.webp 500w, /images/figures/baby-angel-p-800.webp 800w, /images/figures/baby-angel.webp 1125w" tlg-fluted-glass-image=""></picture></div>
+              <div tlg-fluted-glass-canvas="" tlg-fluted-glass-mode="scroll" tlg-fluted-glass-segments="80" class="keypoints_visual_wrap"><picture class="fl-pic"><source media="(max-width: 767px)" srcset="/images/debutante-fluted-m3.webp" /><img class="keypoints_visual_img" src="/images/figures/baby-angel.webp" alt={t("Danseuse en baby angel, une rotation de pole dance débutante", "Dancer in a baby angel, a beginner pole spin")} sizes="(max-width: 939px) 100vw, 939px" loading="lazy" srcset="/images/figures/baby-angel-p-500.webp 500w, /images/figures/baby-angel-p-800.webp 800w, /images/figures/baby-angel.webp 1125w" tlg-fluted-glass-image=""></picture></div>
             </div>
           </div>
         </div>
@@ -180,32 +183,32 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
         <div data-wf--content-wrapper--variant="center" style="" class="u-content-wrapper w-variant-4f54624e-ceb1-0769-a238-365d5e220b70">
           <div class="u-display-contents">
             <div data-number="20" data-wf--typography-heading--variant="h1" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="792802b6-ccdb-f982-5023-5fa970cf03d0" class="u-heading w-variant-792802b6-ccdb-f982-5023-5fa970cf03d0 w-richtext">
-              <h2 class="ode-h2">Tes premières figures<span class="u-sr-only"> de pole dance débutante</span></h2>
+              <h2 class="ode-h2">{t("Tes premières figures", "Your first moves")}<span class="u-sr-only">{t(" de pole dance débutante", " in beginner pole dance")}</span></h2>
             </div>
             <div class="u-button-wrapper ode-course-filters">
               <div class="u-display-contents">
                 <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
-                  <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label="Toutes" data-filter="" aria-pressed="true" class="clickable_btn"></button></div>
+                  <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label={t("Toutes", "All")} data-filter="" aria-pressed="true" class="clickable_btn"></button></div>
                   <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
-                    <div aria-hidden="true" class="button_main_text u-text-style-main">Toutes</div>
+                    <div aria-hidden="true" class="button_main_text u-text-style-main">{t("Toutes", "All")}</div>
                   </div>
                 </div>
 <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
-                  <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label="Rotations" data-filter="rotation" aria-pressed="false" class="clickable_btn"></button></div>
+                  <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label={t("Rotations", "Spins")} data-filter="rotation" aria-pressed="false" class="clickable_btn"></button></div>
                   <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
-                    <div aria-hidden="true" class="button_main_text u-text-style-main">Rotations</div>
+                    <div aria-hidden="true" class="button_main_text u-text-style-main">{t("Rotations", "Spins")}</div>
                   </div>
                 </div>
 <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
-                  <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label="Assises" data-filter="assise" aria-pressed="false" class="clickable_btn"></button></div>
+                  <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label={t("Assises", "Sits")} data-filter="assise" aria-pressed="false" class="clickable_btn"></button></div>
                   <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
-                    <div aria-hidden="true" class="button_main_text u-text-style-main">Assises</div>
+                    <div aria-hidden="true" class="button_main_text u-text-style-main">{t("Assises", "Sits")}</div>
                   </div>
                 </div>
 <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
-                  <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label="Figures tenues" data-filter="tenue" aria-pressed="false" class="clickable_btn"></button></div>
+                  <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label={t("Figures tenues", "Holds")} data-filter="tenue" aria-pressed="false" class="clickable_btn"></button></div>
                   <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
-                    <div aria-hidden="true" class="button_main_text u-text-style-main">Figures tenues</div>
+                    <div aria-hidden="true" class="button_main_text u-text-style-main">{t("Figures tenues", "Holds")}</div>
                   </div>
                 </div>
               </div>
@@ -250,16 +253,16 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
             <div class="slider_element swiper w-variant-bfb8c45c-dbfa-13cc-2dfc-0c02a34504e4">
               <div data-slot="" class="slider_list swiper-wrapper">
                 <div data-category="rotation" data-w-id="a913a4e1-db68-c177-cc6e-fbd64a491921" class="card_classes_wrap">
-                  <a class="ode-card-link" href="/figures/chair-spin" aria-label="Chair spin : voir les étapes"></a><div class="card_classes_group">
+                  <a class="ode-card-link" href="/figures/chair-spin" aria-label={t("Chair spin : voir les étapes", "Chair spin: see the steps")}></a><div class="card_classes_group">
                     <div class="card_classes_element">
                       <div class="card_classes_content">
-                        <div class="card_classes_btn u-text-style-small">Rotation</div>
+                        <div class="card_classes_btn u-text-style-small">{t("Rotation", "Spin")}</div>
                         <div data-number="15" data-wf--typography-heading--variant="text-large" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="74a3180a-e505-b452-032f-599c8e557249" class="u-heading w-variant-74a3180a-e505-b452-032f-599c8e557249 w-richtext u-margin-bottom-0">
                           <p>Chair spin</p>
                         </div>
-                        <p class="card_classes_desc"><span>Une rotation assise dans le vide, la première que l’on apprend.</span></p>
+                        <p class="card_classes_desc"><span>{t("Une rotation assise dans le vide, la première que l’on apprend.", "A seated spin in mid-air, the first one you learn.")}</span></p>
                       </div>
-                      <div class="card_classes_visual"><img loading="lazy" src="/images/figures/chair-spin-p-800.webp" alt="Chair spin, figure de pole dance débutante" sizes="25vw" srcset="/images/figures/chair-spin-p-500.webp 500w, /images/figures/chair-spin-p-800.webp 800w, /images/figures/chair-spin.webp 1125w" class="card_classes_img u-cover-absolute _1"><img loading="lazy" src="/images/figures/chair-spin-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/chair-spin-p-500.webp 500w, /images/figures/chair-spin-p-800.webp 800w, /images/figures/chair-spin.webp 1125w" class="card_classes_img u-cover-absolute _2"><img loading="lazy" src="/images/figures/chair-spin-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/chair-spin-p-500.webp 500w, /images/figures/chair-spin-p-800.webp 800w, /images/figures/chair-spin.webp 1125w" class="card_classes_img u-cover-absolute _3"><img loading="lazy" src="/images/figures/chair-spin-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/chair-spin-p-500.webp 500w, /images/figures/chair-spin-p-800.webp 800w, /images/figures/chair-spin.webp 1125w" class="card_classes_img u-cover-absolute _4">
+                      <div class="card_classes_visual"><img loading="lazy" src="/images/figures/chair-spin-p-800.webp" alt={t("Chair spin, figure de pole dance débutante", "Chair spin, beginner pole move")} sizes="25vw" srcset="/images/figures/chair-spin-p-500.webp 500w, /images/figures/chair-spin-p-800.webp 800w, /images/figures/chair-spin.webp 1125w" class="card_classes_img u-cover-absolute _1"><img loading="lazy" src="/images/figures/chair-spin-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/chair-spin-p-500.webp 500w, /images/figures/chair-spin-p-800.webp 800w, /images/figures/chair-spin.webp 1125w" class="card_classes_img u-cover-absolute _2"><img loading="lazy" src="/images/figures/chair-spin-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/chair-spin-p-500.webp 500w, /images/figures/chair-spin-p-800.webp 800w, /images/figures/chair-spin.webp 1125w" class="card_classes_img u-cover-absolute _3"><img loading="lazy" src="/images/figures/chair-spin-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/chair-spin-p-500.webp 500w, /images/figures/chair-spin-p-800.webp 800w, /images/figures/chair-spin.webp 1125w" class="card_classes_img u-cover-absolute _4">
                         <div data-wf--media-overlay--variant="base" data-number="20" class="u-overlay"></div>
                       </div>
                     </div>
@@ -267,23 +270,23 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                   </div>
                   <div class="card_classes_teacher">
                     <div class="card_classes_info">
-                      <div class="card_classes_teacher_name u-text-style-main">Voir les étapes</div>
-                      <div class="card_classes_level u-text-style-small u-color-faded">Débutante</div>
+                      <div class="card_classes_teacher_name u-text-style-main">{t("Voir les étapes", "See the steps")}</div>
+                      <div class="card_classes_level u-text-style-small u-color-faded">{t("Débutante", "Beginner")}</div>
                     </div>
                   </div>
                   
                 </div>
                 <div data-category="rotation" data-w-id="a913a4e1-db68-c177-cc6e-fbd64a491921" class="card_classes_wrap">
-                  <a class="ode-card-link" href="/figures/air-walk" aria-label="Air walk : voir les étapes"></a><div class="card_classes_group">
+                  <a class="ode-card-link" href="/figures/air-walk" aria-label={t("Air walk : voir les étapes", "Air walk: see the steps")}></a><div class="card_classes_group">
                     <div class="card_classes_element">
                       <div class="card_classes_content">
-                        <div class="card_classes_btn u-text-style-small">Rotation</div>
+                        <div class="card_classes_btn u-text-style-small">{t("Rotation", "Spin")}</div>
                         <div data-number="15" data-wf--typography-heading--variant="text-large" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="74a3180a-e505-b452-032f-599c8e557249" class="u-heading w-variant-74a3180a-e505-b452-032f-599c8e557249 w-richtext u-margin-bottom-0">
                           <p>Air walk</p>
                         </div>
-                        <p class="card_classes_desc"><span>On marche dans l’air autour de la barre : l’élan avant tout.</span></p>
+                        <p class="card_classes_desc"><span>{t("On marche dans l’air autour de la barre : l’élan avant tout.", "You walk through the air around the pole: it’s all about momentum.")}</span></p>
                       </div>
-                      <div class="card_classes_visual"><img loading="lazy" src="/images/figures/air-walk-p-800.webp" alt="Air walk, figure de pole dance débutante" sizes="25vw" srcset="/images/figures/air-walk-p-500.webp 500w, /images/figures/air-walk-p-800.webp 800w, /images/figures/air-walk.webp 1125w" class="card_classes_img u-cover-absolute _1"><img loading="lazy" src="/images/figures/air-walk-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/air-walk-p-500.webp 500w, /images/figures/air-walk-p-800.webp 800w, /images/figures/air-walk.webp 1125w" class="card_classes_img u-cover-absolute _2"><img loading="lazy" src="/images/figures/air-walk-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/air-walk-p-500.webp 500w, /images/figures/air-walk-p-800.webp 800w, /images/figures/air-walk.webp 1125w" class="card_classes_img u-cover-absolute _3"><img loading="lazy" src="/images/figures/air-walk-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/air-walk-p-500.webp 500w, /images/figures/air-walk-p-800.webp 800w, /images/figures/air-walk.webp 1125w" class="card_classes_img u-cover-absolute _4">
+                      <div class="card_classes_visual"><img loading="lazy" src="/images/figures/air-walk-p-800.webp" alt={t("Air walk, figure de pole dance débutante", "Air walk, beginner pole move")} sizes="25vw" srcset="/images/figures/air-walk-p-500.webp 500w, /images/figures/air-walk-p-800.webp 800w, /images/figures/air-walk.webp 1125w" class="card_classes_img u-cover-absolute _1"><img loading="lazy" src="/images/figures/air-walk-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/air-walk-p-500.webp 500w, /images/figures/air-walk-p-800.webp 800w, /images/figures/air-walk.webp 1125w" class="card_classes_img u-cover-absolute _2"><img loading="lazy" src="/images/figures/air-walk-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/air-walk-p-500.webp 500w, /images/figures/air-walk-p-800.webp 800w, /images/figures/air-walk.webp 1125w" class="card_classes_img u-cover-absolute _3"><img loading="lazy" src="/images/figures/air-walk-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/air-walk-p-500.webp 500w, /images/figures/air-walk-p-800.webp 800w, /images/figures/air-walk.webp 1125w" class="card_classes_img u-cover-absolute _4">
                         <div data-wf--media-overlay--variant="base" data-number="20" class="u-overlay"></div>
                       </div>
                     </div>
@@ -291,23 +294,23 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                   </div>
                   <div class="card_classes_teacher">
                     <div class="card_classes_info">
-                      <div class="card_classes_teacher_name u-text-style-main">Voir les étapes</div>
-                      <div class="card_classes_level u-text-style-small u-color-faded">Débutante</div>
+                      <div class="card_classes_teacher_name u-text-style-main">{t("Voir les étapes", "See the steps")}</div>
+                      <div class="card_classes_level u-text-style-small u-color-faded">{t("Débutante", "Beginner")}</div>
                     </div>
                   </div>
                   
                 </div>
                 <div data-category="rotation" data-w-id="a913a4e1-db68-c177-cc6e-fbd64a491921" class="card_classes_wrap">
-                  <a class="ode-card-link" href="/figures/stag-spin" aria-label="Stag spin : voir les étapes"></a><div class="card_classes_group">
+                  <a class="ode-card-link" href="/figures/stag-spin" aria-label={t("Stag spin : voir les étapes", "Stag spin: see the steps")}></a><div class="card_classes_group">
                     <div class="card_classes_element">
                       <div class="card_classes_content">
-                        <div class="card_classes_btn u-text-style-small">Rotation</div>
+                        <div class="card_classes_btn u-text-style-small">{t("Rotation", "Spin")}</div>
                         <div data-number="15" data-wf--typography-heading--variant="text-large" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="74a3180a-e505-b452-032f-599c8e557249" class="u-heading w-variant-74a3180a-e505-b452-032f-599c8e557249 w-richtext u-margin-bottom-0">
                           <p>Stag spin</p>
                         </div>
-                        <p class="card_classes_desc"><span>Une jambe repliée, l’autre allongée, comme un cerf en plein saut.</span></p>
+                        <p class="card_classes_desc"><span>{t("Une jambe repliée, l’autre allongée, comme un cerf en plein saut.", "One leg bent, the other extended, like a stag mid-leap.")}</span></p>
                       </div>
-                      <div class="card_classes_visual"><img loading="lazy" src="/images/figures/stag-spin-p-800.webp" alt="Stag spin, figure de pole dance débutante" sizes="25vw" srcset="/images/figures/stag-spin-p-500.webp 500w, /images/figures/stag-spin-p-800.webp 800w, /images/figures/stag-spin.webp 1125w" class="card_classes_img u-cover-absolute _1"><img loading="lazy" src="/images/figures/stag-spin-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/stag-spin-p-500.webp 500w, /images/figures/stag-spin-p-800.webp 800w, /images/figures/stag-spin.webp 1125w" class="card_classes_img u-cover-absolute _2"><img loading="lazy" src="/images/figures/stag-spin-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/stag-spin-p-500.webp 500w, /images/figures/stag-spin-p-800.webp 800w, /images/figures/stag-spin.webp 1125w" class="card_classes_img u-cover-absolute _3"><img loading="lazy" src="/images/figures/stag-spin-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/stag-spin-p-500.webp 500w, /images/figures/stag-spin-p-800.webp 800w, /images/figures/stag-spin.webp 1125w" class="card_classes_img u-cover-absolute _4">
+                      <div class="card_classes_visual"><img loading="lazy" src="/images/figures/stag-spin-p-800.webp" alt={t("Stag spin, figure de pole dance débutante", "Stag spin, beginner pole move")} sizes="25vw" srcset="/images/figures/stag-spin-p-500.webp 500w, /images/figures/stag-spin-p-800.webp 800w, /images/figures/stag-spin.webp 1125w" class="card_classes_img u-cover-absolute _1"><img loading="lazy" src="/images/figures/stag-spin-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/stag-spin-p-500.webp 500w, /images/figures/stag-spin-p-800.webp 800w, /images/figures/stag-spin.webp 1125w" class="card_classes_img u-cover-absolute _2"><img loading="lazy" src="/images/figures/stag-spin-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/stag-spin-p-500.webp 500w, /images/figures/stag-spin-p-800.webp 800w, /images/figures/stag-spin.webp 1125w" class="card_classes_img u-cover-absolute _3"><img loading="lazy" src="/images/figures/stag-spin-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/stag-spin-p-500.webp 500w, /images/figures/stag-spin-p-800.webp 800w, /images/figures/stag-spin.webp 1125w" class="card_classes_img u-cover-absolute _4">
                         <div data-wf--media-overlay--variant="base" data-number="20" class="u-overlay"></div>
                       </div>
                     </div>
@@ -315,23 +318,23 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                   </div>
                   <div class="card_classes_teacher">
                     <div class="card_classes_info">
-                      <div class="card_classes_teacher_name u-text-style-main">Voir les étapes</div>
-                      <div class="card_classes_level u-text-style-small u-color-faded">Débutante</div>
+                      <div class="card_classes_teacher_name u-text-style-main">{t("Voir les étapes", "See the steps")}</div>
+                      <div class="card_classes_level u-text-style-small u-color-faded">{t("Débutante", "Beginner")}</div>
                     </div>
                   </div>
                   
                 </div>
                 <div data-category="rotation" data-w-id="a913a4e1-db68-c177-cc6e-fbd64a491921" class="card_classes_wrap">
-                  <a class="ode-card-link" href="/figures/baby-angel" aria-label="Baby angel : voir les étapes"></a><div class="card_classes_group">
+                  <a class="ode-card-link" href="/figures/baby-angel" aria-label={t("Baby angel : voir les étapes", "Baby angel: see the steps")}></a><div class="card_classes_group">
                     <div class="card_classes_element">
                       <div class="card_classes_content">
-                        <div class="card_classes_btn u-text-style-small">Rotation</div>
+                        <div class="card_classes_btn u-text-style-small">{t("Rotation", "Spin")}</div>
                         <div data-number="15" data-wf--typography-heading--variant="text-large" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="74a3180a-e505-b452-032f-599c8e557249" class="u-heading w-variant-74a3180a-e505-b452-032f-599c8e557249 w-richtext u-margin-bottom-0">
                           <p>Baby angel</p>
                         </div>
-                        <p class="card_classes_desc"><span>Une rotation douce et aérienne, pour travailler la prise de mains.</span></p>
+                        <p class="card_classes_desc"><span>{t("Une rotation douce et aérienne, pour travailler la prise de mains.", "A soft, airy spin to work on your hand grip.")}</span></p>
                       </div>
-                      <div class="card_classes_visual"><img loading="lazy" src="/images/figures/baby-angel-p-800.webp" alt="Baby angel, figure de pole dance débutante" sizes="25vw" srcset="/images/figures/baby-angel-p-500.webp 500w, /images/figures/baby-angel-p-800.webp 800w, /images/figures/baby-angel.webp 1125w" class="card_classes_img u-cover-absolute _1"><img loading="lazy" src="/images/figures/baby-angel-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/baby-angel-p-500.webp 500w, /images/figures/baby-angel-p-800.webp 800w, /images/figures/baby-angel.webp 1125w" class="card_classes_img u-cover-absolute _2"><img loading="lazy" src="/images/figures/baby-angel-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/baby-angel-p-500.webp 500w, /images/figures/baby-angel-p-800.webp 800w, /images/figures/baby-angel.webp 1125w" class="card_classes_img u-cover-absolute _3"><img loading="lazy" src="/images/figures/baby-angel-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/baby-angel-p-500.webp 500w, /images/figures/baby-angel-p-800.webp 800w, /images/figures/baby-angel.webp 1125w" class="card_classes_img u-cover-absolute _4">
+                      <div class="card_classes_visual"><img loading="lazy" src="/images/figures/baby-angel-p-800.webp" alt={t("Baby angel, figure de pole dance débutante", "Baby angel, beginner pole move")} sizes="25vw" srcset="/images/figures/baby-angel-p-500.webp 500w, /images/figures/baby-angel-p-800.webp 800w, /images/figures/baby-angel.webp 1125w" class="card_classes_img u-cover-absolute _1"><img loading="lazy" src="/images/figures/baby-angel-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/baby-angel-p-500.webp 500w, /images/figures/baby-angel-p-800.webp 800w, /images/figures/baby-angel.webp 1125w" class="card_classes_img u-cover-absolute _2"><img loading="lazy" src="/images/figures/baby-angel-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/baby-angel-p-500.webp 500w, /images/figures/baby-angel-p-800.webp 800w, /images/figures/baby-angel.webp 1125w" class="card_classes_img u-cover-absolute _3"><img loading="lazy" src="/images/figures/baby-angel-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/baby-angel-p-500.webp 500w, /images/figures/baby-angel-p-800.webp 800w, /images/figures/baby-angel.webp 1125w" class="card_classes_img u-cover-absolute _4">
                         <div data-wf--media-overlay--variant="base" data-number="20" class="u-overlay"></div>
                       </div>
                     </div>
@@ -339,23 +342,23 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                   </div>
                   <div class="card_classes_teacher">
                     <div class="card_classes_info">
-                      <div class="card_classes_teacher_name u-text-style-main">Voir les étapes</div>
-                      <div class="card_classes_level u-text-style-small u-color-faded">Débutante</div>
+                      <div class="card_classes_teacher_name u-text-style-main">{t("Voir les étapes", "See the steps")}</div>
+                      <div class="card_classes_level u-text-style-small u-color-faded">{t("Débutante", "Beginner")}</div>
                     </div>
                   </div>
                   
                 </div>
                 <div data-category="assise" data-w-id="a913a4e1-db68-c177-cc6e-fbd64a491921" class="card_classes_wrap">
-                  <a class="ode-card-link" href="/figures/martini-sit" aria-label="Martini sit : voir les étapes"></a><div class="card_classes_group">
+                  <a class="ode-card-link" href="/figures/martini-sit" aria-label={t("Martini sit : voir les étapes", "Martini sit: see the steps")}></a><div class="card_classes_group">
                     <div class="card_classes_element">
                       <div class="card_classes_content">
-                        <div class="card_classes_btn u-text-style-small">Assise</div>
+                        <div class="card_classes_btn u-text-style-small">{t("Assise", "Sit")}</div>
                         <div data-number="15" data-wf--typography-heading--variant="text-large" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="74a3180a-e505-b452-032f-599c8e557249" class="u-heading w-variant-74a3180a-e505-b452-032f-599c8e557249 w-richtext u-margin-bottom-0">
                           <p>Martini sit</p>
                         </div>
-                        <p class="card_classes_desc"><span>Ta première assise : tu tiens la barre avec les jambes.</span></p>
+                        <p class="card_classes_desc"><span>{t("Ta première assise : tu tiens la barre avec les jambes.", "Your first sit: you hold the pole with your legs.")}</span></p>
                       </div>
-                      <div class="card_classes_visual"><img loading="lazy" src="/images/figures/martini-sit-p-800.webp" alt="Martini sit, figure de pole dance débutante" sizes="25vw" srcset="/images/figures/martini-sit-p-500.webp 500w, /images/figures/martini-sit-p-800.webp 800w, /images/figures/martini-sit.webp 1125w" class="card_classes_img u-cover-absolute _1"><img loading="lazy" src="/images/figures/martini-sit-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/martini-sit-p-500.webp 500w, /images/figures/martini-sit-p-800.webp 800w, /images/figures/martini-sit.webp 1125w" class="card_classes_img u-cover-absolute _2"><img loading="lazy" src="/images/figures/martini-sit-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/martini-sit-p-500.webp 500w, /images/figures/martini-sit-p-800.webp 800w, /images/figures/martini-sit.webp 1125w" class="card_classes_img u-cover-absolute _3"><img loading="lazy" src="/images/figures/martini-sit-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/martini-sit-p-500.webp 500w, /images/figures/martini-sit-p-800.webp 800w, /images/figures/martini-sit.webp 1125w" class="card_classes_img u-cover-absolute _4">
+                      <div class="card_classes_visual"><img loading="lazy" src="/images/figures/martini-sit-p-800.webp" alt={t("Martini sit, figure de pole dance débutante", "Martini sit, beginner pole move")} sizes="25vw" srcset="/images/figures/martini-sit-p-500.webp 500w, /images/figures/martini-sit-p-800.webp 800w, /images/figures/martini-sit.webp 1125w" class="card_classes_img u-cover-absolute _1"><img loading="lazy" src="/images/figures/martini-sit-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/martini-sit-p-500.webp 500w, /images/figures/martini-sit-p-800.webp 800w, /images/figures/martini-sit.webp 1125w" class="card_classes_img u-cover-absolute _2"><img loading="lazy" src="/images/figures/martini-sit-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/martini-sit-p-500.webp 500w, /images/figures/martini-sit-p-800.webp 800w, /images/figures/martini-sit.webp 1125w" class="card_classes_img u-cover-absolute _3"><img loading="lazy" src="/images/figures/martini-sit-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/martini-sit-p-500.webp 500w, /images/figures/martini-sit-p-800.webp 800w, /images/figures/martini-sit.webp 1125w" class="card_classes_img u-cover-absolute _4">
                         <div data-wf--media-overlay--variant="base" data-number="20" class="u-overlay"></div>
                       </div>
                     </div>
@@ -363,23 +366,23 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                   </div>
                   <div class="card_classes_teacher">
                     <div class="card_classes_info">
-                      <div class="card_classes_teacher_name u-text-style-main">Voir les étapes</div>
-                      <div class="card_classes_level u-text-style-small u-color-faded">Débutante</div>
+                      <div class="card_classes_teacher_name u-text-style-main">{t("Voir les étapes", "See the steps")}</div>
+                      <div class="card_classes_level u-text-style-small u-color-faded">{t("Débutante", "Beginner")}</div>
                     </div>
                   </div>
                   
                 </div>
                 <div data-category="assise" data-w-id="a913a4e1-db68-c177-cc6e-fbd64a491921" class="card_classes_wrap">
-                  <a class="ode-card-link" href="/figures/mermaid-sit" aria-label="Mermaid sit : voir les étapes"></a><div class="card_classes_group">
+                  <a class="ode-card-link" href="/figures/mermaid-sit" aria-label={t("Mermaid sit : voir les étapes", "Mermaid sit: see the steps")}></a><div class="card_classes_group">
                     <div class="card_classes_element">
                       <div class="card_classes_content">
-                        <div class="card_classes_btn u-text-style-small">Assise</div>
+                        <div class="card_classes_btn u-text-style-small">{t("Assise", "Sit")}</div>
                         <div data-number="15" data-wf--typography-heading--variant="text-large" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="74a3180a-e505-b452-032f-599c8e557249" class="u-heading w-variant-74a3180a-e505-b452-032f-599c8e557249 w-richtext u-margin-bottom-0">
                           <p>Mermaid sit</p>
                         </div>
-                        <p class="card_classes_desc"><span>Jambes serrées et repliées d’un côté, comme une sirène.</span></p>
+                        <p class="card_classes_desc"><span>{t("Jambes serrées et repliées d’un côté, comme une sirène.", "Legs together and folded to one side, like a mermaid.")}</span></p>
                       </div>
-                      <div class="card_classes_visual"><img loading="lazy" src="/images/figures/mermaid-sit-p-800.webp" alt="Mermaid sit, figure de pole dance débutante" sizes="25vw" srcset="/images/figures/mermaid-sit-p-500.webp 500w, /images/figures/mermaid-sit-p-800.webp 800w, /images/figures/mermaid-sit.webp 1125w" class="card_classes_img u-cover-absolute _1"><img loading="lazy" src="/images/figures/mermaid-sit-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/mermaid-sit-p-500.webp 500w, /images/figures/mermaid-sit-p-800.webp 800w, /images/figures/mermaid-sit.webp 1125w" class="card_classes_img u-cover-absolute _2"><img loading="lazy" src="/images/figures/mermaid-sit-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/mermaid-sit-p-500.webp 500w, /images/figures/mermaid-sit-p-800.webp 800w, /images/figures/mermaid-sit.webp 1125w" class="card_classes_img u-cover-absolute _3"><img loading="lazy" src="/images/figures/mermaid-sit-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/mermaid-sit-p-500.webp 500w, /images/figures/mermaid-sit-p-800.webp 800w, /images/figures/mermaid-sit.webp 1125w" class="card_classes_img u-cover-absolute _4">
+                      <div class="card_classes_visual"><img loading="lazy" src="/images/figures/mermaid-sit-p-800.webp" alt={t("Mermaid sit, figure de pole dance débutante", "Mermaid sit, beginner pole move")} sizes="25vw" srcset="/images/figures/mermaid-sit-p-500.webp 500w, /images/figures/mermaid-sit-p-800.webp 800w, /images/figures/mermaid-sit.webp 1125w" class="card_classes_img u-cover-absolute _1"><img loading="lazy" src="/images/figures/mermaid-sit-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/mermaid-sit-p-500.webp 500w, /images/figures/mermaid-sit-p-800.webp 800w, /images/figures/mermaid-sit.webp 1125w" class="card_classes_img u-cover-absolute _2"><img loading="lazy" src="/images/figures/mermaid-sit-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/mermaid-sit-p-500.webp 500w, /images/figures/mermaid-sit-p-800.webp 800w, /images/figures/mermaid-sit.webp 1125w" class="card_classes_img u-cover-absolute _3"><img loading="lazy" src="/images/figures/mermaid-sit-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/mermaid-sit-p-500.webp 500w, /images/figures/mermaid-sit-p-800.webp 800w, /images/figures/mermaid-sit.webp 1125w" class="card_classes_img u-cover-absolute _4">
                         <div data-wf--media-overlay--variant="base" data-number="20" class="u-overlay"></div>
                       </div>
                     </div>
@@ -387,23 +390,23 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                   </div>
                   <div class="card_classes_teacher">
                     <div class="card_classes_info">
-                      <div class="card_classes_teacher_name u-text-style-main">Voir les étapes</div>
-                      <div class="card_classes_level u-text-style-small u-color-faded">Débutante</div>
+                      <div class="card_classes_teacher_name u-text-style-main">{t("Voir les étapes", "See the steps")}</div>
+                      <div class="card_classes_level u-text-style-small u-color-faded">{t("Débutante", "Beginner")}</div>
                     </div>
                   </div>
                   
                 </div>
                 <div data-category="tenue" data-w-id="a913a4e1-db68-c177-cc6e-fbd64a491921" class="card_classes_wrap">
-                  <a class="ode-card-link" href="/figures/figurehead" aria-label="Figurehead : voir les étapes"></a><div class="card_classes_group">
+                  <a class="ode-card-link" href="/figures/figurehead" aria-label={t("Figurehead : voir les étapes", "Figurehead: see the steps")}></a><div class="card_classes_group">
                     <div class="card_classes_element">
                       <div class="card_classes_content">
-                        <div class="card_classes_btn u-text-style-small">Figure tenue</div>
+                        <div class="card_classes_btn u-text-style-small">{t("Figure tenue", "Hold")}</div>
                         <div data-number="15" data-wf--typography-heading--variant="text-large" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="74a3180a-e505-b452-032f-599c8e557249" class="u-heading w-variant-74a3180a-e505-b452-032f-599c8e557249 w-richtext u-margin-bottom-0">
                           <p>Figurehead</p>
                         </div>
-                        <p class="card_classes_desc"><span>Une pose élégante contre la barre, un bras tendu.</span></p>
+                        <p class="card_classes_desc"><span>{t("Une pose élégante contre la barre, un bras tendu.", "An elegant pose against the pole, one arm stretched out.")}</span></p>
                       </div>
-                      <div class="card_classes_visual"><img loading="lazy" src="/images/figures/figurehead-p-800.webp" alt="Figurehead, figure de pole dance débutante" sizes="25vw" srcset="/images/figures/figurehead-p-500.webp 500w, /images/figures/figurehead-p-800.webp 800w, /images/figures/figurehead.webp 1125w" class="card_classes_img u-cover-absolute _1"><img loading="lazy" src="/images/figures/figurehead-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/figurehead-p-500.webp 500w, /images/figures/figurehead-p-800.webp 800w, /images/figures/figurehead.webp 1125w" class="card_classes_img u-cover-absolute _2"><img loading="lazy" src="/images/figures/figurehead-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/figurehead-p-500.webp 500w, /images/figures/figurehead-p-800.webp 800w, /images/figures/figurehead.webp 1125w" class="card_classes_img u-cover-absolute _3"><img loading="lazy" src="/images/figures/figurehead-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/figurehead-p-500.webp 500w, /images/figures/figurehead-p-800.webp 800w, /images/figures/figurehead.webp 1125w" class="card_classes_img u-cover-absolute _4">
+                      <div class="card_classes_visual"><img loading="lazy" src="/images/figures/figurehead-p-800.webp" alt={t("Figurehead, figure de pole dance débutante", "Figurehead, beginner pole move")} sizes="25vw" srcset="/images/figures/figurehead-p-500.webp 500w, /images/figures/figurehead-p-800.webp 800w, /images/figures/figurehead.webp 1125w" class="card_classes_img u-cover-absolute _1"><img loading="lazy" src="/images/figures/figurehead-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/figurehead-p-500.webp 500w, /images/figures/figurehead-p-800.webp 800w, /images/figures/figurehead.webp 1125w" class="card_classes_img u-cover-absolute _2"><img loading="lazy" src="/images/figures/figurehead-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/figurehead-p-500.webp 500w, /images/figures/figurehead-p-800.webp 800w, /images/figures/figurehead.webp 1125w" class="card_classes_img u-cover-absolute _3"><img loading="lazy" src="/images/figures/figurehead-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/figurehead-p-500.webp 500w, /images/figures/figurehead-p-800.webp 800w, /images/figures/figurehead.webp 1125w" class="card_classes_img u-cover-absolute _4">
                         <div data-wf--media-overlay--variant="base" data-number="20" class="u-overlay"></div>
                       </div>
                     </div>
@@ -411,23 +414,23 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                   </div>
                   <div class="card_classes_teacher">
                     <div class="card_classes_info">
-                      <div class="card_classes_teacher_name u-text-style-main">Voir les étapes</div>
-                      <div class="card_classes_level u-text-style-small u-color-faded">Débutante</div>
+                      <div class="card_classes_teacher_name u-text-style-main">{t("Voir les étapes", "See the steps")}</div>
+                      <div class="card_classes_level u-text-style-small u-color-faded">{t("Débutante", "Beginner")}</div>
                     </div>
                   </div>
                   
                 </div>
                 <div data-category="tenue" data-w-id="a913a4e1-db68-c177-cc6e-fbd64a491921" class="card_classes_wrap">
-                  <a class="ode-card-link" href="/figures/stargazer" aria-label="Stargazer : voir les étapes"></a><div class="card_classes_group">
+                  <a class="ode-card-link" href="/figures/stargazer" aria-label={t("Stargazer : voir les étapes", "Stargazer: see the steps")}></a><div class="card_classes_group">
                     <div class="card_classes_element">
                       <div class="card_classes_content">
-                        <div class="card_classes_btn u-text-style-small">Figure tenue</div>
+                        <div class="card_classes_btn u-text-style-small">{t("Figure tenue", "Hold")}</div>
                         <div data-number="15" data-wf--typography-heading--variant="text-large" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="74a3180a-e505-b452-032f-599c8e557249" class="u-heading w-variant-74a3180a-e505-b452-032f-599c8e557249 w-richtext u-margin-bottom-0">
                           <p>Stargazer</p>
                         </div>
-                        <p class="card_classes_desc"><span>Penchée en arrière, accrochée par la jambe, le regard vers le ciel.</span></p>
+                        <p class="card_classes_desc"><span>{t("Penchée en arrière, accrochée par la jambe, le regard vers le ciel.", "Leaning back, hooked by the leg, gazing at the sky.")}</span></p>
                       </div>
-                      <div class="card_classes_visual"><img loading="lazy" src="/images/figures/stargazer-p-800.webp" alt="Stargazer, figure de pole dance débutante" sizes="25vw" srcset="/images/figures/stargazer-p-500.webp 500w, /images/figures/stargazer-p-800.webp 800w, /images/figures/stargazer.webp 1125w" class="card_classes_img u-cover-absolute _1"><img loading="lazy" src="/images/figures/stargazer-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/stargazer-p-500.webp 500w, /images/figures/stargazer-p-800.webp 800w, /images/figures/stargazer.webp 1125w" class="card_classes_img u-cover-absolute _2"><img loading="lazy" src="/images/figures/stargazer-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/stargazer-p-500.webp 500w, /images/figures/stargazer-p-800.webp 800w, /images/figures/stargazer.webp 1125w" class="card_classes_img u-cover-absolute _3"><img loading="lazy" src="/images/figures/stargazer-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/stargazer-p-500.webp 500w, /images/figures/stargazer-p-800.webp 800w, /images/figures/stargazer.webp 1125w" class="card_classes_img u-cover-absolute _4">
+                      <div class="card_classes_visual"><img loading="lazy" src="/images/figures/stargazer-p-800.webp" alt={t("Stargazer, figure de pole dance débutante", "Stargazer, beginner pole move")} sizes="25vw" srcset="/images/figures/stargazer-p-500.webp 500w, /images/figures/stargazer-p-800.webp 800w, /images/figures/stargazer.webp 1125w" class="card_classes_img u-cover-absolute _1"><img loading="lazy" src="/images/figures/stargazer-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/stargazer-p-500.webp 500w, /images/figures/stargazer-p-800.webp 800w, /images/figures/stargazer.webp 1125w" class="card_classes_img u-cover-absolute _2"><img loading="lazy" src="/images/figures/stargazer-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/stargazer-p-500.webp 500w, /images/figures/stargazer-p-800.webp 800w, /images/figures/stargazer.webp 1125w" class="card_classes_img u-cover-absolute _3"><img loading="lazy" src="/images/figures/stargazer-p-800.webp" alt="" sizes="25vw" srcset="/images/figures/stargazer-p-500.webp 500w, /images/figures/stargazer-p-800.webp 800w, /images/figures/stargazer.webp 1125w" class="card_classes_img u-cover-absolute _4">
                         <div data-wf--media-overlay--variant="base" data-number="20" class="u-overlay"></div>
                       </div>
                     </div>
@@ -435,8 +438,8 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                   </div>
                   <div class="card_classes_teacher">
                     <div class="card_classes_info">
-                      <div class="card_classes_teacher_name u-text-style-main">Voir les étapes</div>
-                      <div class="card_classes_level u-text-style-small u-color-faded">Débutante</div>
+                      <div class="card_classes_teacher_name u-text-style-main">{t("Voir les étapes", "See the steps")}</div>
+                      <div class="card_classes_level u-text-style-small u-color-faded">{t("Débutante", "Beginner")}</div>
                     </div>
                   </div>
                   
@@ -447,14 +450,14 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                     <div class="card_classes_element">
                       <div class="soon_inner">
                         <img class="soon_icon" src="/images/ode-icon-sparkle-s.webp" alt="" aria-hidden="true" loading="lazy" width="180" height="195">
-                        <p class="soon_tag u-text-style-small">Bientôt</p>
-                        <p class="soon_title">D’autres cours arrivent</p>
-                        <p class="soon_text">De nouveaux cours rejoignent le planning avant l’ouverture. Les fondatrices les découvrent en premier.</p>
+                        <p class="soon_tag u-text-style-small">{t("Bientôt", "Coming soon")}</p>
+                        <p class="soon_title">{t("D’autres cours arrivent", "More classes are coming")}</p>
+                        <p class="soon_text">{t("De nouveaux cours rejoignent le planning avant l’ouverture. Les fondatrices les découvrent en premier.", "New classes join the schedule before opening. Founders see them first.")}</p>
                       </div>
                     </div>
                   </div>
                   <div class="card_classes_teacher">
-                    <button type="button" class="soon_btn" data-modal-trigger="waitlist">Sois prévenue en premier<img src="/images/ode-heart-s.webp" alt="" aria-hidden="true" loading="lazy" width="200" height="130"></button>
+                    <button type="button" class="soon_btn" data-modal-trigger="waitlist">{t("Sois prévenue en premier", "Be the first to know")}<img src="/images/ode-heart-s.webp" alt="" aria-hidden="true" loading="lazy" width="200" height="130"></button>
                   </div>
                 </div>
               </div>
@@ -477,7 +480,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                     </div>
                   </div>
                 </div>
-                <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label="Précédent" data-slider="previous" class="clickable_btn"></button></div>
+                <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label={t("Précédent", "Previous")} data-slider="previous" class="clickable_btn"></button></div>
               </div>
               <div data-wf--button-arrow--variant="secondary-medium" data-trigger="hover focus" data-button="" class="button_arrow_wrap">
                 <div class="button_arrow_element w-variant-bb0688d1-65b6-14b6-81e5-21e2cd39bbda">
@@ -490,7 +493,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                     </div>
                   </div>
                 </div>
-                <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label="Suivant" data-slider="next" class="clickable_btn"></button></div>
+                <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label={t("Suivant", "Next")} data-slider="next" class="clickable_btn"></button></div>
               </div>
             </div>
           </div>
@@ -589,18 +592,18 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
           <div class="u-layout">
             <div class="u-layout-column-1 w-variant-d69d5003-e9bc-b347-4e02-eb46976beb1c  ">
               <div data-number="20" data-wf--typography-heading--variant="display" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="41c609dc-9c80-9eef-75df-03bf0eea00b4" class="u-heading w-variant-41c609dc-9c80-9eef-75df-03bf0eea00b4 w-richtext">
-                <h2 class="ode-h2">Prête à évoluer?<span class="u-sr-only"> Formules et tarifs du studio</span></h2>
+                <h2 class="ode-h2">{t("Prête à évoluer?", "Ready to grow?")}<span class="u-sr-only">{t(" Formules et tarifs du studio", " Studio plans and prices")}</span></h2>
               </div>
               <div data-number="60" data-wf--typography-paragraph--variant="inherit" class="u-text u-rich-text w-richtext">
-                <p>Les formules prévues à l’ouverture. Les 50 fondatrices choisiront en premier, avec -15&nbsp;% sur leur première année.</p>
+                <p>{t("Les formules prévues à l’ouverture. Les 50 fondatrices choisiront en premier, avec -15 % sur leur première année.", "The plans we’ll offer at opening. The 50 founders choose first, with 15% off their first year.")}</p>
               </div>
             </div>
             <div class="u-layout-column-2 w-variant-d69d5003-e9bc-b347-4e02-eb46976beb1c  ">
               <div class="compare_toggle_wrapper">
-                <div class="compare_toggle_pill ode-toggle" role="radiogroup" aria-label="Durée de la formule" data-active="2">
-                  <button type="button" role="radio" aria-checked="false" class="compare_toggle_option" data-key="Monthly">Mensuel</button>
-                  <button type="button" role="radio" aria-checked="false" class="compare_toggle_option" data-key="6-Monthly">6 mois</button>
-                  <button type="button" role="radio" aria-checked="true" class="compare_toggle_option is-active" data-key="Yearly">Annuel</button>
+                <div class="compare_toggle_pill ode-toggle" role="radiogroup" aria-label={t("Durée de la formule", "Plan length")} data-active="2">
+                  <button type="button" role="radio" aria-checked="false" class="compare_toggle_option" data-key="Monthly">{t("Mensuel", "Monthly")}</button>
+                  <button type="button" role="radio" aria-checked="false" class="compare_toggle_option" data-key="6-Monthly">{t("6 mois", "6 months")}</button>
+                  <button type="button" role="radio" aria-checked="true" class="compare_toggle_option is-active" data-key="Yearly">{t("Annuel", "Yearly")}</button>
                   <span class="ode-toggle-thumb" aria-hidden="true"></span>
                 </div>
               </div>
@@ -646,13 +649,13 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                           <div class="card_primary_visual"></div>
                           <div class="card_primary_header">
                             <h3 class="card_primary_plan u-text-style-main u-color-faded">Essentiel</h3>
-                            <p class="card_primary_title u-text-style-h4 is-monthly">115 €<span class="card_primary_per">/ mois</span></p>
-                            <p class="card_primary_title u-text-style-h4 is-6monthly">109 €<span class="card_primary_per">/ mois</span></p>
-                            <p class="card_primary_title u-text-style-h4 is-yearly">99 €<span class="card_primary_per">/ mois</span></p>
-                            <p class="ode-founder">Tarif fondatrice&nbsp;: <b class="ode-fp is-monthly">98&nbsp;€</b><b class="ode-fp is-6monthly">93&nbsp;€</b><b class="ode-fp is-yearly">84&nbsp;€</b><span class="ode-fp-per"> / mois</span> <span class="ode-fp-off">(-15&nbsp;%)</span></p>
-                            <p class="ode-hourly"><span class="ode-fp is-monthly">≈&nbsp;14,40&nbsp;€/h</span><span class="ode-fp is-6monthly">≈&nbsp;13,60&nbsp;€/h</span><span class="ode-fp is-yearly">≈&nbsp;12,40&nbsp;€/h</span><br /><span class="ode-hourly-f">Fondatrice&nbsp;: <span class="ode-fp is-monthly">≈&nbsp;12,30&nbsp;€/h</span><span class="ode-fp is-6monthly">≈&nbsp;11,60&nbsp;€/h</span><span class="ode-fp is-yearly">≈&nbsp;10,50&nbsp;€/h</span></span></p>
+                            <p class="card_primary_title u-text-style-h4 is-monthly">{t("115 €", "€115")}<span class="card_primary_per">{t("/ mois", "/ month")}</span></p>
+                            <p class="card_primary_title u-text-style-h4 is-6monthly">{t("109 €", "€109")}<span class="card_primary_per">{t("/ mois", "/ month")}</span></p>
+                            <p class="card_primary_title u-text-style-h4 is-yearly">{t("99 €", "€99")}<span class="card_primary_per">{t("/ mois", "/ month")}</span></p>
+                            <p class="ode-founder">{t("Tarif fondatrice : ", "Founder price: ")}<b class="ode-fp is-monthly">{t("98 €", "€98")}</b><b class="ode-fp is-6monthly">{t("93 €", "€93")}</b><b class="ode-fp is-yearly">{t("84 €", "€84")}</b><span class="ode-fp-per">{t(" / mois", " / month")}</span> <span class="ode-fp-off">{t("(-15 %)", "(15% off)")}</span></p>
+                            <p class="ode-hourly"><span class="ode-fp is-monthly">{t("≈ 14,40 €/h", "≈ €14.40/h")}</span><span class="ode-fp is-6monthly">{t("≈ 13,60 €/h", "≈ €13.60/h")}</span><span class="ode-fp is-yearly">{t("≈ 12,40 €/h", "≈ €12.40/h")}</span><br /><span class="ode-hourly-f">{t("Fondatrice : ", "Founder: ")}<span class="ode-fp is-monthly">{t("≈ 12,30 €/h", "≈ €12.30/h")}</span><span class="ode-fp is-6monthly">{t("≈ 11,60 €/h", "≈ €11.60/h")}</span><span class="ode-fp is-yearly">{t("≈ 10,50 €/h", "≈ €10.50/h")}</span></span></p>
                             <div class="card_primary_text w-richtext">
-                              <p>Ce qui est inclus :</p>
+                              <p>{t("Ce qui est inclus :", "What’s included:")}</p>
                             </div>
                             <ul role="list" class="card_primary_list">
                               <li>
@@ -660,7 +663,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                                   <div class="u-eyebrow-layout">
                                     <div class="u-eyebrow-marker"></div>
                                     <div class="u-eyebrow-text w-richtext">
-                                      <p>Accès au studio en libre pratique</p>
+                                      <p>{t("Accès au studio en libre pratique", "Open studio access for free practice")}</p>
                                     </div>
                                   </div>
                                 </div>
@@ -670,7 +673,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                                   <div class="u-eyebrow-layout">
                                     <div class="u-eyebrow-marker"></div>
                                     <div class="u-eyebrow-text w-richtext">
-                                      <p>4 cours de pole dance (1h30) par mois</p>
+                                      <p>{t("4 cours de pole dance (1h30) par mois", "4 pole dance classes (1h30) per month")}</p>
                                     </div>
                                   </div>
                                 </div>
@@ -680,7 +683,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                                   <div class="u-eyebrow-layout">
                                     <div class="u-eyebrow-marker"></div>
                                     <div class="u-eyebrow-text w-richtext">
-                                      <p>2 cours complémentaires (1h) par mois</p>
+                                      <p>{t("2 cours complémentaires (1h) par mois", "2 complementary classes (1h) per month")}</p>
                                     </div>
                                   </div>
                                 </div>
@@ -690,12 +693,12 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                           </div>
                           <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
                             <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
-                              <div aria-hidden="true" class="button_main_text u-text-style-main">Réserve ta place</div>
+                              <div aria-hidden="true" class="button_main_text u-text-style-main">{t("Réserve ta place", "Save your spot")}</div>
                             </div>
                           </div>
                         </div>
                       </div>
-                      <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label="Réserve ta place (formule Essentiel)" data-modal-trigger="waitlist" data-plan="Essentiel" class="clickable_btn"></button></div>
+                      <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label={t("Réserve ta place (formule Essentiel)", "Save your spot (Essentiel plan)")} data-modal-trigger="waitlist" data-plan="Essentiel" class="clickable_btn"></button></div>
                     </div>
                   </div>
                   <div data-wf--card-primary--card-type="default" class="card_primary_wrap">
@@ -705,13 +708,13 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                           <div class="card_primary_visual"></div>
                           <div class="card_primary_header">
                             <h3 class="card_primary_plan u-text-style-main u-color-faded">Signature</h3>
-                            <p class="card_primary_title u-text-style-h4 is-monthly">149 €<span class="card_primary_per">/ mois</span></p>
-                            <p class="card_primary_title u-text-style-h4 is-6monthly">145 €<span class="card_primary_per">/ mois</span></p>
-                            <p class="card_primary_title u-text-style-h4 is-yearly">135 €<span class="card_primary_per">/ mois</span></p>
-                            <p class="ode-founder">Tarif fondatrice&nbsp;: <b class="ode-fp is-monthly">127&nbsp;€</b><b class="ode-fp is-6monthly">123&nbsp;€</b><b class="ode-fp is-yearly">115&nbsp;€</b><span class="ode-fp-per"> / mois</span> <span class="ode-fp-off">(-15&nbsp;%)</span></p>
-                            <p class="ode-hourly"><span class="ode-fp is-monthly">≈&nbsp;9,30&nbsp;€/h</span><span class="ode-fp is-6monthly">≈&nbsp;9,10&nbsp;€/h</span><span class="ode-fp is-yearly">≈&nbsp;8,40&nbsp;€/h</span><br /><span class="ode-hourly-f">Fondatrice&nbsp;: <span class="ode-fp is-monthly">≈&nbsp;7,90&nbsp;€/h</span><span class="ode-fp is-6monthly">≈&nbsp;7,70&nbsp;€/h</span><span class="ode-fp is-yearly">≈&nbsp;7,20&nbsp;€/h</span></span></p>
+                            <p class="card_primary_title u-text-style-h4 is-monthly">{t("149 €", "€149")}<span class="card_primary_per">{t("/ mois", "/ month")}</span></p>
+                            <p class="card_primary_title u-text-style-h4 is-6monthly">{t("145 €", "€145")}<span class="card_primary_per">{t("/ mois", "/ month")}</span></p>
+                            <p class="card_primary_title u-text-style-h4 is-yearly">{t("135 €", "€135")}<span class="card_primary_per">{t("/ mois", "/ month")}</span></p>
+                            <p class="ode-founder">{t("Tarif fondatrice : ", "Founder price: ")}<b class="ode-fp is-monthly">{t("127 €", "€127")}</b><b class="ode-fp is-6monthly">{t("123 €", "€123")}</b><b class="ode-fp is-yearly">{t("115 €", "€115")}</b><span class="ode-fp-per">{t(" / mois", " / month")}</span> <span class="ode-fp-off">{t("(-15 %)", "(15% off)")}</span></p>
+                            <p class="ode-hourly"><span class="ode-fp is-monthly">{t("≈ 9,30 €/h", "≈ €9.30/h")}</span><span class="ode-fp is-6monthly">{t("≈ 9,10 €/h", "≈ €9.10/h")}</span><span class="ode-fp is-yearly">{t("≈ 8,40 €/h", "≈ €8.40/h")}</span><br /><span class="ode-hourly-f">{t("Fondatrice : ", "Founder: ")}<span class="ode-fp is-monthly">{t("≈ 7,90 €/h", "≈ €7.90/h")}</span><span class="ode-fp is-6monthly">{t("≈ 7,70 €/h", "≈ €7.70/h")}</span><span class="ode-fp is-yearly">{t("≈ 7,20 €/h", "≈ €7.20/h")}</span></span></p>
                             <div class="card_primary_text w-richtext">
-                              <p>Ce qui est inclus :</p>
+                              <p>{t("Ce qui est inclus :", "What’s included:")}</p>
                             </div>
                             <ul role="list" class="card_primary_list">
                               <li>
@@ -719,7 +722,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                                   <div class="u-eyebrow-layout">
                                     <div class="u-eyebrow-marker"></div>
                                     <div class="u-eyebrow-text w-richtext">
-                                      <p>Accès au studio en libre pratique</p>
+                                      <p>{t("Accès au studio en libre pratique", "Open studio access for free practice")}</p>
                                     </div>
                                   </div>
                                 </div>
@@ -729,7 +732,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                                   <div class="u-eyebrow-layout">
                                     <div class="u-eyebrow-marker"></div>
                                     <div class="u-eyebrow-text w-richtext">
-                                      <p>8 cours de pole dance (1h30) par mois</p>
+                                      <p>{t("8 cours de pole dance (1h30) par mois", "8 pole dance classes (1h30) per month")}</p>
                                     </div>
                                   </div>
                                 </div>
@@ -739,7 +742,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                                   <div class="u-eyebrow-layout">
                                     <div class="u-eyebrow-marker"></div>
                                     <div class="u-eyebrow-text w-richtext">
-                                      <p>4 cours complémentaires (1h) par mois</p>
+                                      <p>{t("4 cours complémentaires (1h) par mois", "4 complementary classes (1h) per month")}</p>
                                     </div>
                                   </div>
                                 </div>
@@ -749,7 +752,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                                   <div class="u-eyebrow-layout">
                                     <div class="u-eyebrow-marker"></div>
                                     <div class="u-eyebrow-text w-richtext">
-                                      <p>15% de réduction sur les workshops</p>
+                                      <p>{t("15% de réduction sur les workshops", "15% off workshops")}</p>
                                     </div>
                                   </div>
                                 </div>
@@ -758,12 +761,12 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                           </div>
                           <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
                             <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
-                              <div aria-hidden="true" class="button_main_text u-text-style-main">Réserve ta place</div>
+                              <div aria-hidden="true" class="button_main_text u-text-style-main">{t("Réserve ta place", "Save your spot")}</div>
                             </div>
                           </div>
                         </div>
                       </div>
-                      <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label="Réserve ta place (formule Signature)" data-modal-trigger="waitlist" data-plan="Signature" class="clickable_btn"></button></div>
+                      <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label={t("Réserve ta place (formule Signature)", "Save your spot (Signature plan)")} data-modal-trigger="waitlist" data-plan="Signature" class="clickable_btn"></button></div>
                     </div>
                   </div>
                   <div data-wf--card-primary--card-type="default" class="card_primary_wrap">
@@ -773,13 +776,13 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                           <div class="card_primary_visual"></div>
                           <div class="card_primary_header">
                             <h3 class="card_primary_plan u-text-style-main u-color-faded">Excellence</h3>
-                            <p class="card_primary_title u-text-style-h4 is-monthly">225 €<span class="card_primary_per">/ mois</span></p>
-                            <p class="card_primary_title u-text-style-h4 is-6monthly">215 €<span class="card_primary_per">/ mois</span></p>
-                            <p class="card_primary_title u-text-style-h4 is-yearly">199 €<span class="card_primary_per">/ mois</span></p>
-                            <p class="ode-founder">Tarif fondatrice&nbsp;: <b class="ode-fp is-monthly">191&nbsp;€</b><b class="ode-fp is-6monthly">183&nbsp;€</b><b class="ode-fp is-yearly">169&nbsp;€</b><span class="ode-fp-per"> / mois</span> <span class="ode-fp-off">(-15&nbsp;%)</span></p>
-                            <p class="ode-hourly">Cours illimités</p>
+                            <p class="card_primary_title u-text-style-h4 is-monthly">{t("225 €", "€225")}<span class="card_primary_per">{t("/ mois", "/ month")}</span></p>
+                            <p class="card_primary_title u-text-style-h4 is-6monthly">{t("215 €", "€215")}<span class="card_primary_per">{t("/ mois", "/ month")}</span></p>
+                            <p class="card_primary_title u-text-style-h4 is-yearly">{t("199 €", "€199")}<span class="card_primary_per">{t("/ mois", "/ month")}</span></p>
+                            <p class="ode-founder">{t("Tarif fondatrice : ", "Founder price: ")}<b class="ode-fp is-monthly">{t("191 €", "€191")}</b><b class="ode-fp is-6monthly">{t("183 €", "€183")}</b><b class="ode-fp is-yearly">{t("169 €", "€169")}</b><span class="ode-fp-per">{t(" / mois", " / month")}</span> <span class="ode-fp-off">{t("(-15 %)", "(15% off)")}</span></p>
+                            <p class="ode-hourly">{t("Cours illimités", "Unlimited classes")}</p>
                             <div class="card_primary_text w-richtext">
-                              <p>Ce qui est inclus :</p>
+                              <p>{t("Ce qui est inclus :", "What’s included:")}</p>
                             </div>
                             <ul role="list" class="card_primary_list">
                               <li>
@@ -787,7 +790,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                                   <div class="u-eyebrow-layout">
                                     <div class="u-eyebrow-marker"></div>
                                     <div class="u-eyebrow-text w-richtext">
-                                      <p>Accès au studio en libre pratique</p>
+                                      <p>{t("Accès au studio en libre pratique", "Open studio access for free practice")}</p>
                                     </div>
                                   </div>
                                 </div>
@@ -797,7 +800,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                                   <div class="u-eyebrow-layout">
                                     <div class="u-eyebrow-marker"></div>
                                     <div class="u-eyebrow-text w-richtext">
-                                      <p>Tous les cours illimités</p>
+                                      <p>{t("Tous les cours illimités", "Unlimited classes")}</p>
                                     </div>
                                   </div>
                                 </div>
@@ -807,7 +810,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                                   <div class="u-eyebrow-layout">
                                     <div class="u-eyebrow-marker"></div>
                                     <div class="u-eyebrow-text w-richtext">
-                                      <p>Coaching personnalisé</p>
+                                      <p>{t("Coaching personnalisé", "Personal coaching")}</p>
                                     </div>
                                   </div>
                                 </div>
@@ -817,7 +820,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                                   <div class="u-eyebrow-layout">
                                     <div class="u-eyebrow-marker"></div>
                                     <div class="u-eyebrow-text w-richtext">
-                                      <p>Accès gratuit aux workshops Excellence</p>
+                                      <p>{t("Accès gratuit aux workshops Excellence", "Free access to Excellence workshops")}</p>
                                     </div>
                                   </div>
                                 </div>
@@ -826,17 +829,17 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                           </div>
                           <div data-wf--button-main--variant="secondary" data-trigger="hover focus" class="button_main_wrap">
                             <div data-button="" class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
-                              <div aria-hidden="true" class="button_main_text u-text-style-main">Réserve ta place</div>
+                              <div aria-hidden="true" class="button_main_text u-text-style-main">{t("Réserve ta place", "Save your spot")}</div>
                             </div>
                           </div>
                         </div>
                       </div>
-                      <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label="Réserve ta place (formule Excellence)" data-modal-trigger="waitlist" data-plan="Excellence" class="clickable_btn"></button></div>
+                      <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute"><button type="button" aria-label={t("Réserve ta place (formule Excellence)", "Save your spot (Excellence plan)")} data-modal-trigger="waitlist" data-plan="Excellence" class="clickable_btn"></button></div>
                     </div>
                   </div>
                 </div>
               </div>
-              <p class="ode-formules-note">Prix à l’heure de cours, hors libre pratique. Tarifs indicatifs. Aucun paiement aujourd’hui&nbsp;: les fondatrices choisiront leur formule en priorité, avant l’ouverture au public.</p>
+              <p class="ode-formules-note">{t("Prix à l’heure de cours, hors libre pratique. Tarifs indicatifs. Aucun paiement aujourd’hui : les fondatrices choisiront leur formule en priorité, avant l’ouverture au public.", "Price per class hour, free practice not included. Prices are indicative. No payment today: founders choose their plan first, before the public opening.")}</p>
             </div>
           </div>
         </div>
@@ -848,10 +851,10 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
           <div class="u-layout">
             <div class="u-layout-column-1 w-variant-d69d5003-e9bc-b347-4e02-eb46976beb1c  ">
               <div data-number="20" data-wf--typography-heading--variant="display" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="41c609dc-9c80-9eef-75df-03bf0eea00b4" class="u-heading w-variant-41c609dc-9c80-9eef-75df-03bf0eea00b4 w-richtext">
-                <h2 class="ode-h2"><span class="ode-th">Questions<span class="u-sr-only"> de débutantes sur la pole dance</span><img loading="lazy" class="ode-title-heart ode-icon-question" src="/images/ode-icon-question-s.webp" alt="" aria-hidden="true" /></span></h2>
+                <h2 class="ode-h2"><span class="ode-th">Questions<span class="u-sr-only">{t(" de débutantes sur la pole dance", " from pole dance beginners")}</span><img loading="lazy" class="ode-title-heart ode-icon-question" src="/images/ode-icon-question-s.webp" alt="" aria-hidden="true" /></span></h2>
               </div>
               <div data-number="45" data-wf--typography-paragraph--variant="inherit" class="u-text u-rich-text w-richtext">
-                <p>Les questions que l’on se pose toutes avant de commencer la pole dance. Une autre question&nbsp;? Écris-nous.</p>
+                <p>{t("Les questions que l’on se pose toutes avant de commencer la pole dance. Une autre question ? Écris-nous.", "The questions we all ask before starting pole dance. Another question? Write to us.")}</p>
               </div>
             </div>
             <div class="u-layout-column-2 w-variant-d69d5003-e9bc-b347-4e02-eb46976beb1c  ">
@@ -869,7 +872,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                 <div data-slot="" role="list" class="accordion_list">
                   <div role="listitem" data-state=" " class="accordion_item">
                     <div class="accordion_component">
-                      <h3 class="accordion_toggle_heading"><button aria-expanded="false" class="accordion_toggle_button"><span class="accordion_toggle_text u-text-style-h5">Je n’ai aucune force dans les bras, est-ce que je peux commencer ?</span><span class="accordion_toggle_icon">
+                      <h3 class="accordion_toggle_heading"><button aria-expanded="false" class="accordion_toggle_button"><span class="accordion_toggle_text u-text-style-h5">{t("Je n’ai aucune force dans les bras, est-ce que je peux commencer ?", "I have no arm strength at all, can I start?")}</span><span class="accordion_toggle_icon">
                             <div data-wf--icon-arrow--direction="bottom" class="u-svg w-variant-caa8b8e9-e8ec-6eb3-4526-30f19f7326f5">
                               <div aria-hidden="true" data-wf--icon--variant="full" class="u-icon w-embed"><svg width="66" height="70" viewbox="0 0 66 70" fill="none" xmlns="http://www.w3.org/2000/svg">
                                   <path d="M17 2L50 34.9999L17 68" stroke="white" stroke-width="2"></path>
@@ -879,7 +882,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                       <div class="accordion_content_wrap">
                         <div class="accordion_content_padding">
                           <div class="accordion_content_text u-rich-text w-richtext">
-                            <p>Oui. Les premières figures utilisent surtout l’élan et les jambes. La force des bras, des épaules et du dos se construit cours après cours, c’est justement le but.</p>
+                            <p>{t("Oui. Les premières figures utilisent surtout l’élan et les jambes. La force des bras, des épaules et du dos se construit cours après cours, c’est justement le but.", "Yes. Your first moves mostly use momentum and your legs. Arm, shoulder and back strength builds class after class: that’s exactly the point.")}</p>
                           </div>
                         </div>
                       </div>
@@ -887,7 +890,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                   </div>
                   <div role="listitem" data-state=" " class="accordion_item">
                     <div class="accordion_component">
-                      <h3 class="accordion_toggle_heading"><button aria-expanded="false" class="accordion_toggle_button"><span class="accordion_toggle_text u-text-style-h5">Faut-il être souple ?</span><span class="accordion_toggle_icon">
+                      <h3 class="accordion_toggle_heading"><button aria-expanded="false" class="accordion_toggle_button"><span class="accordion_toggle_text u-text-style-h5">{t("Faut-il être souple ?", "Do I need to be flexible?")}</span><span class="accordion_toggle_icon">
                             <div data-wf--icon-arrow--direction="bottom" class="u-svg w-variant-caa8b8e9-e8ec-6eb3-4526-30f19f7326f5">
                               <div aria-hidden="true" data-wf--icon--variant="full" class="u-icon w-embed"><svg width="66" height="70" viewbox="0 0 66 70" fill="none" xmlns="http://www.w3.org/2000/svg">
                                   <path d="M17 2L50 34.9999L17 68" stroke="white" stroke-width="2"></path>
@@ -897,7 +900,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                       <div class="accordion_content_wrap">
                         <div class="accordion_content_padding">
                           <div class="accordion_content_text u-rich-text w-richtext">
-                            <p>Non. La souplesse se travaille en douceur pendant les cours, et beaucoup de figures débutante n’en demandent presque pas.</p>
+                            <p>{t("Non. La souplesse se travaille en douceur pendant les cours, et beaucoup de figures débutante n’en demandent presque pas.", "No. Flexibility is worked on gently during class, and many beginner moves need almost none.")}</p>
                           </div>
                         </div>
                       </div>
@@ -905,7 +908,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                   </div>
                   <div role="listitem" data-state=" " class="accordion_item">
                     <div class="accordion_component">
-                      <h3 class="accordion_toggle_heading"><button aria-expanded="false" class="accordion_toggle_button"><span class="accordion_toggle_text u-text-style-h5">Est-ce que ça fait mal ?</span><span class="accordion_toggle_icon">
+                      <h3 class="accordion_toggle_heading"><button aria-expanded="false" class="accordion_toggle_button"><span class="accordion_toggle_text u-text-style-h5">{t("Est-ce que ça fait mal ?", "Does it hurt?")}</span><span class="accordion_toggle_icon">
                             <div data-wf--icon-arrow--direction="bottom" class="u-svg w-variant-caa8b8e9-e8ec-6eb3-4526-30f19f7326f5">
                               <div aria-hidden="true" data-wf--icon--variant="full" class="u-icon w-embed"><svg width="66" height="70" viewbox="0 0 66 70" fill="none" xmlns="http://www.w3.org/2000/svg">
                                   <path d="M17 2L50 34.9999L17 68" stroke="white" stroke-width="2"></path>
@@ -915,7 +918,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                       <div class="accordion_content_wrap">
                         <div class="accordion_content_padding">
                           <div class="accordion_content_text u-rich-text w-richtext">
-                            <p>Les premières semaines, la peau peut chauffer et tu peux avoir quelques bleus ou des courbatures. C’est normal et ça passe vite : la peau s’habitue et la technique devient plus légère.</p>
+                            <p>{t("Les premières semaines, la peau peut chauffer et tu peux avoir quelques bleus ou des courbatures. C’est normal et ça passe vite : la peau s’habitue et la technique devient plus légère.", "In the first weeks, your skin may burn a little and you may get a few bruises or sore muscles. That’s normal and it passes quickly: your skin gets used to it and your technique gets lighter.")}</p>
                           </div>
                         </div>
                       </div>
@@ -923,7 +926,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                   </div>
                   <div role="listitem" data-state=" " class="accordion_item">
                     <div class="accordion_component">
-                      <h3 class="accordion_toggle_heading"><button aria-expanded="false" class="accordion_toggle_button"><span class="accordion_toggle_text u-text-style-h5">Comment se passe un premier cours de pole dance débutant ?</span><span class="accordion_toggle_icon">
+                      <h3 class="accordion_toggle_heading"><button aria-expanded="false" class="accordion_toggle_button"><span class="accordion_toggle_text u-text-style-h5">{t("Comment se passe un premier cours de pole dance débutant ?", "How does a first beginner pole dance class go?")}</span><span class="accordion_toggle_icon">
                             <div data-wf--icon-arrow--direction="bottom" class="u-svg w-variant-caa8b8e9-e8ec-6eb3-4526-30f19f7326f5">
                               <div aria-hidden="true" data-wf--icon--variant="full" class="u-icon w-embed"><svg width="66" height="70" viewbox="0 0 66 70" fill="none" xmlns="http://www.w3.org/2000/svg">
                                   <path d="M17 2L50 34.9999L17 68" stroke="white" stroke-width="2"></path>
@@ -933,7 +936,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                       <div class="accordion_content_wrap">
                         <div class="accordion_content_padding">
                           <div class="accordion_content_text u-rich-text w-richtext">
-                            <p>Échauffement, découverte de la barre et des prises de mains, une ou deux rotations simples, un peu de renforcement, puis des étirements en musique. Le tout en 1h30, en petit groupe.</p>
+                            <p>{t("Échauffement, découverte de la barre et des prises de mains, une ou deux rotations simples, un peu de renforcement, puis des étirements en musique. Le tout en 1h30, en petit groupe.", "Warm-up, getting to know the pole and hand grips, one or two simple spins, a bit of strengthening, then stretching to music. All in 1h30, in a small group.")}</p>
                           </div>
                         </div>
                       </div>
@@ -941,7 +944,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                   </div>
                   <div role="listitem" data-state=" " class="accordion_item">
                     <div class="accordion_component">
-                      <h3 class="accordion_toggle_heading"><button aria-expanded="false" class="accordion_toggle_button"><span class="accordion_toggle_text u-text-style-h5">Quand pourrai-je faire ma première figure tête en bas ?</span><span class="accordion_toggle_icon">
+                      <h3 class="accordion_toggle_heading"><button aria-expanded="false" class="accordion_toggle_button"><span class="accordion_toggle_text u-text-style-h5">{t("Quand pourrai-je faire ma première figure tête en bas ?", "When will I do my first upside-down move?")}</span><span class="accordion_toggle_icon">
                             <div data-wf--icon-arrow--direction="bottom" class="u-svg w-variant-caa8b8e9-e8ec-6eb3-4526-30f19f7326f5">
                               <div aria-hidden="true" data-wf--icon--variant="full" class="u-icon w-embed"><svg width="66" height="70" viewbox="0 0 66 70" fill="none" xmlns="http://www.w3.org/2000/svg">
                                   <path d="M17 2L50 34.9999L17 68" stroke="white" stroke-width="2"></path>
@@ -951,7 +954,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                       <div class="accordion_content_wrap">
                         <div class="accordion_content_padding">
                           <div class="accordion_content_text u-rich-text w-richtext">
-                            <p>Cela dépend de chacune. Avec une pratique régulière, les premières inversions arrivent souvent après quelques mois. Ta professeure te dira quand tu es prête.</p>
+                            <p>{t("Cela dépend de chacune. Avec une pratique régulière, les premières inversions arrivent souvent après quelques mois. Ta professeure te dira quand tu es prête.", "It depends on each person. With regular practice, first inverts often come after a few months. Your teacher will tell you when you’re ready.")}</p>
                           </div>
                         </div>
                       </div>
@@ -959,7 +962,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                   </div>
                   <div role="listitem" data-state=" " class="accordion_item">
                     <div class="accordion_component">
-                      <h3 class="accordion_toggle_heading"><button aria-expanded="false" class="accordion_toggle_button"><span class="accordion_toggle_text u-text-style-h5">Je suis gênée à l’idée d’être en short devant les autres.</span><span class="accordion_toggle_icon">
+                      <h3 class="accordion_toggle_heading"><button aria-expanded="false" class="accordion_toggle_button"><span class="accordion_toggle_text u-text-style-h5">{t("Je suis gênée à l’idée d’être en short devant les autres.", "I feel self-conscious about wearing shorts in front of others.")}</span><span class="accordion_toggle_icon">
                             <div data-wf--icon-arrow--direction="bottom" class="u-svg w-variant-caa8b8e9-e8ec-6eb3-4526-30f19f7326f5">
                               <div aria-hidden="true" data-wf--icon--variant="full" class="u-icon w-embed"><svg width="66" height="70" viewbox="0 0 66 70" fill="none" xmlns="http://www.w3.org/2000/svg">
                                   <path d="M17 2L50 34.9999L17 68" stroke="white" stroke-width="2"></path>
@@ -969,7 +972,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
                       <div class="accordion_content_wrap">
                         <div class="accordion_content_padding">
                           <div class="accordion_content_text u-rich-text w-richtext">
-                            <p>C’est une crainte très courante. Les cours se font en petit groupe, entre élèves qui débutent aussi, dans une ambiance bienveillante : personne n’est là pour juger.</p>
+                            <p>{t("C’est une crainte très courante. Les cours se font en petit groupe, entre élèves qui débutent aussi, dans une ambiance bienveillante : personne n’est là pour juger.", "That’s a very common worry. Classes are in small groups, with other students who are beginners too, in a kind atmosphere: nobody is there to judge.")}</p>
                           </div>
                         </div>
                       </div>

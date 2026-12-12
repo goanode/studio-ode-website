@@ -3,19 +3,22 @@
 // (turns burgundy with the chrome heart on hover, opens the waitlist). On mobile: logo + "Menu", which opens a
 // full-screen dark menu over the blurred page with big Freight links and the glass waitlist button.
 // Text is white over dark heroes and dark over light pages; once you scroll, the bar gets a frosted white backing.
-import { langOf, tr } from "../i18n";
+import { langOf, tr, pair, link } from "../i18n";
 const lang = langOf(Astro.url);
 const t = tr(lang);
 const home = lang === "en" ? "/en" : "/";
-const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/\/$/, "") || "/";
-const lightText = path === "/" || path === "/en" || path === "/menu";
-// the FR / EN switch shows only on the pages that exist in both languages (the homepage)
-const langSwitch = path === "/" ? { href: "/en", label: "EN", name: "English version" } : path === "/en" ? { href: "/", label: "FR", name: "Version française" } : null;
+const realPath = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/\/$/, "") || "/";
+const both = pair(realPath);
+// the French address of this page, so the menu marks the right item in both languages
+const path = lang === "en" ? both?.fr ?? realPath : realPath;
+const lightText = path === "/" || path === "/menu";
+// the FR / EN switch, on every page that exists in both languages
+const langSwitch = !both ? null : lang === "fr" ? { href: both.en, label: "EN", name: "English version" } : { href: both.fr, label: "FR", name: "Version française" };
 const links = [
-  { label: "Concept", href: "/concept", on: path === "/concept", icon: "/images/ode-icon-sparkle-s.webp" },
-  { label: t("Communauté", "Community"), href: "/communaute", on: path === "/communaute", icon: "/images/ode-heart-s.webp" },
-  { label: t("Figures", "Moves"), href: "/figures", on: path === "/figures" || path.startsWith("/figures/"), icon: "/images/ode-icon-book-s.webp" },
-  { label: t("Le studio", "The studio"), href: "/studio", on: path === "/studio", icon: "/images/ode-icon-pin-xs.webp" },
+  { label: "Concept", href: link(lang, "/concept"), on: path === "/concept", icon: "/images/ode-icon-sparkle-s.webp" },
+  { label: t("Communauté", "Community"), href: link(lang, "/communaute"), on: path === "/communaute", icon: "/images/ode-heart-s.webp" },
+  { label: t("Figures", "Moves"), href: link(lang, "/figures"), on: path === "/figures" || path.startsWith("/figures/"), icon: "/images/ode-icon-book-s.webp" },
+  { label: t("Le studio", "The studio"), href: link(lang, "/studio"), on: path === "/studio", icon: "/images/ode-icon-pin-xs.webp" },
 ];
 const HEART = "/images/ode-heart-s.webp";
 // the full-screen menu also starts with Accueil (chrome envelope)

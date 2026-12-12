@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { langOf, tr } from "../i18n";
+const lang = langOf(Astro.url);
+const t = tr(lang);
 import WaitlistModal from "../components/WaitlistModal.astro";
 import { MAPBOX_TOKEN } from "../config";
 // Le studio (design "Ode Argent", after tci.fm/campuses): a light silver map of Lille in the site's colours.
@@ -12,44 +15,44 @@ const LILLE = [3.09, 50.655];
 const HEART = "/images/Glanzend-chromen-hart-op-transparante-achtergrond-p-300.webp";
 ---
 
-<BaseLayout viewTransition="studio-title" title="Pole dance proche de Lille : ouverture été 2027 | Studio ODE" description="Ode ouvre son studio de pole dance proche de Lille à l’été 2027. L’adresse arrive bientôt : réserve ta place parmi les 50 fondatrices." crumb="Le studio" wfPage="6a96e3c256f4431a13f9f238" footer={false}>
+<BaseLayout viewTransition="studio-title" title={t("Pole dance proche de Lille : ouverture été 2027 | Studio ODE", "Pole dance near Lille: opening summer 2027 | Studio ODE")} description={t("Ode ouvre son studio de pole dance proche de Lille à l’été 2027. L’adresse arrive bientôt : réserve ta place parmi les 50 fondatrices.", "Ode opens its pole dance studio near Lille in summer 2027. The address is coming soon: save your spot among the 50 founders.")} crumb={t("Le studio", "The studio")} wfPage="6a96e3c256f4431a13f9f238" footer={false}>
   <main id="main" class="page_main">
     <section class="st" aria-labelledby="st-h1">
-      <div class="st-map" id="st-map" role="region" aria-label="Carte : le studio Ode ouvrira proche de Lille"></div>
+      <div class="st-map" id="st-map" role="region" aria-label={t("Carte : le studio Ode ouvrira proche de Lille", "Map: Ode studio will open near Lille")}></div>
       <div class="st-haze" aria-hidden="true"></div>
 
       <!-- the pin is a map marker (moved into the map by the script) -->
-      <div class="st-pin" id="st-pin" role="button" tabindex="0" aria-label="Revenir au studio"><div class="st-pin-in" aria-hidden="true">
-        <span class="st-lbl">Ode · bientôt proche de Lille</span>
+      <div class="st-pin" id="st-pin" role="button" tabindex="0" aria-label={t("Revenir au studio", "Back to the studio")}><div class="st-pin-in" aria-hidden="true">
+        <span class="st-lbl">{t("Ode · bientôt proche de Lille", "Ode · soon near Lille")}</span>
         <span class="st-drop"><img src={HEART} alt="" /></span>
         <span class="st-pulse"></span>
       </div></div>
 
       <div class="st-zoom">
-        <button type="button" data-zoom="1" aria-label="Zoomer">+</button>
+        <button type="button" data-zoom="1" aria-label={t("Zoomer", "Zoom in")}>+</button>
         <span aria-hidden="true"></span>
-        <button type="button" data-zoom="-1" aria-label="Dézoomer">−</button>
+        <button type="button" data-zoom="-1" aria-label={t("Dézoomer", "Zoom out")}>−</button>
       </div>
 
       <!-- 1 · intro over the globe -->
       <div class="st-intro">
-        <h1 id="st-h1" class="st-intro-h"><span id="studio-title" class="vt-title">Le studio</span> arrive à <span class="ode-th">Lille<img class="ode-title-heart ode-icon-pin" src="/images/ode-icon-pin-s.webp" alt="" aria-hidden="true" /></span></h1>
-        <p class="st-intro-p">Ouverture à l’été 2027. On t’y emmène.</p>
+        <h1 id="st-h1" class="st-intro-h"><span id="studio-title" class="vt-title">{t("Le studio", "The studio")}</span> {t("arrive à", "comes to")} <span class="ode-th">Lille<img class="ode-title-heart ode-icon-pin" src="/images/ode-icon-pin-s.webp" alt="" aria-hidden="true" /></span></h1>
+        <p class="st-intro-p">{t("Ouverture à l’été 2027. On t’y emmène.", "Opening summer 2027. Let us take you there.")}</p>
       </div>
 
       <!-- 2 · over Lille -->
       <div class="st-ui">
         <div class="st-left">
-          <p id="st-title" class="st-h" aria-hidden="true"><span class="ode-th">Le studio<img class="ode-title-heart ode-icon-pin" src="/images/ode-icon-pin-s.webp" alt="" aria-hidden="true" /></span></p>
+          <p id="st-title" class="st-h" aria-hidden="true"><span class="ode-th">{t("Le studio", "The studio")}<img class="ode-title-heart ode-icon-pin" src="/images/ode-icon-pin-s.webp" alt="" aria-hidden="true" /></span></p>
           <article class="st-card">
             <div class="st-body">
-              <p class="st-tag"><span class="st-dot" aria-hidden="true"></span>Bientôt</p>
-              <h2 class="st-name"><span class="u-sr-only">Studio de pole dance </span>Ode · Lille</h2>
-              <p class="st-addr">L’adresse exacte sera dévoilée bientôt. Ouverture à l’été 2027.</p>
-              <button type="button" class="st-btn" data-modal-trigger="waitlist">Réserve ta place<img src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></button>
-              <p class="st-fine">Les 50 fondatrices sont prévenues en premier quand l’adresse tombe.</p>
+              <p class="st-tag"><span class="st-dot" aria-hidden="true"></span>{t("Bientôt", "Coming soon")}</p>
+              <h2 class="st-name"><span class="u-sr-only">{t("Studio de pole dance ", "Pole dance studio ")}</span>Ode · Lille</h2>
+              <p class="st-addr">{t("L’adresse exacte sera dévoilée bientôt. Ouverture à l’été 2027.", "The exact address will be revealed soon. Opening summer 2027.")}</p>
+              <button type="button" class="st-btn" data-modal-trigger="waitlist">{t("Réserve ta place", "Save your spot")}<img src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></button>
+              <p class="st-fine">{t("Les 50 fondatrices sont prévenues en premier quand l’adresse tombe.", "The 50 founders hear first when the address is announced.")}</p>
             </div>
-            <div class="st-img"><img src="/images/figures/air-walk-p-800.webp" alt="Danseuse en air walk à la barre" loading="lazy" width="800" height="993" /></div>
+            <div class="st-img"><img src="/images/figures/air-walk-p-800.webp" alt={t("Danseuse en air walk à la barre", "Dancer in an air walk on the pole")} loading="lazy" width="800" height="993" /></div>
           </article>
         </div>
         <p class="st-coord">Lille · 50°39′ N · 3°05′ E</p>
