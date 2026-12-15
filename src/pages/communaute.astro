@@ -42,7 +42,7 @@ const ALT: Record<string, string> = {
   "/images/evoluer-p-500.webp": t("Danseuse en ayesha, tête en bas, jambes ouvertes en V", "Dancer in an ayesha, upside down, legs open in a V"),
   "/images/figures/air-walk-p-500.webp": t("Danseuse en air walk, une main haute sur la barre", "Dancer in an air walk, one hand high on the pole"),
   "/images/a919359daba17134b7c9ce30dbfe9490-p-500.avif": t("Danseuse en inverted eagle, tête en bas, une jambe repliée contre la barre", "Dancer in an inverted eagle, upside down, one leg bent against the pole"),
-  "/images/aerial-invert-p-800.webp": t("Danseuse en inversion à la barre, figure de pole dance au studio Ode proche de Lille", "Dancer inverted on the pole, at Ode pole dance studio near Lille"),
+  "/images/aerial-invert-p-800.webp": t("Danseuse en inversion à la barre, figure de pole dance au studio Ode", "Dancer inverted on the pole, at Ode pole dance studio"),
   "/images/communaute-p-800.webp": t("Danseuse en body bordeaux droite contre la barre de pole dance, une main haute", "Dancer in a burgundy bodysuit standing against the pole, one hand high"),
   "/images/figures/spatchy-p-800.webp": t("Danseuse en spatchy, tête en bas, jambes ouvertes autour de la barre de pole dance", "Dancer in a spatchy, upside down, legs open around the pole"),
 };
@@ -65,7 +65,7 @@ const cset = (src: string) => {
 const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((c) => !c[2]).sort((a, b) => b[0] - a[0]).slice(0, 2).map((c) => c[1]));
 ---
 
-<BaseLayout viewTransition="communaute-title" title={t("Communauté de pole dance proche de Lille | Studio ODE", "Pole dance community near Lille | Studio ODE")} description={t("La communauté du studio de pole dance Ode proche de Lille : des cours en petit groupe où l’on s’encourage, on partage et on prend confiance, ensemble.", "The community at Ode pole dance studio near Lille: small-group classes where we cheer each other on, share and grow in confidence, together.")} crumb={t("Communauté", "Community")} wfPage="6adb80ddd07ffba4e0c0cb69">
+<BaseLayout viewTransition="communaute-title" title={t("Communauté Ode : la pole dance sans jugement | Studio ODE", "Ode community: pole dance without judgement | Studio ODE")} description={t("La communauté Ode : on s’encourage, on partage et on prend confiance, ensemble, en petit groupe et sans jugement. Bienvenue à toutes, quel que soit ton niveau.", "The Ode community: we cheer each other on, share and grow in confidence together, in small groups and without judgement. Everyone is welcome, whatever your level.")} crumb={t("Communauté", "Community")} wfPage="6adb80ddd07ffba4e0c0cb69">
   <main id="main" class="page_main cv">
     <section class="intro u-theme-light" aria-label={t("Communauté", "Community")}>
       <div class="stage">
@@ -80,10 +80,10 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
         <span class="slot" aria-hidden="true" style={`--x:${pct(1000, 1440)};--y:${pct(60, 900)};--w:${pct(240, 1440)};--h:${pct(370, 900)}`}></span>
         <div class="center">
           <p class="ttl"><span class="ode-th"><span id="communaute-title" class="vt-title">{t("Communauté", "Community")}</span><img class="ode-title-heart" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></span></p>
-          <h1 class="sub">{t("Un studio de pole dance proche de Lille où l’on progresse ensemble, sans jugement.", "A pole dance studio near Lille where we grow together, without judgement.")}</h1>
+          <h1 class="sub">{t("Une communauté où l’on progresse ensemble, sans jugement.", "A community where we grow together, without judgement.")}</h1>
         </div>
         <figure class="grow">
-          <img src={I.big} srcset="/images/communaute-big-p-800.webp 800w, /images/communaute-big-p-1400.webp 1400w, /images/communaute-big.webp 2200w" sizes="100vw" alt={t("Danseuse en allegra, à l’horizontale tête en bas, les jambes croisées autour de la barre, au studio de pole dance Ode proche de Lille", "Dancer in an allegra, horizontal and upside down, legs crossed around the pole, at Ode pole dance studio near Lille")} />
+          <img src={I.big} srcset="/images/communaute-big-p-800.webp 800w, /images/communaute-big-p-1400.webp 1400w, /images/communaute-big.webp 2200w" sizes="100vw" alt={t("Danseuse en allegra, à l’horizontale tête en bas, les jambes croisées autour de la barre, au studio de pole dance Ode", "Dancer in an allegra, horizontal and upside down, legs crossed around the pole, at Ode pole dance studio")} />
           <img class="gb" src="/images/communaute-big-blur.webp" alt="" aria-hidden="true" />
           <span class="dim" aria-hidden="true"></span>
         </figure>
