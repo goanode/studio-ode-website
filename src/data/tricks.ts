@@ -136,6 +136,8 @@ const ALIAS_EN: Record<string, string | undefined> = {
   "reversed-superman": undefined,
   "bird-of-paradise": undefined,
 };
+// other spellings people search for (shown once in the page text, not as an alias): "pole dance aysha" has more searches than "ayesha pole dance"
+export const SPELLINGS: Record<string, string> = { ayesha: "aysha" };
 export const aliasFor = (t: Trick, lang: "fr" | "en") => (lang === "en" && t.slug in ALIAS_EN ? ALIAS_EN[t.slug] : t.alias);
 
 /** the figure pages, in catalogue order (by level, then A–Z), each with the next one; used by both languages' routes */

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import WaitlistModal from "./WaitlistModal.astro";
-import { tricks, figSrcset, levelName, categoryName, aliasFor, type Trick } from "../data/tricks";
+import { tricks, figSrcset, levelName, categoryName, aliasFor, SPELLINGS, type Trick } from "../data/tricks";
 import { content } from "../data/trickContent";
 import { contentEn } from "../data/trickContentEn";
 import { langOf, tr, link } from "../i18n";
@@ -31,6 +31,13 @@ const kindEn = ({ Rotation: "spin", Montée: "climb", Assise: "sit", Inversion: 
 const introFr = `${trick.name}${trick.alias ? `, aussi appelée « ${trick.alias} »,` : ""} est ${kind} de pole dance de niveau ${lvlN}, enseignée en cours au studio Ode proche de Lille.`;
 const introEn = `${trick.name}${alias ? `, also called “${alias}”,` : ""} is a${/^[aeiou]/i.test(level) ? "n" : ""} ${level.toLowerCase()} pole dance ${kindEn}, taught at Ode studio near Lille.`;
 const intro = c?.intro ?? (en ? introEn : introFr);
+// SEO: the visible intro of every page opens with the figure's name + "pole dance" + level (and a spelling people search for, e.g. "aysha"),
+// unless the hand-written intro already says it. Only the text on the page changes: the meta description and structured data keep using the hand-written intro.
+const spell = SPELLINGS[trick.slug];
+const hasLead = intro.toLowerCase().includes(trick.name.toLowerCase()) && /pole dance/i.test(intro) && (!spell || intro.toLowerCase().includes(spell));
+const lead = hasLead ? "" : en
+  ? `${trick.name}${spell ? ` (also spelled “${spell}”)` : ""} is a${/^[aeiou]/i.test(level) ? "n" : ""} ${level.toLowerCase()} pole dance ${kindEn}.`
+  : `${trick.name}${spell ? ` (aussi écrite « ${spell} »)` : ""} est ${kind} de pole dance de niveau ${lvlN}.`;
 // the catalogue aims at pole dancers everywhere (not only Lille): "how to do X in pole dance", steps, tips, level
 const aka = alias ? ` (${alias})` : "";
 // meta description (aim: under ~160 characters so Google shows it whole): the figure's name, what it is, its level, what the page gives
@@ -118,7 +125,7 @@ const head = _w.length ? _w.join(" ") + " " : "";
         <figure id="trick-main" class:list={["photo", { wide: trick.w > trick.h }]} style={`background-image: url(${trick.image}-p-500.webp)`}>
           <img src={`${trick.image}.webp`} srcset={figSrcset(trick)} width={trick.w} height={trick.h} sizes={trick.w > trick.h ? "(max-width: 767px) 100vw, 36vw" : "(max-width: 767px) 100vw, 44vw"} alt={en ? `${trick.name}${aka}, ${level.toLowerCase()} pole move` : `${trick.name}${aka}, figure de pole dance ${lvl}`} style={`object-position: ${trick.imagePosition}${trick.mirrored ? "; transform: scaleX(-1)" : ""}`} fetchpriority="high" />
         </figure>
-        <p class="intro">{intro}</p>
+        <p class="intro">{lead && `${lead} `}{intro}</p>
         {c?.tip && <p class="tip"><b>{t("Conseil", "Tip")}</b>{t(" : ", ": ")}{c.tip}</p>}
         {c ? (
           <ol class="steps">
