@@ -149,6 +149,11 @@ const head = _w.length ? _w.join(" ") + " " : "";
           <h2 class="lk-h">{t("Dans le même niveau", "Same level")}</h2>
           <ul>{related.map((r) => <li><a href={L(`/figures/${r.slug}`)}>{r.name}</a><span>{category(r)}</span></li>)}</ul>
         </div>
+        {/* SEO: a real link from every figure page to the homepage and the beginner page, with the words people search ("cours de pole dance proche de Lille") */}
+        <div class="links">
+          <h2 class="lk-h">{t("Débuter avec Ode", "Start with Ode")}</h2>
+          <p>{t("Envie de progresser en groupe\u00a0? Découvre les ", "Want to progress in a group? Discover the ")}<a href={L("/")}>{t("cours de pole dance proche de Lille", "pole dance classes near Lille")}</a>{t(" d’Ode, ou ", " at Ode, or ")}<a href={L("/pole-dance-debutante")}>{t("tout savoir pour débuter la pole dance", "everything you need to start pole dancing")}</a>.</p>
+        </div>
         <div class="cta"><p>{t("Envie de l’apprendre en cours\u00a0? Ode ouvre proche de Lille à l’été 2027.", "Want to learn it in class? Ode opens near Lille in summer 2027.")}</p><button type="button" class="pill" data-modal-trigger="waitlist">{t("Réserve ta place", "Save your spot")}<img class="hrt" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></button></div>
       </div>
     </div>
