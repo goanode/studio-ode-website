@@ -79,7 +79,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
         </div>
         <span class="slot" aria-hidden="true" style={`--x:${pct(1000, 1440)};--y:${pct(60, 900)};--w:${pct(240, 1440)};--h:${pct(370, 900)}`}></span>
         <div class="center">
-          <p class="ttl"><span class="ode-th"><span id="communaute-title" class="vt-title">{t("Communauté", "Community")}</span><img class="ode-title-heart" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></span></p>
+          <p class="ttl"><span class="ode-th"><span id="communaute-title" class="vt-title">{t("Communauté", "Community")}</span><img class="ode-title-heart" src="/images/icons-silver/ode-heart-s.webp" alt="" aria-hidden="true" /></span></p>
           <h1 class="sub">{t("Une communauté où l’on progresse ensemble, sans jugement.", "A community where we grow together, without judgement.")}</h1>
         </div>
         <figure class="grow">
@@ -89,7 +89,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
         </figure>
         <div class="pil u-theme-dark" aria-label={t("Notre communauté", "Our community")}>
           <div class="tick-wrap"><ul class="tick" role="list">
-            {PILLARS.map(([name]) => <li class="w"><span class="ode-th">{name}<img class="ode-title-heart" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></span></li>)}
+            {PILLARS.map(([name]) => <li class="w"><span class="ode-th">{name}<img class="ode-title-heart" src="/images/icons-silver/ode-heart-s.webp" alt="" aria-hidden="true" /></span></li>)}
           </ul></div>
           <div class="para">
             {PILLARS.map(([name, text]) => <><h2 class="sr">{name}</h2><p>{text}</p></>)}

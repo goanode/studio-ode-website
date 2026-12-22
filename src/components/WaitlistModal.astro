@@ -23,20 +23,20 @@ const t = tr(lang);
           <input type="checkbox" name="botcheck" class="u-display-none" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label class="wl-f"><span class="u-sr-only">{t("Prénom", "First name")}</span><input name="name" type="text" required autocomplete="given-name" placeholder={t("Prénom", "First name")} /></label>
           <label class="wl-f"><span class="u-sr-only">{t("E-mail", "Email")}</span><input name="email" type="email" required inputmode="email" autocomplete="email" placeholder={t("E-mail", "Email")} /></label>
-          <button type="submit" class="wl-btn">{t("Garder ma place", "Save my spot")}<img src="/images/ode-heart-s.webp" alt="" aria-hidden="true" loading="lazy" /></button>
+          <button type="submit" class="wl-btn">{t("Garder ma place", "Save my spot")}<img src="/images/icons-silver/ode-heart-s.webp" alt="" aria-hidden="true" loading="lazy" /></button>
           <p class="wl-free">{t("Gratuit · Aucune carte bancaire · Aucun engagement", "Free · No credit card · No commitment")}</p>
           <p class="wl-fine">{t("En t’inscrivant, tu acceptes de recevoir les nouvelles d’Ode (ouverture, avantages fondatrices). Désinscription en un clic.", "By signing up, you agree to receive news from Ode (opening, founder perks), in French. Unsubscribe in one click.")} <a href="/confidentialite#donnees">{t("Confidentialité", "Privacy")}</a></p>
         </form>
         <!-- after signing up: chrome heart, a clear "it's reserved", the three founder perks and a close button -->
         <div class="w-form-done wl-msg" role="status">
-          <img class="wl-ok-heart" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" />
+          <img class="wl-ok-heart" src="/images/icons-silver/ode-heart-s.webp" alt="" aria-hidden="true" />
           <p class="wl-ok-eyebrow">{t("Place réservée ✓", "Spot saved ✓")}</p>
           <p class="wl-ok-h">{t("Bienvenue", "Welcome")}<span data-wl-name></span>&nbsp;!</p>
           <p class="wl-ok-p">{t("Tu fais maintenant partie du Cercle des fondatrices d’Ode.", "You’re now part of Ode’s Founders’ Circle.")}</p>
           <ul class="wl-ok-list" role="list">
-            <li><img src="/images/ode-icon-sparkle-s.webp" alt="" aria-hidden="true" />{t("Ton premier cours offert", "Your first class free")}</li>
-            <li><img src="/images/ode-icon-sparkle-s.webp" alt="" aria-hidden="true" />{lang === "en" ? "15% off your plan for the first year" : <Fragment set:html="-15&nbsp;% sur ta formule la 1<sup>re</sup>&nbsp;année" />}</li>
-            <li><img src="/images/ode-icon-sparkle-s.webp" alt="" aria-hidden="true" />{t("Ta place réservée à l’ouverture", "Your spot saved for opening")}</li>
+            <li><img src="/images/icons-silver/ode-icon-sparkle-s.webp" alt="" aria-hidden="true" />{t("Ton premier cours offert", "Your first class free")}</li>
+            <li><img src="/images/icons-silver/ode-icon-sparkle-s.webp" alt="" aria-hidden="true" />{lang === "en" ? "15% off your plan for the first year" : <Fragment set:html="-15&nbsp;% sur ta formule la 1<sup>re</sup>&nbsp;année" />}</li>
+            <li><img src="/images/icons-silver/ode-icon-sparkle-s.webp" alt="" aria-hidden="true" />{t("Ta place réservée à l’ouverture", "Your spot saved for opening")}</li>
           </ul>
           <p class="wl-ok-note" set:html={t("Ton e-mail de confirmation arrive dans quelques minutes&nbsp;💌 Pas reçu&nbsp;? <strong>Vérifie tes spams.</strong>", "Your confirmation email (in French) arrives in a few minutes&nbsp;💌 Not there? <strong>Check your spam.</strong>")}></p>
           <button type="button" class="wl-btn wl-ok-close" data-modal-close="">{t("Fermer", "Close")}</button>
