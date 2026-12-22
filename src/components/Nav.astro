@@ -15,14 +15,14 @@ const lightText = path === "/" || path === "/menu";
 // the FR / EN switch, on every page that exists in both languages
 const langSwitch = !both ? null : lang === "fr" ? { href: both.en, label: "EN", name: "English version" } : { href: both.fr, label: "FR", name: "Version française" };
 const links = [
-  { label: "Concept", href: link(lang, "/concept"), on: path === "/concept", icon: "/images/ode-icon-sparkle-s.webp" },
-  { label: t("Communauté", "Community"), href: link(lang, "/communaute"), on: path === "/communaute", icon: "/images/ode-heart-s.webp" },
-  { label: t("Figures", "Moves"), href: link(lang, "/figures"), on: path === "/figures" || path.startsWith("/figures/"), icon: "/images/ode-icon-book-s.webp" },
-  { label: t("Le studio", "The studio"), href: link(lang, "/studio"), on: path === "/studio", icon: "/images/ode-icon-pin-xs.webp" },
+  { label: "Concept", href: link(lang, "/concept"), on: path === "/concept", icon: "/images/icons-silver/ode-icon-sparkle-s.webp" },
+  { label: t("Communauté", "Community"), href: link(lang, "/communaute"), on: path === "/communaute", icon: "/images/icons-silver/ode-heart-s.webp" },
+  { label: t("Figures", "Moves"), href: link(lang, "/figures"), on: path === "/figures" || path.startsWith("/figures/"), icon: "/images/icons-silver/ode-icon-book-s.webp" },
+  { label: t("Le studio", "The studio"), href: link(lang, "/studio"), on: path === "/studio", icon: "/images/icons-silver/ode-icon-pin-xs.webp" },
 ];
-const HEART = "/images/ode-heart-s.webp";
+const HEART = "/images/icons-silver/ode-heart-s.webp";
 // the full-screen menu also starts with Accueil (chrome envelope)
-const sheetLinks = [{ label: t("Accueil", "Home"), href: home, on: path === "/" || path === "/index" || path === "/en", icon: "/images/ode-icon-home-s.webp" }, ...links];
+const sheetLinks = [{ label: t("Accueil", "Home"), href: home, on: path === "/" || path === "/index" || path === "/en", icon: "/images/icons-silver/ode-icon-home-s.webp" }, ...links];
 ---
 <a href="#main" class="onav-skip">{t("Aller au contenu", "Skip to content")}</a>
 <header class:list={["onav", lightText ? "is-light" : "is-dark"]} data-onav data-base={lightText ? "light" : "dark"}>

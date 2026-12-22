@@ -69,7 +69,7 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
         ))}
       </div>
       <div class="center">
-        <h1 class="ttl"><span class="ode-th"><span class="vt-title">{t("Figures", "Moves")}</span><img class="ode-title-heart ode-icon-book" src="/images/ode-icon-book-s.webp" alt="" aria-hidden="true" /></span><span class="u-sr-only">{t(" de pole dance", " in pole dance")}</span></h1>
+        <h1 class="ttl"><span class="ode-th"><span class="vt-title">{t("Figures", "Moves")}</span><img class="ode-title-heart ode-icon-book" src="/images/icons-silver/ode-icon-book-s.webp" alt="" aria-hidden="true" /></span><span class="u-sr-only">{t(" de pole dance", " in pole dance")}</span></h1>
         <p class="intro">{t("50+ figures de pole dance expliquées pas à pas, de ta première rotation aux inversions avancées.", "50+ pole dance moves explained step by step, from your first spin to advanced inverts.")}</p>
       </div>
     </section>
@@ -99,12 +99,12 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
 
     <div class="frows">
       <div class="filters" role="group" aria-label={t("Niveau", "Level")} data-key="level">
-        <button type="button" class="f" aria-pressed="true" data-value="">{t("Toutes", "All")}<img class="hrt" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></button>
-        {LEVELS.map((l) => <button type="button" class="f" aria-pressed="false" data-value={l}>{levelName(l, lang)}<sup>{levelCount(l)}</sup><img class="hrt" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></button>)}
+        <button type="button" class="f" aria-pressed="true" data-value="">{t("Toutes", "All")}<img class="hrt" src="/images/icons-silver/ode-heart-s.webp" alt="" aria-hidden="true" /></button>
+        {LEVELS.map((l) => <button type="button" class="f" aria-pressed="false" data-value={l}>{levelName(l, lang)}<sup>{levelCount(l)}</sup><img class="hrt" src="/images/icons-silver/ode-heart-s.webp" alt="" aria-hidden="true" /></button>)}
       </div>
       <div class="filters" role="group" aria-label={t("Type de mouvement", "Type of move")} data-key="cat">
-        <button type="button" class="f" aria-pressed="true" data-value="">{t("Tous les types", "All types")}<img class="hrt" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></button>
-        {CATEGORIES.map((c) => <button type="button" class="f" aria-pressed="false" data-value={c}>{categoryName(c, lang)}<sup>{catCount(c)}</sup><img class="hrt" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></button>)}
+        <button type="button" class="f" aria-pressed="true" data-value="">{t("Tous les types", "All types")}<img class="hrt" src="/images/icons-silver/ode-heart-s.webp" alt="" aria-hidden="true" /></button>
+        {CATEGORIES.map((c) => <button type="button" class="f" aria-pressed="false" data-value={c}>{categoryName(c, lang)}<sup>{catCount(c)}</sup><img class="hrt" src="/images/icons-silver/ode-heart-s.webp" alt="" aria-hidden="true" /></button>)}
       </div>
     </div>
 
@@ -118,11 +118,11 @@ const lead = new Set(COL.map((c, i) => [c[3] * c[4], i, c[6]] as const).filter((
       ))}
     </div>
 
-    <div class="more-wrap"><button type="button" class="pill" id="fg-more"><span class="pill-t" data-label={t("Voir plus de figures", "See more moves")}>{t("Voir plus", "See more")}</span><img class="hrt" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></button></div>
+    <div class="more-wrap"><button type="button" class="pill" id="fg-more"><span class="pill-t" data-label={t("Voir plus de figures", "See more moves")}>{t("Voir plus", "See more")}</span><img class="hrt" src="/images/icons-silver/ode-heart-s.webp" alt="" aria-hidden="true" /></button></div>
     <div class="empty" id="fg-empty" hidden>
       <p class="empty-t">{t("Aucune figure ne correspond à ta recherche.", "No move matches your search.")}</p>
       <p>{t("Essaie un autre nom, ou retire un filtre.", "Try another name, or remove a filter.")}</p>
-      <button type="button" class="pill" id="fg-reset">{t("Voir toutes les figures", "See all moves")}<img class="hrt" src="/images/ode-heart-s.webp" alt="" aria-hidden="true" /></button>
+      <button type="button" class="pill" id="fg-reset">{t("Voir toutes les figures", "See all moves")}<img class="hrt" src="/images/icons-silver/ode-heart-s.webp" alt="" aria-hidden="true" /></button>
     </div>
     <!-- SEO guide: where to start, per level, with links into the catalogue -->
     <section class="guide" aria-labelledby="guide-title">
