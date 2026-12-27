@@ -548,6 +548,19 @@ export const content: Record<string, TrickContent> = {
     ],
     pre: ["jade-split"],
   },
+  "broken-doll": {
+    intro: "Une figure inversée tenue par la cheville, la taille et le coude : le buste s'ouvre vers le sol et les mains partent attraper la jambe arrière.",
+    tip: "Ne lâche une main que quand la cheville et la taille sont bien verrouillées. Travaille-la avec une professeure et un tapis.",
+    steps: [
+      { title: "Pars de l'inside leg", text: "Inverse-toi et crochète la jambe intérieure, souvent depuis un gemini. Garde le buste haut, à l'horizontale, sans t'affaisser." },
+      { title: "Crochète le coude du bas", text: "La main intérieure tient la barre en haut. Enroule le bras extérieur autour de la barre et cale le pli du coude, ou presse fort l'avant-bras." },
+      { title: "Ouvre la poitrine", text: "Tourne la poitrine vers le sol en pressant le coude et la taille contre la barre." },
+      { title: "Passe sur la cheville extérieure", text: "Décroche la jambe intérieure et tends-la droit derrière toi. Crochète le cou-de-pied ou la cheville de la jambe extérieure sur l'avant de la barre." },
+      { title: "Attrape le pied arrière", text: "Quand la cheville et la taille sont verrouillées, lâche la main du bas et va chercher le pied ou la cheville de la jambe libre." },
+      { title: "Lâche la main du haut", text: "Seulement si tu te sens parfaitement stable : attrape la jambe arrière à deux mains. C'est le broken doll complet." },
+    ],
+    pre: ["scorpio", "gemini"],
+  },
   "flatline-scorpio": {
     intro: "Un scorpio à l'horizontale : le corps à plat, perpendiculaire à la barre, tenu par une jambe.",
     tip: "Garde le corps parfaitement gainé : la moindre cassure fait glisser la jambe.",

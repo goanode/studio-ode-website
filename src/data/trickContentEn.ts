@@ -535,6 +535,19 @@ export const contentEn: Record<string, TrickContent> = {
     ],
     pre: ["jade-split"],
   },
+  "broken-doll": {
+    intro: "An upside-down move held by your ankle, waist and elbow: your chest opens towards the floor and your hands reach back for your leg.",
+    tip: "Only let go with a hand once your ankle and waist feel locked in. Work on it with a teacher and a crash mat.",
+    steps: [
+      { title: "Start from the inside leg hang", text: "Invert and hook your inside leg, often from a gemini. Keep your upper body lifted and horizontal, without sinking down." },
+      { title: "Hook your bottom elbow", text: "Your inside hand holds the pole up high. Wrap your outside arm around the pole and lock it in the crook of your elbow, or press your forearm firmly against it." },
+      { title: "Open your chest", text: "Turn your chest towards the floor while pressing your elbow and waist into the pole." },
+      { title: "Switch to your outside ankle", text: "Unhook your inside leg and extend it straight behind you. Hook the instep or ankle of your outside leg onto the front of the pole." },
+      { title: "Catch your back foot", text: "Once your ankle and waist are locked in, let go with your bottom hand and reach back for the foot or ankle of your free leg." },
+      { title: "Release your top hand", text: "Only if you feel completely stable: hold your back leg with both hands. That’s the full broken doll." },
+    ],
+    pre: ["scorpio", "gemini"],
+  },
   "flatline-scorpio": {
     intro: "A horizontal scorpio: body flat, perpendicular to the pole, held by one leg.",
     tip: "Keep your whole body engaged: the slightest break makes the leg slip.",

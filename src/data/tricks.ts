@@ -72,6 +72,7 @@ const RAW: [string, Level, Category, string?][] = [
   ["Ayesha", "Avancée", "Inversion", "Inverted V, Static V"],
   ["Batwing", "Avancée", "Inversion"],
   ["Bird of paradise", "Avancée", "Inversion", "Oiseau de paradis"],
+  ["Broken doll", "Avancée", "Inversion"],
   ["Dragontail drop", "Avancée", "Inversion"],
   ["Extended butterfly", "Avancée", "Figure tenue"],
   ["Flatline scorpio", "Avancée", "Inversion", "Gemini plank"],
@@ -96,11 +97,14 @@ const SLUGS: Record<string, string> = { Jade: "jade-split" };
 // figures hidden for now (no new studio photo yet; the old photos are deleted): no card, no page, not in the sitemap. To show one again: add its photos + figureDims.json entry, run scripts/og-images.mjs, remove the slug here.
 export const HIDDEN = new Set(["boomerang", "crescent-moon", "cross-ankle-release", "crucifix", "inverted-crucifix", "extended-butterfly", "russian-split", "yogini", "spatchy", "janeiro"]);
 
+// photos cropped off-centre so that hands and feet stay in the frame (default: 50% 40%)
+const POSITIONS: Record<string, string> = { "broken-doll": "85% 40%" };
+
 // one photo per figure, in public/images/figures/<slug>(-p-500|-p-800).webp, plus its share image public/og/figures/<slug>.jpg (scripts/og-images.mjs)
 export const allTricks: Trick[] = RAW.map(([name, level, category, alias]) => {
   const slug = SLUGS[name] ?? slugify(name);
   const d = (dims as Record<string, { w: number; h: number; w500: number; w800: number }>)[slug];
-  return { slug, name, level, category, alias, image: `/images/figures/${slug}`, imagePosition: "50% 40%", mirrored: false, ...d };
+  return { slug, name, level, category, alias, image: `/images/figures/${slug}`, imagePosition: POSITIONS[slug] ?? "50% 40%", mirrored: false, ...d };
 });
 export const tricks: Trick[] = allTricks.filter((t) => !HIDDEN.has(t.slug));
 
