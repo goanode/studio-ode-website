@@ -79,6 +79,18 @@ export const contentEn: Record<string, TrickContent> = {
       { title: "Close the arc", text: "Round the line with control, bring the ankle closer and let your other arm reach down towards the floor." },
     ],
   },
+  "closed-rainbow": {
+    intro: "The rainbow in its closed version: one knee hooked, your back arched and your hand catching your back foot to complete the loop.",
+    tip: "Warm up your back and shoulders well, and keep the back of your knee and your inner thigh locked on from start to finish.",
+    steps: [
+      { title: "Start from a Stargazer", text: "Climb to a comfortable height and set up a solid Stargazer: top knee hooked tightly, bottom leg braced against the pole." },
+      { title: "Secure your grip", text: "Place your opposite hand high on the pole, above your hooked knee. Depending on your shoulder mobility, you can keep your same-side hand braced instead." },
+      { title: "Free your bottom leg", text: "Gently slide your foot off the pole and sweep that leg back, behind the pole. Your top knee and inner thigh stay locked on." },
+      { title: "Arch and catch your foot", text: "Bend your bottom knee behind you, arch your upper back and reach for your foot or ankle with your free hand: the loop closes." },
+      { title: "Hold, then come out gently", text: "Keep your glutes and abs engaged. To exit, let go of your back foot first, bring your chest up with your abs and top arm, then return to a climb or a pole sit." },
+    ],
+    pre: ["stargazer", "rainbow"],
+  },
   "baby-valentine": {
     intro: "An arched invert: your ankle pushes against the pole while the other leg reaches out horizontally, held by your inside arm.",
     tip: "Feel really confident in your Gemini before releasing any point of contact.",

@@ -92,6 +92,18 @@ export const content: Record<string, TrickContent> = {
       { title: "Ferme l'arc", text: "Arrondis la ligne avec contrôle, rapproche la cheville et laisse l'autre bras descendre vers le sol." },
     ],
   },
+  "closed-rainbow": {
+    intro: "Le rainbow en version fermée : un genou crocheté, le dos cambré et la main qui attrape le pied arrière pour boucler l'arc.",
+    tip: "Échauffe bien le dos et les épaules, et garde le pli du genou et l'intérieur de la cuisse verrouillés du début à la fin.",
+    steps: [
+      { title: "Pars du Stargazer", text: "Grimpe à une hauteur confortable et installe un Stargazer solide : genou du haut bien crocheté, jambe du bas en appui contre la barre." },
+      { title: "Assure ta prise", text: "Place la main opposée haut sur la barre, au-dessus du genou crocheté. Selon la mobilité de tes épaules, tu peux aussi garder en appui la main du même côté." },
+      { title: "Libère la jambe du bas", text: "Décolle doucement le pied de la barre et envoie la jambe en arrière, derrière la barre. Le genou du haut et l'intérieur de la cuisse restent verrouillés." },
+      { title: "Cambre et attrape ton pied", text: "Plie le genou du bas derrière toi, cambre le haut du dos et va chercher ton pied ou ta cheville avec la main libre : l'arc se ferme." },
+      { title: "Tiens, puis sors en douceur", text: "Garde les fessiers et les abdos engagés. Pour sortir, lâche d'abord le pied arrière, redresse le buste avec les abdos et le bras du haut, puis reviens en montée ou en pole sit." },
+    ],
+    pre: ["stargazer", "rainbow"],
+  },
   "baby-valentine": {
     intro: "Une inversion cambrée : la cheville pousse contre la barre, l'autre jambe file à l'horizontale, tenue par le bras intérieur.",
     tip: "Sois bien en confiance dans ton Gemini avant de relâcher le moindre point de contact.",

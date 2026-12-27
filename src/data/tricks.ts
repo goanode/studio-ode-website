@@ -73,6 +73,7 @@ const RAW: [string, Level, Category, string?][] = [
   ["Batwing", "Avancée", "Inversion"],
   ["Bird of paradise", "Avancée", "Inversion", "Oiseau de paradis"],
   ["Broken doll", "Avancée", "Inversion"],
+  ["Closed rainbow", "Avancée", "Inversion"],
   ["Dragontail drop", "Avancée", "Inversion"],
   ["Extended butterfly", "Avancée", "Figure tenue"],
   ["Flatline scorpio", "Avancée", "Inversion", "Gemini plank"],
@@ -98,7 +99,7 @@ const SLUGS: Record<string, string> = { Jade: "jade-split" };
 export const HIDDEN = new Set(["boomerang", "crescent-moon", "cross-ankle-release", "crucifix", "inverted-crucifix", "extended-butterfly", "russian-split", "yogini", "spatchy", "janeiro"]);
 
 // photos cropped off-centre so that hands and feet stay in the frame (default: 50% 40%)
-const POSITIONS: Record<string, string> = { "broken-doll": "85% 40%" };
+const POSITIONS: Record<string, string> = { "broken-doll": "85% 40%", "closed-rainbow": "75% 40%" };
 
 // one photo per figure, in public/images/figures/<slug>(-p-500|-p-800).webp, plus its share image public/og/figures/<slug>.jpg (scripts/og-images.mjs)
 export const allTricks: Trick[] = RAW.map(([name, level, category, alias]) => {
