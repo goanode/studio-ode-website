@@ -145,6 +145,18 @@ export const contentEn: Record<string, TrickContent> = {
       { title: "Shape the mermaid", text: "Angle your legs to one side and gently open your chest away from the pole, into the curve." },
     ],
   },
+  "fairy-sit": {
+    intro: "A light, hands-free sit: hips tilted, one leg bent in front of the pole and your chest leaning forward.",
+    tip: "Three contact points hold you: thigh, hip and shoulder. Only let go with your hands once all three are locked in.",
+    steps: [
+      { title: "Climb into a pole sit", text: "Climb to the height you want and settle into a solid sit, thighs squeezing the pole." },
+      { title: "Tilt your hips", text: "Drop one hip slightly lower than the other so your pelvis tips to the side. Keep squeezing your inner thighs so you don’t slide." },
+      { title: "Bend the top leg", text: "On the higher hip side, bend your knee and bring your shin and foot in front of the pole. Your bottom leg stays straight or softly bent, behind the pole." },
+      { title: "Lean your chest forward", text: "Bring your upper body forward until the front of your shoulder and your chest press against the pole." },
+      { title: "Free your arms", text: "Once your thigh, hip and shoulder feel secure, let go with your hands. One arm reaches forward, the other back, elbows soft." },
+    ],
+    pre: ["mermaid-sit"],
+  },
   "albatros": {
     intro: "A balanced hold: legs locked on the pole, chest leaning forward and arms spread wide like wings.",
     tip: "Keep your hands on the pole until your legs are properly locked.",

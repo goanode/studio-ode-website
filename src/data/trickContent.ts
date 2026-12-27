@@ -158,6 +158,18 @@ export const content: Record<string, TrickContent> = {
       { title: "Dessine la sirène", text: "Oriente les jambes d'un côté et ouvre le buste en l'éloignant doucement, dans la courbe." },
     ],
   },
+  "fairy-sit": {
+    intro: "Une assise légère et sans les mains : le bassin incliné, une jambe repliée devant la barre et le buste penché vers l'avant.",
+    tip: "Trois appuis te tiennent : la cuisse, la hanche et l'épaule. Ne lâche les mains que quand les trois sont verrouillés.",
+    steps: [
+      { title: "Monte en pole sit", text: "Grimpe à la hauteur voulue et installe une assise solide, cuisses bien serrées sur la barre." },
+      { title: "Incline le bassin", text: "Descends une hanche un peu plus bas que l'autre pour basculer le bassin sur le côté. Continue de serrer l'intérieur des cuisses pour ne pas glisser." },
+      { title: "Plie la jambe du dessus", text: "Du côté de la hanche haute, plie le genou et amène le tibia et le pied devant la barre. La jambe du dessous reste tendue ou légèrement fléchie, derrière la barre." },
+      { title: "Penche le buste", text: "Avance le haut du corps jusqu'à ce que l'avant de l'épaule et la poitrine s'appuient contre la barre." },
+      { title: "Libère les bras", text: "Quand la cuisse, la hanche et l'épaule tiennent bien, lâche les mains. Un bras part devant, l'autre derrière, coudes souples." },
+    ],
+    pre: ["mermaid-sit"],
+  },
   "albatros": {
     intro: "Une figure tenue en équilibre, jambes verrouillées sur la barre et buste penché vers l'avant, bras grands ouverts comme des ailes.",
     tip: "Garde les mains sur la barre tant que tes jambes ne sont pas bien verrouillées.",
