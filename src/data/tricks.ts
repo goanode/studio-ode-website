@@ -87,6 +87,7 @@ const RAW: [string, Level, Category, string?][] = [
   ["Pegasus", "Avancée", "Figure tenue"],
   ["Reiko", "Avancée", "Figure tenue"],
   ["Russian split", "Avancée", "Figure tenue"],
+  ["Seahorse", "Avancée", "Figure tenue"],
   ["Spatchy", "Avancée", "Figure tenue"],
   ["Yogini", "Avancée", "Figure tenue"],
 ];

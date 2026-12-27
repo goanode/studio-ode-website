@@ -752,6 +752,18 @@ export const content: Record<string, TrickContent> = {
     ],
     pre: ["aerial-invert"],
   },
+  "seahorse": {
+    intro: "Une figure tenue tout en courbe, comme un hippocampe : les jambes verrouillées sur la barre, les mains derrière le dos et la poitrine qui s'ouvre.",
+    tip: "Verrouille bien les jambes avant de déplacer les mains, et échauffe les épaules : la double prise derrière le dos leur demande beaucoup.",
+    steps: [
+      { title: "Installe ton Genie", text: "Grimpe, ou passe par un outside leg hang. Crochète le genou du haut, puis amène la jambe du bas devant la barre pour que les deux genoux serrent." },
+      { title: "Croise et verrouille les jambes", text: "Quand le pli du genou du bas tient bien, décroche la jambe du haut et croise-la fort sur l'autre cuisse. Presse le dessus du pied ou la cheville contre l'arrière de la barre." },
+      { title: "Passe sous le bras", text: "Monte une main plus haut pour créer de l'espace, puis glisse la tête et les épaules sous ce bras pour amener la poitrine devant la barre." },
+      { title: "Prends la double cup grip", text: "Place les deux mains sur la barre derrière ton dos, en cup grip : paumes vers l'avant, pouces vers le haut, doigts serrés." },
+      { title: "Cambre", text: "Pousse les hanches vers l'avant et appuie dans les mains pour décoller la poitrine de la barre. Pointe les pieds pour finir la ligne." },
+    ],
+    pre: ["genie", "gemini"],
+  },
   "machine-gun": {
     intro: "Une figure tenue buste devant la barre, tenue par le bras, la cuisse et la cheville, la jambe libre envoyée en arrière.",
     tip: "Verrouille le contact buste, barre et cuisse avant de basculer vers l'avant.",

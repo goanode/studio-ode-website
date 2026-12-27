@@ -739,6 +739,18 @@ export const contentEn: Record<string, TrickContent> = {
     ],
     pre: ["aerial-invert"],
   },
+  "seahorse": {
+    intro: "A curvy hold shaped like a seahorse: legs locked on the pole, hands behind your back and your chest opening up.",
+    tip: "Lock your legs properly before moving your hands, and warm up your shoulders: the double grip behind your back asks a lot of them.",
+    steps: [
+      { title: "Set up your Genie", text: "Climb, or go through an outside leg hang. Hook your top knee, then bring your bottom leg in front of the pole so both knees are gripping." },
+      { title: "Cross and lock your legs", text: "Once the back of your bottom knee has a secure grip, unhook your top leg and cross it tightly over the other thigh. Press the top of your foot or ankle against the back of the pole." },
+      { title: "Thread under your arm", text: "Move one hand higher to make space, then slide your head and shoulders under that arm to bring your chest in front of the pole." },
+      { title: "Take a double cup grip", text: "Place both hands on the pole behind your back in a cup grip: palms facing forward, thumbs up, fingers together." },
+      { title: "Arch", text: "Push your hips forward and press into your hands to lift your chest away from the pole. Point your toes to finish the line." },
+    ],
+    pre: ["genie", "gemini"],
+  },
   "machine-gun": {
     intro: "A hold with your upper body in front of the pole, held by your arm, thigh and ankle, free leg sent back.",
     tip: "Lock the contact between your upper body, the pole and your thigh before tipping forward.",
