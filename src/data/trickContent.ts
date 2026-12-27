@@ -740,6 +740,18 @@ export const content: Record<string, TrickContent> = {
     ],
     pre: ["aerial-invert"],
   },
+  "reiko": {
+    intro: "Un grand écart dans les airs : les deux mains sur la barre, un pied en appui et l'autre jambe qui s'allonge loin derrière.",
+    tip: "Tout part du pied : cale-le en diagonale, à hauteur de hanche. Si tu es hyperlaxe, garde le genou en appui légèrement fléchi. Travaille-la avec une professeure et un tapis.",
+    steps: [
+      { title: "Place tes mains", text: "Face à la barre, saisis-la fermement à deux mains, souvent décalées, le bras dominant plus haut." },
+      { title: "Pose le pied d'appui", text: "Place un pied sur la barre, à peu près à hauteur de hanche : trop bas, il glisse. Cherche un contact en diagonale sur l'avant du pied et la voûte, pas entre les orteils ni sur le talon." },
+      { title: "Tire et pivote", text: "Rapproche la poitrine de la barre avec les bras et les épaules. Quand les hanches montent, tourne le pied d'appui, orteils vers le bas, pour faire levier." },
+      { title: "Oriente la tête et le corps", text: "Laisse la tête descendre vers la jambe d'appui pendant que les hanches passent au-dessus des épaules." },
+      { title: "Dessine les jambes", text: "Garde d'abord la jambe libre pliée ou à l'écart, puis allonge-la vers le grand écart, aussi loin que tu gardes le contrôle." },
+    ],
+    pre: ["aerial-invert"],
+  },
   "machine-gun": {
     intro: "Une figure tenue buste devant la barre, tenue par le bras, la cuisse et la cheville, la jambe libre envoyée en arrière.",
     tip: "Verrouille le contact buste, barre et cuisse avant de basculer vers l'avant.",

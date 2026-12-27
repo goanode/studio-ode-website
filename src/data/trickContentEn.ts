@@ -727,6 +727,18 @@ export const contentEn: Record<string, TrickContent> = {
     ],
     pre: ["aerial-invert"],
   },
+  "reiko": {
+    intro: "A split in the air: both hands on the pole, one foot pressing into it and the other leg stretching far behind you.",
+    tip: "It all starts with the foot: set it diagonally, at hip height. If you’re hypermobile, keep a slight bend in the supporting knee. Work on it with a teacher and a crash mat.",
+    steps: [
+      { title: "Set your hands", text: "Facing the pole, grip it firmly with both hands, often staggered, with your dominant arm higher." },
+      { title: "Place your supporting foot", text: "Put one foot on the pole at about hip height: too low and it slips. Aim for a diagonal contact across the ball and arch, not between your toes or on your heel." },
+      { title: "Pull and pivot", text: "Bring your chest towards the pole with your arms and shoulders. As your hips lift, turn your supporting foot, toes pointing down, for leverage." },
+      { title: "Angle your head and body", text: "Let your head drop towards your supporting leg as your hips rise above your shoulders." },
+      { title: "Shape your legs", text: "Keep your free leg bent or out of the way at first, then stretch it into the split, as far as you stay in control." },
+    ],
+    pre: ["aerial-invert"],
+  },
   "machine-gun": {
     intro: "A hold with your upper body in front of the pole, held by your arm, thigh and ankle, free leg sent back.",
     tip: "Lock the contact between your upper body, the pole and your thigh before tipping forward.",
