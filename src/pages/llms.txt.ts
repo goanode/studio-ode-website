@@ -15,7 +15,7 @@ export const GET: APIRoute = ({ site }) => {
   }).join("\n\n");
   const body = `# Studio Ode
 
-> Ode est un studio de pole dance proche de Lille (France), qui ouvre à l'été 2027. Cours en petit groupe de la débutante à l'avancée : pole dance, pole flow, souplesse et renforcement musculaire. Les 50 premières inscrites deviennent « fondatrices » : elles sont prévenues en premier de l'adresse et de la date d'ouverture, et reçoivent leur premier cours offert.
+> Ode est un studio de pole dance proche de Lille (France), qui ouvre à l'été 2027. Cours en petit groupe de la débutante à l'avancée : pole dance, danse, souplesse et renforcement musculaire. Les 50 premières inscrites deviennent « fondatrices » : elles sont prévenues en premier de l'adresse et de la date d'ouverture, et reçoivent leur premier cours offert.
 
 - Lieu : proche de Lille, adresse exacte annoncée avant l'ouverture
 - Ouverture : été 2027
