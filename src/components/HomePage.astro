@@ -29,7 +29,7 @@ const t = tr(lang);
       });
     })();
   </script>
-  <script is:inline>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("has-pl", "has-zoom");</script>
+  <script is:inline>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("has-pl");</script>
   <style is:inline>
     .pl { display: none; }
     html.has-pl .pl { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; background: #fff; color: #1f1d1e; animation: pl-up .75s cubic-bezier(.76, 0, .24, 1) 1.8s forwards; pointer-events: none; }
@@ -200,12 +200,9 @@ const t = tr(lang);
         </div>
       </div>
     </section>
-    {/* "Studio de pole dance": the section starts as a small card with its title and grows to the full screen while you scroll
-        (script "ode-zoom" at the end of this file). With reduced motion, a very low screen or no JavaScript it is a normal section. */}
-    <div class="ode-zoom-track">
-    <section data-wf--section--variant="inherit" data-w-id="9cd849af-5c85-da69-3983-2e49dba72900" class="u-section u-min-height-screen u-theme-dark u-clippath-inset ode-zoom">
+    <section data-wf--section--variant="inherit" data-w-id="9cd849af-5c85-da69-3983-2e49dba72900" class="u-section u-min-height-screen u-theme-dark u-clippath-inset">
       <div class="u-background-slot">
-        <div data-wf--visual-image--variant="wide-16-9" class="u-image-wrapper w-variant-27d05669-180c-3169-9b64-0eda31f8d4d3 ode-zoom-photo"><img src="/images/Hello-please-take-the-style-of-t-391374-HCn-blur.webp" loading="lazy" draggable="false" alt={t("Danseuse en aerial shoulder mount, repliée tête en bas sur la barre", "Dancer in an aerial shoulder mount, tucked upside down on the pole")} class="u-image"><img src="/images/Hello-please-take-the-style-of-t-391374-HCn.webp" loading="lazy" draggable="false" alt="" class="u-image ode-zoom-sharp"></div>
+        <div data-wf--visual-image--variant="wide-16-9" class="u-image-wrapper w-variant-27d05669-180c-3169-9b64-0eda31f8d4d3 parallax"><img src="/images/Hello-please-take-the-style-of-t-391374-HCn-blur.webp" loading="lazy" draggable="false" alt={t("Danseuse en aerial shoulder mount, repliée tête en bas sur la barre", "Dancer in an aerial shoulder mount, tucked upside down on the pole")} class="u-image"></div>
         <div data-wf--media-overlay--variant="blur" data-number="30" class="u-overlay w-variant-496db4ff-9886-22f6-4f25-34f44d73a98e"></div>
       </div>
       <div class="u-container  ">
@@ -232,7 +229,7 @@ const t = tr(lang);
         </div>
         <div data-wf--content-wrapper--variant="center" style="" class="u-content-wrapper w-variant-4f54624e-ceb1-0769-a238-365d5e220b70 u-margin-bottom-8 u-margin-top-8">
           <div class="u-display-contents">
-            <div data-number="20" data-wf--typography-heading--variant="display" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="41c609dc-9c80-9eef-75df-03bf0eea00b4" class="u-heading w-variant-41c609dc-9c80-9eef-75df-03bf0eea00b4 w-richtext  ">
+            <div random-stagger-in="" data-number="20" data-wf--typography-heading--variant="display" data-wf-component-id="b9130e59-aa4e-07ef-a822-eda529bf75ca" data-wf-variant-state="41c609dc-9c80-9eef-75df-03bf0eea00b4" class="u-heading w-variant-41c609dc-9c80-9eef-75df-03bf0eea00b4 w-richtext  ">
               <p>{t("STUDIO DE POLE DANCE", "POLE DANCE STUDIO")}</p>
             </div>
           </div>
@@ -264,7 +261,6 @@ const t = tr(lang);
         </div>
       </div>
     </section>
-    </div>
     <section id="studio" data-wf--section--variant="inherit" data-w-id="9cd849af-5c85-da69-3983-2e49dba72900" class="u-section u-padding-top-large u-theme-light">
       <div class="u-container  ">
         <div data-wf--layout--variant="stack" class="u-layout-wrapper">
@@ -1179,23 +1175,6 @@ const t = tr(lang);
 
   <WaitlistModal slot="after-footer" />
   <style is:global>
-    /* "Studio de pole dance" growing card: the section stays in place while its track scrolls by */
-    .ode-zoom-sharp { display: none; }
-    @media (min-height: 520px) {
-      html.has-zoom .ode-zoom-track { height: 230vh; }
-      html.has-zoom .ode-zoom { position: sticky; top: 0; height: 100vh; min-height: 0; padding-block: 12vh 10vh; box-sizing: border-box; clip-path: inset(27vh 30vw round 1rem); }
-      html.has-zoom .ode-zoom .u-container { height: 100%; display: grid; grid-template: 1fr auto 1fr / 100%; justify-content: stretch; gap: 0; }
-      html.has-zoom .ode-zoom .u-container > * { margin-block: 0; }
-      html.has-zoom .ode-zoom .u-container > :first-child { align-self: start; }
-      html.has-zoom .ode-zoom .u-container > :last-child { align-self: end; }
-      html.has-zoom .ode-zoom .u-layout { row-gap: clamp(1rem, 4.5vh, 3.5rem); }
-      html.has-zoom .ode-zoom-photo { overflow: visible; }
-      html.has-zoom .ode-zoom-photo .u-image { --s: max(100vw, 140vh); position: absolute; inset: auto; left: calc(50% - var(--s) / 2); top: calc(50% - var(--s) / 2); width: var(--s); height: var(--s); max-width: none; object-fit: cover; will-change: transform; }
-      html.has-zoom .ode-zoom-sharp { display: block; }
-      @media (max-width: 767px) {
-        html.has-zoom .ode-zoom { padding-block: 14vh 14vh; clip-path: inset(25vh 17vw round 1rem); }
-      }
-    }
     /* phones: the three price cards become a row you swipe through (one card + the next peeking in), with dots */
     @media (max-width: 767px) {
       #formules .u-grid-wrapper { overflow: visible; }
@@ -1258,44 +1237,6 @@ const t = tr(lang);
 
 
   <Fragment slot="scripts">
-  <script is:inline>
-  // "ode-zoom": the "Studio de pole dance" section grows from a small card to the full screen while you scroll.
-  // The photo goes from sharp to blurred, then the two texts and the two buttons appear.
-  document.addEventListener("DOMContentLoaded", () => {
-    const track = document.querySelector(".ode-zoom-track"), sec = track && track.querySelector(".ode-zoom");
-    if (!sec || !document.documentElement.classList.contains("has-zoom")) return;
-    const photos = sec.querySelectorAll(".ode-zoom-photo .u-image"), sharp = sec.querySelector(".ode-zoom-sharp"), shade = sec.querySelector(".u-overlay");
-    const title = sec.querySelector(".u-container > :nth-child(2)");
-    const late = sec.querySelectorAll(".button_main_wrap, .u-text");
-    const clamp = (v) => Math.min(1, Math.max(0, v)), lerp = (a, b, t) => a + (b - a) * t;
-    const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2), range = (p, a, b) => clamp((p - a) / (b - a));
-    let last = -1, on = false;
-    const render = () => {
-      const box = track.getBoundingClientRect(), W = sec.clientWidth, H = sec.clientHeight, run = box.height - H;
-      if (run < 50) { // low screen: a normal section, nothing to move
-        if (on) { on = false; last = -1; sec.style.clipPath = title.style.transform = shade.style.opacity = ""; photos.forEach((i) => (i.style.transform = "")); late.forEach((e) => (e.style.cssText = "")); }
-        return;
-      }
-      const p = clamp((H * .25 - box.top) / (run + H * .25)), key = p + W * 10 + H * 1e5;
-      if (key === last) return;
-      last = key; on = true;
-      const phone = W < 768, end = 8, g = ease(range(p, .1, .74));
-      const w0 = W * (phone ? .66 : .4), h0 = H * (phone ? .5 : .46), w = lerp(w0, W - 2 * end, g), h = lerp(h0, H - 2 * end, g);
-      sec.style.clipPath = `inset(${((H - h) / 2).toFixed(1)}px ${((W - w) / 2).toFixed(1)}px round 16px)`;
-      const S = Math.max(W, H * 1.4), z = lerp(Math.max(w0, h0), S, g) / S;
-      photos.forEach((i) => (i.style.transform = `scale(${z.toFixed(4)})`));
-      const k = w / (W - 2 * end), off = title.offsetTop + title.offsetHeight / 2 - H / 2;
-      title.style.transform = `translateY(${(-off * (1 - k)).toFixed(1)}px) scale(${k.toFixed(4)})`;
-      const b = range(p, .35, .76);
-      sharp.style.opacity = 1 - b;
-      const f = ease(range(p, .74, .92));
-      late.forEach((e) => { e.style.opacity = f; e.style.visibility = f ? "visible" : "hidden"; e.style.transform = f < 1 ? `translateY(${((1 - f) * 20).toFixed(1)}px)` : ""; });
-    };
-    render();
-    addEventListener("scroll", render, { passive: true });
-    addEventListener("resize", render);
-  });
-  </script>
   <script is:inline>
   // phones: dots under the swipeable price cards (tap to jump, follow the swipe)
   document.addEventListener("DOMContentLoaded", () => {
