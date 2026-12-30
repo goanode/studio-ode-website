@@ -19,7 +19,7 @@ export const GET: APIRoute = ({ site }) => {
 
 - Lieu : proche de Lille, adresse exacte annoncée avant l'ouverture
 - Ouverture : été 2027
-- Cours : pole dance débutante, intermédiaire et avancée, pole flow, souplesse, renforcement, workshops (cabaret, tango…)
+- Cours : pole dance débutante, intermédiaire et avancée, Pole Tricks, Pole Contempo, Pole Sensual, Pole Urban ; cours complémentaires Be Graceful (ballet workout), Be Flexible (souplesse), Be Strong (renforcement) ; workshops (cabaret, tango…)
 - Format : petits groupes, accessible quels que soient le niveau, l'âge ou la morphologie
 - Inscription : liste des fondatrices sur ${u("/")} (bouton « Réserve ta place »)
 - Contact : bonjour@studio-ode.fr, +33 6 74 21 86 49
